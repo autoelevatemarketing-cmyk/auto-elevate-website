@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Meta ads and a full sales team for auto styling shops in the UK and USA. We answer every enquiry and book the jobs straight into your diary.">
+<meta property="og:title" content="Auto Elevate Marketing">
+<meta property="og:description" content="Meta ads and a full sales team for auto styling shops in the UK and USA.">
+<meta property="og:image" content="logo-full.png">
+<meta name="theme-color" content="#0A0807">
+<link rel="icon" href="logo-mark.png">
+<title>Auto Elevate Marketing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Centred editorial dark page. Sans headlines with a serif-italic accent as the
+   one recurring flourish; hairline rules carry most sections, cards used sparingly. */
+:root{
+  --bg:#0A0807;
+  --surface:#15110F;
+  --surface-2:#1D1917;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.15);
+  --fg:#F7F4F2;
+  --muted:#A09995;
+  --muted-2:#6F6864;
+  --accent:#F0601F;
+  --accent-2:#FF8B42;
+  --live:#3CD27A;
+  --live-soft:rgba(60,210,122,.14);
+  --warn:#E3A93A;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:rgba(10,8,7,.96)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.rail{width:100%;max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.narrow{max-width:760px;margin-inline:auto}
+.band{padding-block:clamp(48px,7vw,84px)}
+.hr{border:0;border-top:1px solid var(--line);margin:0}
+
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.034em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4.25rem)}
+h2{font-size:clamp(1.8rem,4vw,2.7rem)}
+h3{font-size:1.1rem;letter-spacing:-.02em;line-height:1.3}
+p{margin:0}
+.ser{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--accent)}
+.lede{color:var(--muted);font-size:clamp(1rem,1.5vw,1.1rem);line-height:1.68;max-width:58ch;margin-top:18px}
+.center{text-align:center}
+.center .lede{margin-inline:auto}
+.kicker{font-family:var(--mono);font-size:.64rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-2);display:block}
+.kicker.hot{color:var(--accent)}
+.sec-top{margin-bottom:clamp(26px,4vw,40px)}
+.sec-top .kicker{margin-bottom:14px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;font-family:var(--sans);font-size:.9rem;font-weight:700;letter-spacing:-.01em;padding:14px 24px;border-radius:8px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.btn-primary{background:var(--accent);color:#140703;box-shadow:0 6px 22px rgba(240,96,31,.26)}
+.btn-primary:hover{transform:translateY(-1px);background:var(--accent-2)}
+.btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--line-2)}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn-sm{padding:10px 18px;font-size:.84rem}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.center .ctas,.hero .ctas{justify-content:center}
+
+/* live ticker bar (built from TRACKER) */
+.tbar{display:flex;overflow:hidden;background:#120D0A;border-bottom:1px solid var(--line);padding-block:8px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tbar:hover .tbar-track{animation-play-state:paused}
+.tbar-track{display:flex;flex-shrink:0;gap:34px;padding-right:34px;animation:slide 45s linear infinite}
+.tbar-track span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tbar-track span b{color:var(--fg);font-weight:500}
+.tbar-track span i{width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 8px var(--live);animation:glow 2s ease-in-out infinite}
+.tbar-track span.sep{color:var(--accent)}
+
+/* problem beats */
+.beats{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:980px;margin-inline:auto}
+.beat{background:var(--bg);padding:clamp(22px,4vw,34px)}
+.beat p{font-size:clamp(1.05rem,1.9vw,1.25rem);line-height:1.5;color:var(--muted);letter-spacing:-.01em}
+.beat p+p{margin-top:2px}
+.beat .hl{color:var(--accent);font-weight:700}
+.beat .lo{color:var(--muted-2)}
+.beat p:last-child{color:var(--fg);font-weight:600}
+.beats-out{text-align:center;margin-top:clamp(26px,4vw,40px);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+@media (min-width:760px){.beats{grid-template-columns:1fr 1fr}}
+
+/* lead timeline */
+.tl{max-width:760px;margin-inline:auto;list-style:none;padding:0;margin-block:0;position:relative}
+.tl::before{content:"";position:absolute;left:96px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--line-2),var(--accent))}
+.tl li{display:grid;grid-template-columns:80px 1fr;gap:32px;align-items:start;padding-block:12px;position:relative}
+.tl li::before{content:"";position:absolute;left:92px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl time{font-family:var(--mono);font-size:.74rem;color:var(--accent);text-align:right;padding-top:3px;white-space:nowrap}
+.tl b{display:block;font-size:1rem;letter-spacing:-.01em}
+.tl span{display:block;color:var(--muted);font-size:.9rem;margin-top:2px;line-height:1.5}
+.tl li.done{margin-top:8px;padding:16px 18px 16px 0;border-radius:12px;background:linear-gradient(90deg,transparent 0 88px,rgba(240,96,31,.12) 88px)}
+.tl li.done::before{background:var(--accent);box-shadow:0 0 12px rgba(240,96,31,.7)}
+.tl li.done b{color:var(--accent);font-size:1.15rem}
+@media (max-width:520px){.tl::before{left:72px}.tl li{grid-template-columns:58px 1fr;gap:28px}.tl li::before{left:68px}.tl li.done{background:linear-gradient(90deg,transparent 0 64px,rgba(240,96,31,.12) 64px)}}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(10,8,7,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.logo{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.mark{width:34px;height:34px;object-fit:contain;flex-shrink:0}
+.flogo{height:64px;width:auto}
+.logo b{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+nav{display:none;gap:28px}
+nav a{font-size:.86rem;color:var(--muted)}
+nav a:hover{color:var(--fg)}
+.hright{display:flex;align-items:center;gap:10px}
+.menu{background:transparent;border:1px solid var(--line-2);color:var(--fg);border-radius:8px;padding:8px 12px;font-family:var(--sans);font-size:.82rem;font-weight:600;cursor:pointer}
+nav.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+nav.open a{padding:12px 0;font-size:1rem;border-bottom:1px solid var(--line)}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 20px}
+.flinks a:hover{color:var(--fg)}
+
+/* hero */
+.hero{padding-block:clamp(44px,7vw,80px) clamp(36px,5vw,56px);text-align:center;position:relative;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;z-index:-2;filter:blur(3px) saturate(1.15) brightness(.55);transform:scale(1.06);opacity:0;transition:opacity 1.2s}
+.hero-bg.on{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 35%,rgba(10,8,7,.35),rgba(10,8,7,.82)),linear-gradient(180deg,rgba(10,8,7,.2),var(--bg) 92%)}
+.hero h1{margin:20px 0 0}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:22px;font-size:.8rem;color:var(--muted-2)}
+.trust span::before{content:"✓ ";color:var(--accent)}
+.vsl{margin:clamp(30px,5vw,48px) auto 0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:radial-gradient(80% 90% at 50% 34%,rgba(240,96,31,.2),transparent 65%),linear-gradient(170deg,#211B18,#0C0A09);aspect-ratio:16/9;max-width:820px;display:grid;place-items:center}
+.vsl:hover{border-color:var(--accent)}
+.vsl-inner{display:grid;place-items:center;gap:14px;padding:24px;position:relative;z-index:1}
+.vsl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity .25s}
+.vsl:hover .vsl-bg{opacity:.75}
+.vsl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,7,.1),rgba(10,8,7,.72))}
+.play{width:68px;height:68px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 10px 36px rgba(240,96,31,.4);transition:transform .2s}
+.vsl:hover .play{transform:scale(1.07)}
+.play svg{width:24px;height:24px;margin-left:4px;fill:#140703}
+.vsl b{font-size:1.05rem}
+.vsl-inner>span:last-child{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2)}
+
+/* marquee */
+.marquee-wrap{border-block:1px solid var(--line);padding-block:26px;overflow:hidden}
+.marquee-head{text-align:center;margin-bottom:18px}
+.marquee{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.track{display:flex;flex-shrink:0;gap:clamp(34px,6vw,70px);padding-right:clamp(34px,6vw,70px);animation:slide 75s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-100%)}}
+.wordmark{flex-shrink:0;display:flex;align-items:center;gap:12px;font-weight:800;font-size:1rem;letter-spacing:-.02em;color:var(--muted);white-space:nowrap}
+.wordmark img,.wordmark .initials{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid var(--line-2);flex-shrink:0}
+.wordmark .initials{display:grid;place-items:center;background:var(--surface-2);font-family:var(--mono);font-size:.62rem;font-weight:500;letter-spacing:.08em;color:var(--fg)}
+
+/* stats */
+.stats{display:grid;gap:1px;background:var(--line)}
+.stats>div{background:var(--bg);padding:28px 20px;text-align:center}
+.stats b{display:block;font-size:clamp(2rem,4.2vw,2.8rem);font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.stats .kicker{margin-top:10px}
+
+/* video testimonials (link out: the artifact can't play outside video) */
+.tv{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tv:hover .tv-track{animation-play-state:paused}
+.tv-track{display:flex;flex-shrink:0;gap:12px;padding-right:12px;animation:slide 40s linear infinite}
+.tcard.slot{border-style:dashed;pointer-events:none}
+.tcard.slot .tvid{background:var(--surface)}
+.tcard.slot .play{background:transparent;border:1px dashed var(--line-2);box-shadow:none}
+.tcard.slot .play svg{fill:var(--muted-2)}
+.tcard{flex:0 0 auto;width:min(210px,62vw);background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .15s}
+.tcard:hover{border-color:var(--accent)}
+.tvid{position:relative;aspect-ratio:4/5;display:grid;place-items:center;background:radial-gradient(90% 80% at 50% 40%,rgba(240,96,31,.18),transparent 70%),linear-gradient(170deg,#211B18,#0C0A09)}
+.tvid img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.tvid img.poster.logo{object-fit:contain;padding:26%;background:#000}
+.tvid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,7,0) 50%,rgba(10,8,7,.8))}
+.tvid .play,.tvid small{z-index:1}
+.tvid .play{position:relative;opacity:.92}
+.tvid .play{width:50px;height:50px}
+.tvid .play svg{width:18px;height:18px}
+.tcard:hover .play{transform:scale(1.07)}
+.tvid small{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--fg)}
+.tmeta{padding:12px 14px;border-top:1px solid var(--line)}
+.tmeta b{display:block;font-size:.9rem}
+.tmeta .where{display:block;font-family:var(--mono);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-top:3px}
+.tfigs{display:flex;gap:12px;margin-top:10px}
+.tfigs div{flex:1;min-width:0}
+.tfigs em{display:block;font-style:normal;font-weight:800;font-size:1rem;letter-spacing:-.03em;color:var(--accent);line-height:1.1}
+.tfigs span{display:block;font-size:.62rem;color:var(--muted-2);margin-top:3px}
+#vplayer{padding:0;border:0;background:transparent;max-width:min(440px,92vw);width:100%;color:var(--fg)}
+#vplayer::backdrop{background:rgba(5,4,3,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vp-box{background:var(--surface);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.vp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.vp-head b{font-size:.92rem}
+.vp-head button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--fg);font-size:.9rem;cursor:pointer}
+.vp-head button:hover{border-color:var(--accent);color:var(--accent)}
+#vplayer video{display:block;width:100%;max-height:78vh;background:#000}
+.swipe{font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);text-align:center;margin-top:8px}
+.rail-nav{display:none;justify-content:center;gap:10px;margin-top:16px}
+.rail-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--fg);font-size:1.1rem;cursor:pointer}
+.rail-nav button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* services */
+.svc{display:grid;gap:12px}
+.svc>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:8px;align-content:start;min-width:0}
+.svc .tag{font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.svc p{color:var(--muted);font-size:.88rem;line-height:1.6}
+
+/* pick your trade */
+.trade-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
+.trade-tabs button{border:1px solid var(--line-2);background:transparent;color:var(--muted);border-radius:999px;padding:9px 16px;font-family:var(--sans);font-size:.86rem;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.trade-tabs button:hover{border-color:var(--muted);color:var(--fg)}
+.trade-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#140703}
+.trade-panel{max-width:920px;margin-inline:auto;display:grid;gap:12px;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,32px);background:var(--surface)}
+.tp-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.tp-top .kicker{margin-bottom:8px}
+.tp-top h3{font-size:clamp(1.3rem,2.6vw,1.7rem)}
+.tp-nums{display:flex;gap:clamp(18px,4vw,36px)}
+.tp-nums div{min-width:0}
+.tp-nums b{display:block;font-size:clamp(1.3rem,2.8vw,1.8rem);font-weight:800;letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+.tp-nums span{display:block;font-size:.72rem;color:var(--muted-2);margin-top:4px}
+.tp-cols{display:grid;gap:12px;padding-top:6px}
+.tp-cols div{display:grid;gap:6px;align-content:start}
+.tp-cols h4{font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2)}
+.tp-cols p{color:var(--fg);font-size:.93rem;line-height:1.6}
+.tp-note{font-size:.78rem;color:var(--warn)}
+@media (min-width:760px){.tp-cols{grid-template-columns:1fr 1fr;gap:28px}}
+
+/* steps */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;gap:6px 24px;padding-block:18px;border-bottom:1px solid var(--line)}
+.row .idx{font-family:var(--mono);font-size:.68rem;color:var(--accent);letter-spacing:.1em;padding-top:3px}
+.row p{color:var(--muted);font-size:.9rem;line-height:1.6;margin-top:4px;max-width:64ch}
+
+/* packages */
+.packs{display:grid;gap:12px}
+.pack{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:10px;position:relative}
+.pack.feature{border-color:rgba(240,96,31,.32);background:radial-gradient(130% 150% at 12% 0%,rgba(240,96,31,.13),transparent 62%),var(--surface)}
+.pack p{color:var(--muted);font-size:.88rem;line-height:1.6}
+.pack .flag{position:absolute;top:-1px;right:18px;font-family:var(--mono);font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:#140703;background:var(--accent);padding:5px 10px;border-radius:0 0 6px 6px}
+.pack .who{font-family:var(--mono);font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.included{margin-top:16px;padding:20px 22px;border:1px solid var(--line);border-radius:14px}
+.included .kicker{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:.8rem;color:var(--muted)}
+.addons{margin-top:16px;color:var(--muted);font-size:.88rem;line-height:1.65;text-align:center}
+.addons b{color:var(--fg)}
+
+/* tracker */
+.tracker{max-width:820px;margin-inline:auto;text-align:center}
+.tracker-total{display:inline-block;padding:22px 30px;border-radius:14px;border:1px solid rgba(240,96,31,.26);background:radial-gradient(120% 160% at 50% 0%,rgba(240,96,31,.15),transparent 62%),var(--surface)}
+.tracker-total .big{display:block;font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.045em;line-height:1.05;margin-top:8px;font-variant-numeric:tabular-nums}
+.tracker-total .sub{display:block;color:var(--muted);font-size:.85rem;margin-top:4px}
+.live{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:6px 13px;border-radius:999px;background:var(--live-soft);color:var(--live);font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase}
+.live .dot{width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 10px var(--live);animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.45;box-shadow:0 0 2px var(--live)}}
+.live.stale{background:transparent;border:1px solid var(--line-2);color:var(--warn)}
+.live.stale .dot{background:var(--warn);box-shadow:none;animation:none}
+.tops{display:grid;gap:10px;margin-top:18px}
+.top{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+.top h4{font-size:.95rem}
+.top .rank{display:block;font-family:var(--mono);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-top:3px}
+.top .val{text-align:right;flex-shrink:0}
+.top .val b{display:block;font-size:1.15rem;font-weight:800;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+.top .val span{font-size:.7rem;color:var(--muted-2)}
+
+/* reviews: auto-sliding strip */
+.rv{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rv:hover .rv-track{animation-play-state:paused}
+.rv-track{display:flex;flex-shrink:0;gap:12px;padding-right:12px;animation:slide 45s linear infinite}
+.review{flex:0 0 270px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.review p{font-size:.84rem;line-height:1.55}
+.review .by{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:.76rem;color:var(--muted)}
+.review .by b{color:var(--fg);font-weight:700}
+.stars{color:var(--accent);letter-spacing:.12em;font-size:.72rem}
+
+/* promise */
+.promise{border:1px solid rgba(240,96,31,.24);border-radius:16px;padding:clamp(24px,5vw,40px);background:radial-gradient(120% 150% at 8% 0%,rgba(240,96,31,.13),transparent 60%),var(--surface)}
+.promise-grid{display:grid;gap:12px;margin-top:24px}
+.promise-grid>div{padding:16px 18px;border:1px solid var(--line);border-radius:11px;background:rgba(10,8,7,.5)}
+.promise-grid h4{font-size:.95rem;margin-bottom:6px}
+.promise-grid p{color:var(--muted);font-size:.85rem;line-height:1.55}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:17px 0;font-weight:700;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);font-size:1.25rem;font-weight:400;color:var(--accent);flex-shrink:0;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);font-size:.9rem;line-height:1.65;padding-bottom:18px;max-width:68ch}
+
+/* book + enquire */
+.cbox{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:18px}
+.cbox.hot{background:radial-gradient(120% 140% at 15% 0%,rgba(240,96,31,.14),transparent 60%),var(--surface);border-color:rgba(240,96,31,.26)}
+.cbox b{font-weight:700;word-break:break-word}
+.contacts{display:grid;gap:10px;margin-top:24px;text-align:left}
+.muted{color:var(--muted)}
+.book-card{max-width:860px;margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;border:1px solid rgba(240,96,31,.28);border-radius:14px;padding:clamp(20px,3.5vw,28px) clamp(20px,4vw,32px);background:var(--surface)}
+.book-copy{flex:1 1 360px;min-width:0}
+.book-copy h2{margin-top:10px;font-size:clamp(1.35rem,2.6vw,1.75rem)}
+.book-copy p{margin-top:8px;color:var(--muted);font-size:.92rem}
+.book-card .btn{flex-shrink:0;padding:15px 28px}
+#book .disclaimer{max-width:860px;margin-inline:auto;font-size:.7rem}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s ease-in-out 1.2s infinite}
+@keyframes shine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+@media (min-width:860px){.contacts{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.book-card .btn{width:100%}}
+.copy{margin-left:8px;background:transparent;border:1px solid var(--line-2);color:var(--muted);border-radius:7px;padding:4px 10px;font-family:var(--sans);font-size:.72rem;cursor:pointer}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+.choice{display:grid;gap:12px}
+.opt{display:grid;gap:10px;justify-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,28px);transition:border-color .15s}
+.opt:hover{border-color:var(--line-2)}
+.opt.main{border-color:rgba(240,96,31,.32);background:radial-gradient(120% 140% at 15% 0%,rgba(240,96,31,.14),transparent 60%),var(--surface)}
+.opt.main:hover{border-color:var(--accent)}
+.opt h3{font-size:1.3rem}
+.opt p{color:var(--muted);font-size:.9rem;line-height:1.6;max-width:46ch}
+.opt .btn{margin-top:6px}
+.opt.main .btn{width:100%}
+.or{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2)}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.hint{font-size:.77rem;color:var(--muted-2);line-height:1.55}
+.disclaimer{color:var(--muted-2);font-size:.74rem;line-height:1.6;margin-top:18px;max-width:76ch}
+.center .disclaimer,.tracker .disclaimer{margin-inline:auto}
+
+footer{border-top:1px solid var(--line);padding-block:32px;color:var(--muted-2);font-size:.81rem}
+.frow{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+
+@media (min-width:640px){
+  .row{grid-template-columns:auto 1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .tops{grid-template-columns:repeat(3,1fr)}
+  .top{flex-direction:column;align-items:center;text-align:center}
+  .top .val{text-align:center}
+}
+@media (min-width:760px){
+  .packs,.promise-grid{grid-template-columns:repeat(3,1fr)}
+  .svc{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:720px){
+  nav{display:flex;gap:24px}
+  .menu{display:none}
+}
+@media (min-width:720px) and (max-width:999px){
+  .logo b{display:none}
+}
+@media (min-width:1000px){
+  .splitwide{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}  .tcard{width:210px}
+}
+/* light sections: same components, tokens flipped to a warm off-white */
+.light{--bg:#F6F2EE;--surface:#FFFFFF;--surface-2:#F1EBE5;--line:rgba(30,18,10,.1);--line-2:rgba(30,18,10,.18);--fg:#17110E;--muted:#5A514B;--muted-2:#8A8079;background:var(--bg);color:var(--fg);color-scheme:light}
+.light .svc>div,.light .review{box-shadow:0 1px 2px rgba(30,18,10,.05),0 8px 24px rgba(30,18,10,.06)}
+.light .rv{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.hr:has(+ .light),.light + .hr{display:none}
+
+/* phones */
+@media (max-width:560px){
+  .band{padding-block:52px}
+  .hero{padding-block:34px 30px}
+  .logo b{display:none}
+  .hrow{height:60px;gap:10px}
+  .hright .btn-sm{white-space:nowrap;padding:9px 14px;font-size:.82rem}
+  .menu{padding:8px 11px}
+  .kicker{letter-spacing:.16em}
+  .lede{font-size:.98rem}
+  .trust{gap:6px 14px;font-size:.76rem}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .stats>div{padding:20px 6px}
+  .stats b{font-size:1.45rem;letter-spacing:-.04em}
+  .stats .kicker{font-size:.5rem;letter-spacing:.1em;margin-top:8px;line-height:1.4}
+  .ctas{gap:10px}
+  .hero .ctas .btn{flex:1 1 auto;white-space:nowrap;padding:14px 16px}
+  .sec-top{margin-bottom:24px}
+  .beat{padding:20px}
+  .beat p{font-size:1.02rem}
+  .book-card{padding:20px}
+  .tracker-total{padding:18px 20px;width:100%}
+  .promise{padding:22px}
+  details summary{padding:15px 0;font-size:.95rem}
+  .marquee-wrap{padding-block:20px}
+  .wordmark img,.wordmark .initials{width:44px;height:44px}
+  footer .frow{flex-direction:column;align-items:flex-start}
+}
+
+/* The strips (ticker, logos, testimonials, reviews) always auto-scroll, even with the OS "reduce motion" setting on. */
+</style>
+</head>
+<body><div class="tbar" aria-label="Live from our booking tracker">
+  <div class="tbar-track" id="tbar-track"></div>
+</div>
+
+<header>
+  <div class="rail hrow">
+    <a class="logo" href="#top"><img class="mark" src="logo-mark.png" alt=""><b>Auto Elevate Marketing</b></a>
+    <nav id="nav" aria-label="Main">
+      <a href="marketing.html">Marketing</a>
+      <a href="websites.html">Websites</a>
+      <a href="team.html">Team</a>
+      <a href="#tracker">Results</a>
+    </nav>
+    <div class="hright">
+      <a class="btn btn-primary btn-sm" href="#book">Book a call</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-bg" id="hero-bg" src="media/hero-ambient.mp4#t=2.6" muted playsinline autoplay preload="auto" aria-hidden="true"></video>
+  <div class="rail narrow">
+    <span class="kicker hot">For auto styling businesses in the UK &amp; USA</span>
+    <h1>How our shops booked <span class="ser">£200,000+</span> in a single month.</h1>
+    <p class="lede">Meta ads that reach people actively looking for the automotive service you offer. Then our sales team works every lead by phone, WhatsApp, SMS and email until it's in your diary.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#book">Book a strategy call</a>
+      <a class="btn btn-ghost" href="#results">See the results</a>
+    </div>
+    <div class="trust"><span>UK &amp; USA</span><span>No lock-in contract</span><span>Every booking logged</span></div>
+  </div>
+  <div class="rail">
+    <div class="vsl-player" data-label="How we scale auto styling shops" style="margin-top:clamp(30px,5vw,48px)">
+      <video src="media/home-vsl.mp4" poster="stills/home-vsl-poster.jpg" muted autoplay loop playsinline preload="auto"></video>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="rail marquee-head"><span class="kicker">Trusted by UK styling brands</span></div>
+  <div class="marquee">
+    <div class="track" id="brand-track">
+      <span class="wordmark"><img src="logos/eco-max-tuning.jpg" alt="">Eco Max Tuning</span>
+      <span class="wordmark"><img src="logos/cj-auto-worx.jpg" alt="">CJ Auto Worx</span>
+      <span class="wordmark"><img src="logos/ambient-incs.jpg" alt="">Ambients Inc</span>
+      <span class="wordmark"><img src="logos/fb-customs.jpg" alt="">FB Customs</span>
+      <span class="wordmark"><img src="logos/mcr-customs.jpg" alt="">MCR Customs</span>
+      <span class="wordmark"><img src="logos/nightshade.jpg" alt="">Nightshade Autos</span>
+      <span class="wordmark"><img src="logos/kustom-karz.jpg" alt="">Kustom Karz</span>
+      <span class="wordmark"><img src="logos/dh-styling.jpg" alt="">DH Styling</span>
+      <span class="wordmark"><img src="logos/head-on-customs.jpg" alt="">Head On Customs</span>
+      <span class="wordmark"><img src="logos/lightnetics.jpg" alt="">Lightnetics</span>
+      <span class="wordmark"><img src="logos/stealth-shades.jpg" alt="">Stealth Shades</span>
+      <span class="wordmark"><img src="logos/bmt-customs.jpg" alt="">BMT Customs</span>
+      <span class="wordmark"><img src="logos/lighting-customise.jpg" alt="">Lighting Customise</span>
+      <span class="wordmark"><img src="logos/motorluxe-styling.jpg" alt="">MotorLuxe Styling</span>
+      <span class="wordmark"><img src="logos/evolve-automotive.jpg" alt="">Evolve Automotive</span>
+      <span class="wordmark"><img src="logos/certified-customs.jpg" alt="">Certified Customs</span>
+      <span class="wordmark"><img src="logos/delta-auto-styling.jpg" alt="">Delta Auto Styling</span>
+      <span class="wordmark"><img src="logos/restyle-automotive.jpg" alt="">Restyle Automotive</span>
+      <span class="wordmark"><img src="logos/aj-tints.jpg" alt="">AJ Tints</span>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div><b>£200,000+</b><span class="kicker">Booked in one month</span></div>
+  <div><b>10,000+</b><span class="kicker">Qualified leads generated</span></div>
+  <div><b>10–12x</b><span class="kicker">Average return on ad spend</span></div>
+</div>
+
+<!-- TRACKER (numbers come from TRACKER below, refreshed hourly): straight after the stats so results come first -->
+<section class="band" id="tracker">
+  <div class="rail tracker">
+    <div class="sec-top">
+      <span class="kicker hot">Live from our tracker</span>
+      <h2>Top shops <span class="ser" id="t-month">this month</span></h2>
+    </div>
+    <div class="tracker-total">
+      <span class="kicker">Booked into their diaries</span>
+      <b class="big" id="t-total">—</b>
+      <span class="sub" id="t-sub"></span>
+    </div>
+    <div><span class="live" id="t-live"><span class="dot"></span><span id="t-live-text">Live</span></span></div>
+    <div class="tops" id="t-tops"></div>
+    <p class="disclaimer">Jobs our team has booked into these clients' diaries so far this month, taken from our booking tracker and shared with their permission. Value is quoted job value before VAT, not final invoiced revenue.</p>
+    <div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="https://api.leadconnectorhq.com/widget/bookings/autoelevatemarketing26dd50f6-abcb-43e1-90ae-5adf391b5b48/strategy-session-eec80b29-5880-4553-b8fc-c4c3367d4502" target="_blank" rel="noopener">Get numbers like these →</a></div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- THE PROBLEM: short beats -->
+<section class="band" id="problem">
+  <div class="rail">
+    <div class="sec-top center">
+      <span class="kicker hot">This is your Saturday</span>
+      <h2>The problem isn't <span class="ser">your work.</span></h2>
+    </div>
+    <div class="beats">
+      <div class="beat">
+        <p><span class="hl">9:40pm.</span> Someone DMs about a starlight roof.</p>
+        <p class="lo">You're still in the bay.</p>
+        <p>The shop down the road replies first.</p>
+      </div>
+      <div class="beat">
+        <p><span class="hl">"Can you do my tints Saturday?"</span></p>
+        <p class="lo">You saw it on Monday.</p>
+        <p>They booked somewhere else on Sunday.</p>
+      </div>
+      <div class="beat">
+        <p><span class="hl">14 unread messages.</span></p>
+        <p class="lo">One of them was a £2,400 wrap.</p>
+        <p>You don't know which one.</p>
+      </div>
+      <div class="beat">
+        <p>You quoted <span class="hl">£870</span> for ambient + stars.</p>
+        <p class="lo">Nobody followed up.</p>
+        <p>It went cold by Friday.</p>
+      </div>
+    </div>
+    <p class="beats-out">It's who answers first, and who <span class="ser">keeps chasing.</span></p>
+  </div>
+</section>
+
+<!-- VIDEO TESTIMONIALS -->
+<section class="band" id="results">
+  <div class="rail">
+    <div class="sec-top center">
+      <span class="kicker hot">Client results</span>
+      <h2>What shop owners say about <span class="ser">Auto Elevate.</span></h2>
+      <p class="lede">Real owners, filmed in their own units.</p>
+    </div>
+  </div>
+  <div class="tv">
+    <div class="tv-track" id="testimonials"></div>
+  </div>
+  <dialog id="vplayer" aria-labelledby="vplayer-title">
+    <div class="vp-box">
+      <div class="vp-head"><b id="vplayer-title">Testimonial</b><button type="button" id="vplayer-close" aria-label="Close video">✕</button></div>
+      <video id="vplayer-video" controls playsinline preload="metadata"></video>
+    </div>
+  </dialog>
+</section>
+
+<!-- BOOK A CALL: one option, high on the page -->
+<section class="band" id="book" style="padding-top:0">
+  <div class="rail">
+    <div class="book-card">
+      <div class="book-copy">
+        <span class="kicker hot">Free strategy call · 30 minutes</span>
+        <h2>Book a time to talk with <span class="ser">Reuben.</span></h2>
+        <p>We'll look at your numbers and show you the plan we'd run. No pressure.</p>
+      </div>
+      <a class="btn btn-primary shine" href="https://api.leadconnectorhq.com/widget/bookings/autoelevatemarketing26dd50f6-abcb-43e1-90ae-5adf391b5b48/strategy-session-eec80b29-5880-4553-b8fc-c4c3367d4502" target="_blank" rel="noopener">Choose a time →</a>
+    </div>
+    <p class="disclaimer">By providing your phone number and booking a call, you agree to receive messages from Auto Elevate Marketing about your enquiry, including confirmations, reminders and follow-up. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out. See our <a href="privacy.html" style="text-decoration:underline">privacy policy</a> and <a href="sms-terms.html" style="text-decoration:underline">SMS terms</a>.</p>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- SERVICES -->
+<section class="band light" id="services">
+  <div class="rail">
+    <div class="sec-top center">
+      <span class="kicker hot">Services</span>
+      <h2>What we do for <span class="ser">your shop.</span></h2>
+      <p class="lede">Everything between someone seeing your work and them turning up for the job, including every enquiry that comes in through your own socials.</p>
+    </div>
+    <div class="svc">
+      <div><span class="tag">Core</span><h3>Meta ads</h3><p>Facebook and Instagram campaigns built around the jobs you want more of, with creative made from your own footage.</p></div>
+      <div><span class="tag">Core</span><h3>Your sales team &amp; receptionist</h3><p>We handle every enquiry your shop gets, not just the ones from our ads: Instagram and Facebook DMs, Google, WhatsApp and website forms. Answered within minutes, quoted, followed up and booked in, like having a full-time salesperson on your front desk.</p></div>
+      <div><span class="tag">Add-on</span><h3>Content</h3><p>We plan your month, edit the footage you send, write the captions and post it. You film, we do the rest.</p></div>
+      <div><span class="tag">Add-on</span><h3>Websites &amp; ecommerce ads</h3><p>Fast, mobile-first sites for styling shops through Auto Elevate Websites, and ecommerce ads for UK and US auto product sellers.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- PICK YOUR TRADE: real job values from the booking tracker -->
+<section class="band" id="trades">
+  <div class="rail">
+    <div class="sec-top center">
+      <span class="kicker hot">Pick your trade</span>
+      <h2>What your jobs are <span class="ser">actually worth.</span></h2>
+      <p class="lede">Real numbers from 1,066 jobs we've booked for UK styling shops since July 2026. Pick what you do.</p>
+    </div>
+    <div class="trade-tabs" role="tablist" aria-label="Trades" id="trade-tabs"></div>
+    <div class="trade-panel" id="trade-panel" role="tabpanel" aria-live="polite"></div>
+    <p class="disclaimer" style="text-align:center;margin-inline:auto">Typical job = the middle half of job values we've booked for that service, quoted before VAT. Taken from our booking tracker, July 2026 onwards.</p>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ONE LEAD, START TO FINISH: timestamped example -->
+<section class="band" id="timeline">
+  <div class="rail">
+    <div class="sec-top center">
+      <span class="kicker hot">How a lead becomes a booking</span>
+      <h2>One enquiry. <span class="ser">Start to finish.</span></h2>
+      <p class="lede">What happens when someone messages your shop at night, and our team is on it.</p>
+    </div>
+    <ol class="tl">
+      <li><time>9:42pm</time><div><b>Instagram DM comes in</b><span>"How much for stars in a Golf R?"</span></div></li>
+      <li><time>9:44pm</time><div><b>Our team replies</b><span>Friendly, fast, and asks for the reg and what they're after.</span></div></li>
+      <li><time>9:51pm</time><div><b>Quote sent</b><span>Ambient + stars, £870, with photos of finished roofs.</span></div></li>
+      <li><time>Next day</time><div><b>No reply, so we follow up</b><span>A WhatsApp nudge, then a call. Most shops stop at one message.</span></div></li>
+      <li><time>Thursday</time><div><b>Booked in</b><span>Saturday 10am, straight into your diary, deposit taken.</span></div></li>
+      <li><time>Friday</time><div><b>Reminder sent</b><span>Day-before confirmation, so the slot doesn't end up a no-show.</span></div></li>
+      <li class="done"><time>Saturday</time><div><b>Car arrives. £870 job done.</b><span>Logged in the tracker, and you never touched your phone.</span></div></li>
+    </ol>
+    <p class="disclaimer" style="text-align:center;margin-inline:auto">Example based on the median ambient + stars job value in our booking tracker (£870).</p>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- THE SYSTEM -->
+<section class="band" id="system">
+  <div class="rail narrow">
+    <div class="sec-top center">
+      <span class="kicker hot">The system</span>
+      <h2>The same five steps, in every shop.</h2>
+    </div>
+    <div class="rows">
+      <div class="row"><span class="idx">01</span><div><h3>Ads built around the job, not the clicks</h3><p>Campaigns for the work you want more of — ambient, starlights, tint, wraps, remaps.</p></div></div>
+      <div class="row"><span class="idx">02</span><div><h3>Every lead answered within minutes</h3><p>A reply the moment they come in, not the next morning.</p></div></div>
+      <div class="row"><span class="idx">03</span><div><h3>Worked until they book</h3><p>Calls, WhatsApp, SMS and email until there's a date in your diary or a clear no.</p></div></div>
+      <div class="row"><span class="idx">04</span><div><h3>Reminders so they turn up</h3><p>Confirmation, day-before and same-day messages to cut no-shows.</p></div></div>
+      <div class="row"><span class="idx">05</span><div><h3>Nobody gets binned</h3><p>Anyone who didn't book goes onto a reactivation list and gets picked back up.</p></div></div>
+    </div>
+    <div class="ctas" style="justify-content:center"><a class="btn btn-primary shine" href="https://api.leadconnectorhq.com/widget/bookings/autoelevatemarketing26dd50f6-abcb-43e1-90ae-5adf391b5b48/strategy-session-eec80b29-5880-4553-b8fc-c4c3367d4502" target="_blank" rel="noopener">Book a free strategy call →</a></div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- REVIEWS -->
+<section class="band light" id="reviews">
+  <div class="rail">
+    <div class="sec-top center">
+      <span class="kicker hot">Google reviews</span>
+      <h2>What they write when we're <span class="ser">not there.</span></h2>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="rv-track" id="rv-track">
+      <div class="review"><span class="stars">★★★★★</span><p>I wish I had started sooner. They bring in high quality leads.</p><div class="by"><b>FB Customs</b><span>Google</span></div></div>
+      <div class="review"><span class="stars">★★★★★</span><p>A credit to the business! Bringing in consistent leads and keeping work flowing.</p><div class="by"><b>Jarrad Hague</b><span>Google</span></div></div>
+      <div class="review"><span class="stars">★★★★★</span><p>Reuben definitely has had an impact in our growth and reputation. Recommend highly.</p><div class="by"><b>Lighting Customise</b><span>Google</span></div></div>
+      <div class="review"><span class="stars">★★★★★</span><p>A great job of using ads to boost our income and attract more customers.</p><div class="by"><b>Kamrul Alam</b><span>Google</span></div></div>
+      <div class="review"><span class="stars">★★★★★</span><p>Definitely worth getting involved with!</p><div class="by"><b>Harvey Ball</b><span>Google</span></div></div>
+      <div class="review"><span class="stars">★★★★★</span><p>Top quality marketing agency. Highly recommend.</p><div class="by"><b>Henry Clarke</b><span>Google</span></div></div>
+    </div>
+  </div>
+  <div class="rail">
+    <div class="ctas" style="justify-content:center"><a class="btn btn-ghost btn-sm" href="https://share.google/fDawPkAqQ2cEM2wUZ" target="_blank" rel="noopener">Read all reviews on Google</a></div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- PROMISE -->
+<section class="band">
+  <div class="rail">
+    <div class="promise">
+      <span class="kicker hot">Why shops stay</span>
+      <h2 style="margin-top:14px">We don't tie you in. We don't need to.</h2>
+      <div class="promise-grid">
+        <div><h4>Every booking logged</h4><p>Service, value and date for every job we book. You see all of it.</p></div>
+        <div><h4>Rolling monthly</h4><p>Three months to start, then 30 days' notice. No cancellation fee.</p></div>
+        <div><h4>Your accounts stay yours</h4><p>Ad account, audiences, customer list and CRM data — all in your name.</p></div>
+      </div>
+      <div class="ctas"><a class="btn btn-primary" href="https://api.leadconnectorhq.com/widget/bookings/autoelevatemarketing26dd50f6-abcb-43e1-90ae-5adf391b5b48/strategy-session-eec80b29-5880-4553-b8fc-c4c3367d4502" target="_blank" rel="noopener">Book a free strategy call →</a></div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- FAQS -->
+<section class="band" id="faqs">
+  <div class="rail narrow">
+    <div class="sec-top center">
+      <span class="kicker hot">FAQs</span>
+      <h2>Straight answers.</h2>
+    </div>
+    <details open><summary>How quickly will I see results?</summary><p>Most shops see qualified leads within 7–14 days. Consistent flow and a settled cost per booking usually lands by day 30–45.</p></details>
+    <details><summary>Do I need a big ad budget?</summary><p>No. You can start from around £10 a day in ad spend and still get results. We'll recommend a starting figure for your area on the call.</p></details>
+    <details><summary>How do you charge?</summary><p>There are three ways to work with us. <b>Retainer:</b> one flat monthly fee, with nothing taken off the jobs we book. <b>Commission:</b> no monthly fee, just an agreed share of the work we book into your diary. <b>Retainer + commission:</b> a lower monthly fee plus a smaller share of what we book. We'll look at your numbers on the call and recommend whichever works out best for your shop.</p></details>    <details><summary>Am I tied into a contract?</summary><p>An initial three months while the build and ad learning period settle, then rolling monthly with 30 days' notice either way.</p></details>
+    <details><summary>Do you work with shops in the USA?</summary><p>Yes. We work with auto styling businesses in both the UK and the USA, and the system is the same: ads, follow-up and bookings. We also run ecommerce campaigns for auto product sellers in both countries.</p></details>
+    <div class="ctas" style="justify-content:center"><span class="muted" style="align-self:center;font-size:.9rem">Still got questions? Ask them on the call.</span><a class="btn btn-primary" href="https://api.leadconnectorhq.com/widget/bookings/autoelevatemarketing26dd50f6-abcb-43e1-90ae-5adf391b5b48/strategy-session-eec80b29-5880-4553-b8fc-c4c3367d4502" target="_blank" rel="noopener">Book a call →</a></div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- CONTACT: WhatsApp and details for anyone who'd rather message -->
+<section class="band" id="contact">
+  <div class="rail narrow center">
+    <span class="kicker hot">Rather chat first?</span>
+    <h2 style="margin-top:14px">Message us on <span class="ser">WhatsApp.</span></h2>
+    <p class="lede">Got a quick question before you book? Send us a message and Reuben or the team will get back to you.</p>
+    <div class="ctas"><a class="btn btn-ghost" href="https://wa.me/447984164704?text=Hi%20Reuben%2C%20I%27d%20like%20to%20talk%20about%20getting%20more%20bookings%20for%20my%20shop." target="_blank" rel="noopener">Open WhatsApp →</a></div>
+    <div class="contacts">
+      <div class="cbox"><span class="kicker">Call or WhatsApp</span><b id="v-phone">07984 164704</b><button class="copy" type="button" data-copy="07984164704" data-src="v-phone">Copy</button></div>
+      <div class="cbox"><span class="kicker">Email</span><b id="v-email">autoelevatemarketing@gmail.com</b><button class="copy" type="button" data-copy="autoelevatemarketing@gmail.com" data-src="v-email">Copy</button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="rail">
+    <div class="frow">
+      <a href="#top"><img class="flogo" src="logo-full.png" alt="Auto Elevate Marketing"></a>
+      <div class="flinks"><a href="marketing.html">Marketing</a><a href="websites.html">Websites</a><a href="team.html">Team</a><a href="careers.html">Careers</a><a href="privacy.html">Privacy</a><a href="sms-terms.html">SMS terms</a><a href="https://stupendous-pie-cd0c61.netlify.app/" target="_blank" rel="noopener">Team login</a><a href="#book">Book a call</a><a href="https://wa.me/447984164704" target="_blank" rel="noopener" style="color:var(--accent)">WhatsApp 07984 164704</a></div>
+    </div>
+    <p class="disclaimer">Client figures are reported outcomes from live campaigns and vary with area, offer, capacity and ad spend.</p>
+  </div>
+</footer>
+
+<!-- TRACKER-DATA:START (rewritten hourly by the "Refresh website tracker panel" task) -->
+<script>
+window.TRACKER = {
+  "month": "November 2026",
+  "synced": "2026-11-19T20:15:54Z",
+  "tops": [
+    { "name": "MCR Customs",     "where": "Manchester · Full vehicle styling",   "jobs": 49, "value": 30499 },
+    { "name": "FB Customs",      "where": "UK · Ambient & styling",              "jobs": 36, "value": 19280 },
+    { "name": "CJ Auto Worx",    "where": "Manchester · Interior & ECU styling", "jobs": 32, "value": 16150 }
+  ]
+};
+</script>
+<!-- TRACKER-DATA:END -->
+
+<script src="nav.js"></script>
+<script src="yt.js"></script>
+<script src="vsl.js"></script>
+
+<script>
+var TESTIMONIALS = [
+  /* video: plays in the on-page player (file hosted with the site). url: fallback link, only used when there's no video file yet. */
+  { video:"media/t-dh-styling.mp4",                             img:"stills/t-dh-styling.jpg",         name:"DH Styling",         where:"Ely · Tinting & styling",     figs:[["£7–12K","Added monthly"],["127%","Lead increase"]] },
+  { video:"media/t-fb-customs.mp4",                             img:"stills/t-fb-customs.jpg",         name:"FB Customs",         where:"UK · Ambient & styling",      figs:[["£12K","Best month"],["£6–7K","Monthly average"]] },
+  { video:"media/t-cj-auto-worx.mp4",                           img:"stills/t-cj-auto-worx.jpg",       name:"CJ Auto Worx",       where:"Manchester · Interior & ECU", figs:[["£12K","Record month"],["12x","Lead volume"]] },
+  { video:"media/t-kustom-karz.mp4",       img:"logos/kustom-karz.jpg", logo:true, name:"Kustom Karz",        where:"Birmingham · Full styling",   figs:[["£5K→£12K","Monthly"],["2 wks","Booked out"]] },
+  { video:"media/t-delta-auto-styling.mp4",                     img:"stills/t-delta-auto-styling.jpg", name:"Delta Auto Styling", where:"Glasgow · PPF & wraps",       figs:[["150+","Quality leads"],["4.2x","Return"]] },
+  { video:"media/t-lighting-customise.mp4",                     img:"stills/t-lighting-customise.jpg", name:"Lighting Customise", where:"UK · Automotive lighting",    figs:[["£6–9K","Added monthly"],["3x","Lead volume"]] },
+  { video:"media/t-mq-styling.mp4",                             img:"stills/t-mq-styling.jpg",         name:"MQ Styling",         where:"Body kits & lighting",        figs:[["£4–6K","Added monthly"],["+212%","In 30 days"]] },
+  /* Open slots: fill in url, name, where and figs to turn one into a real video card. Delete a line to remove the slot. */
+  { video:"media/t-bmt-customs.mp4", img:"stills/t-bmt-customs.jpg", name:"BMT Customs", where:"UK · Custom styling", figs:[["£3.4K→£8K","Monthly"],["3 wks","To book £8K"]] },
+  { url:null, name:"Your shop next", where:"New video coming soon", figs:[] },
+  { url:null, name:"Your shop next", where:"New video coming soon", figs:[] }
+];
+
+function el(tag, cls, text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
+var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+
+/* testimonial cards: hosted videos play in the on-page player; the strip loops forever */
+(function(){
+  var rail = document.getElementById("testimonials");
+  TESTIMONIALS.forEach(function(t){
+    var card;
+    if(t.video){
+      card = el("a","tcard"); card.href = "#"; card.setAttribute("data-video", t.video); card.setAttribute("data-name", t.name);
+      card.setAttribute("aria-label","Play " + t.name + " video");
+    } else if(t.url){
+      card = el("a","tcard"); card.href = t.url; card.target = "_blank"; card.rel = "noopener";
+      card.setAttribute("aria-label","Watch " + t.name + " video");
+    } else {
+      card = el("div","tcard slot");
+    }
+    var vid = el("div","tvid"), p = el("span","play"); p.innerHTML = PLAY;
+    if(t.img){ var im = el("img","poster" + (t.logo ? " logo" : "")); im.src = t.img; im.alt = ""; vid.appendChild(im); }
+    vid.appendChild(p);
+    vid.appendChild(el("small","", (t.video || t.url) ? "Watch video" : "Coming soon"));
+    card.appendChild(vid);
+    var meta = el("div","tmeta");
+    meta.appendChild(el("b","",t.name));
+    meta.appendChild(el("span","where",t.where));
+    var figs = el("div","tfigs");
+    t.figs.forEach(function(f){ var d = el("div"); d.appendChild(el("em","",f[0])); d.appendChild(el("span","",f[1])); figs.appendChild(d); });
+    if(t.figs.length) meta.appendChild(figs);
+    card.appendChild(meta);
+    rail.appendChild(card);
+  });
+  rail.style.animationDuration = (TESTIMONIALS.length * 5) + "s";
+  var copy = rail.cloneNode(true); copy.removeAttribute("id"); copy.setAttribute("aria-hidden","true");
+  copy.querySelectorAll("a").forEach(function(a){ a.tabIndex = -1; });
+  rail.parentNode.appendChild(copy);
+
+  /* on-page player: one <dialog> shared by every card (delegated so the looped copy works too) */
+  var dlg = document.getElementById("vplayer"), v = document.getElementById("vplayer-video"), ttl = document.getElementById("vplayer-title");
+  function close(){ v.pause(); v.removeAttribute("src"); v.load(); if(dlg.open) dlg.close(); }
+  rail.parentNode.addEventListener("click", function(e){
+    var a = e.target.closest("a[data-video]"); if(!a) return;
+    e.preventDefault();
+    ttl.textContent = a.getAttribute("data-name");
+    v.src = a.getAttribute("data-video");
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+    var p = v.play(); if(p && p.catch) p.catch(function(){});
+  });
+  document.getElementById("vplayer-close").addEventListener("click", close);
+  dlg.addEventListener("click", function(e){ if(e.target === dlg) close(); });
+  dlg.addEventListener("cancel", function(e){ e.preventDefault(); close(); });
+})();
+
+/* live tracker: top 3 shops this month from the booking database (totals only, no customer data).
+   Falls back to the saved TRACKER numbers above if the request fails. */
+var SB_URL = "https://sorozowdcfukxipvnurd.supabase.co";
+var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNvcm96b3dkY2Z1a3hpcHZudXJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI4MjIzNDYsImV4cCI6MjA5ODM5ODM0Nn0.UQprREiRIsCKKINBcYOhrYGK74Vs6WtY0J7Pj0aW3NQ";
+var SHOPS = {
+  "mcr customs":["MCR Customs","Manchester · Full vehicle styling"],
+  "cj auto worx":["CJ Auto Worx","Manchester · Interior & ECU styling"],
+  "fb customs":["FB Customs","UK · Ambient & styling"],
+  "dh styling":["DH Styling","Ely · Window tinting & styling"],
+  "eco max tuning":["Eco Max Tuning","UK · Remapping & performance"],
+  "bmt customs":["BMT Customs","UK · Lighting & wraps"],
+  "kustom karz":["Kustom Karz","Birmingham · Full vehicle styling"],
+  "head on customs":["Head On Customs","Bristol · Luxury customisation"],
+  "delta auto styling":["Delta Auto Styling","Glasgow · PPF & wraps"],
+  "lighting customise":["Lighting Customise","UK · Automotive lighting"],
+  "lightnetics":["Lightnetics","UK · Automotive lighting"],
+  "ambient incs":["Ambients Inc","UK · Ambient lighting"],
+  "certified customs":["Certified Customs","UK · Auto styling"],
+  "evolve automotive":["Evolve Automotive","UK · Auto styling"],
+  "nightshade":["Nightshade Autos","UK · Auto styling"],
+  "motorluxe styling":["MotorLuxe Styling","UK · Auto styling"]
+};
+function loadTracker(){
+  var done = false;
+  function go(){ if(done) return; done = true; renderTracker(); }
+  setTimeout(go, 4000);
+  try{
+    fetch(SB_URL + "/rest/v1/rpc/website_top_shops", {
+      method:"POST",
+      headers:{ "apikey":SB_KEY, "Authorization":"Bearer " + SB_KEY, "Content-Type":"application/json" },
+      body:"{}"
+    }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(rows){
+        if(!done && rows && rows.length){
+          window.TRACKER = {
+            month: new Date().toLocaleDateString("en-GB", { timeZone:"Europe/London", month:"long", year:"numeric" }),
+            synced: rows[0].synced,
+            tops: rows.map(function(r){
+              var s = SHOPS[r.client] || [r.client.replace(/\b\w/g, function(c){ return c.toUpperCase(); }), "UK · Auto styling"];
+              return { name:s[0], where:s[1], jobs:Number(r.jobs), value:Number(r.value) };
+            })
+          };
+        }
+        go();
+      })["catch"](go);
+  }catch(e){ go(); }
+}
+
+/* tracker panel + live light: green while the last sync is under 90 minutes old */
+function renderTracker(){
+  var T = window.TRACKER; if(!T) return;
+  var TZ = "Europe/London";
+  var gbp = function(n){ return "£" + Math.round(n).toLocaleString("en-GB"); };
+  var total = 0, jobs = 0;
+  T.tops.forEach(function(c){ total += c.value; jobs += c.jobs; });
+  var period = T.window || T.month;
+  document.getElementById("t-month").textContent = "in " + (T.window || T.month.split(" ")[0]) + ".";
+  document.getElementById("t-total").textContent = gbp(total);
+  document.getElementById("t-sub").textContent = "across " + jobs + " jobs for our top three shops in " + period;
+  var tops = document.getElementById("t-tops");
+  T.tops.forEach(function(c, i){
+    var row = el("div","top"), l = el("div"), r = el("div","val");
+    l.appendChild(el("h4","",c.name)); l.appendChild(el("span","rank","#" + (i + 1) + " · " + c.where));
+    r.appendChild(el("b","",gbp(c.value))); r.appendChild(el("span","",c.jobs + " jobs"));
+    row.appendChild(l); row.appendChild(r); tops.appendChild(row);
+  });
+
+  var synced = new Date(T.synced);
+  function hm(d){ return d.toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"}); }
+  function day(d){ return d.toLocaleDateString("en-GB",{timeZone:TZ}); }
+  function paint(){
+    var box = document.getElementById("t-live"), txt = document.getElementById("t-live-text");
+    if((Date.now() - synced) / 60000 < 90){ box.classList.remove("stale"); txt.textContent = "Live · synced " + hm(synced); }
+    else {
+      box.classList.add("stale");
+      txt.textContent = "Last synced " + (day(synced) === day(new Date()) ? "" : synced.toLocaleDateString("en-GB",{timeZone:TZ,day:"numeric",month:"short"}) + " ") + hm(synced);
+    }
+  }
+  paint(); setInterval(paint, 60000);
+
+  /* ticker bar along the top: same numbers as the panel, so it stays as fresh as the hourly sync */
+  var bar = document.getElementById("tbar-track");
+  if(bar){
+    var month = T.window || T.month.split(" ")[0];
+    var items = [["live", "Live from our tracker · synced " + hm(synced)]];
+    T.tops.forEach(function(c){ items.push(["", c.name + ": ", c.jobs + " jobs · " + gbp(c.value) + " booked in " + month]); });
+    items.push(["", "Top three shops: ", gbp(total) + " booked in " + month]);
+    function fill(track){
+      items.forEach(function(it, i){
+        var s = el("span");
+        if(it[0] === "live"){ s.appendChild(el("i")); s.appendChild(document.createTextNode(it[1])); }
+        else { s.appendChild(document.createTextNode(it[1])); s.appendChild(el("b","",it[2])); }
+        track.appendChild(s);
+        track.appendChild(el("span","sep","◆"));
+      });
+    }
+    fill(bar);
+    var copy2 = el("div","tbar-track"); copy2.setAttribute("aria-hidden","true"); fill(copy2);
+    bar.parentNode.appendChild(copy2);
+  }
+}
+loadTracker();
+
+/* hero background: loop only the ambient-lighting stretch of the clip (2.6s to 8s) */
+(function(){
+  var v = document.getElementById("hero-bg"); if(!v) return;
+  var A = 2.6, B = 8.0;
+  v.muted = true;
+  v.addEventListener("loadedmetadata", function(){ v.currentTime = A; });
+  v.addEventListener("playing", function(){ v.classList.add("on"); });
+  v.addEventListener("timeupdate", function(){ if(v.currentTime >= B || v.currentTime < A - .2){ v.currentTime = A; } });
+  v.addEventListener("ended", function(){ v.currentTime = A; v.play().catch(function(){}); });
+  var p = v.play(); if(p && p.catch) p.catch(function(){});
+})();
+
+/* pick your trade: figures from the booking tracker (value > 0), middle half of job values = "typical" */
+(function(){
+  var TRADES = [
+    { tab:"Ambient lighting", title:"Ambient lighting", jobs:449, range:"£280–£440", median:"£340",
+      leak:"People see a reel at night, send a message, and have gone cold by the morning. Whoever replies first gets the job.",
+      fix:"Ads built from your own reels, a reply within minutes including evenings and weekends, and an offer to add stars once they're interested." },
+    { tab:"Starlights", title:"Starlight headliners", jobs:60, range:"£550–£900", median:"£750",
+      leak:"A big-ticket job, so buyers compare shops and want reassurance before they commit. Most enquiries die after the first quote.",
+      fix:"Finished roofs front and centre, follow-up for days rather than one message, and ambient + stars sold as one package." },
+    { tab:"Window tinting", title:"Window tinting", jobs:191, range:"£100–£180", median:"£130",
+      leak:"Heavily price-shopped. Customers message three shops and book whoever answers first with a clear price.",
+      fix:"An instant reply with a clear quote, then the step up from rears-only to the full car before the slot is booked." },
+    { tab:"Remapping", title:"Remapping & tuning", jobs:157, range:"£280–£580", median:"£280",
+      leak:"Research-heavy buyers ask about power figures, warranty and dyno sheets, and drift off if nobody answers properly.",
+      fix:"Technical questions answered fast and in plain English, then followed up until there's a date in the diary." },
+    { tab:"CarPlay & screens", title:"CarPlay & digital dashes", jobs:73, range:"£350–£450", median:"£380",
+      leak:"Every enquiry starts with \"will it fit my car?\". Leave that unanswered and they buy a cheap unit online instead.",
+      fix:"The car is qualified in the first message, the right kit is confirmed, and the fitting is booked in the same conversation." },
+    { tab:"Wraps & PPF", title:"Wraps & PPF", jobs:9, range:"£1,400–£2,600", median:"£2,425", note:"Early figures: based on 9 jobs so far.",
+      leak:"The biggest tickets with the longest decisions. Quotes go out and nobody chases them.",
+      fix:"Follow-up over weeks rather than days, and a deposit to lock the slot once they say yes." }
+  ];
+  var tabs = document.getElementById("trade-tabs"), panel = document.getElementById("trade-panel");
+  if(!tabs || !panel) return;
+  function show(i){
+    var t = TRADES[i];
+    [].forEach.call(tabs.children, function(b, j){ b.setAttribute("aria-selected", j === i ? "true" : "false"); b.tabIndex = j === i ? 0 : -1; });
+    panel.innerHTML = "";
+    var top = el("div","tp-top"), l = el("div");
+    l.appendChild(el("span","kicker hot","Your trade")); l.appendChild(el("h3","",t.title)); top.appendChild(l);
+    var nums = el("div","tp-nums");
+    [[t.range,"Typical job"],[t.median,"Median job"],[t.jobs.toLocaleString("en-GB"),"Jobs we've booked"]].forEach(function(n){
+      var d = el("div"); d.appendChild(el("b","",n[0])); d.appendChild(el("span","",n[1])); nums.appendChild(d);
+    });
+    top.appendChild(nums); panel.appendChild(top);
+    var cols = el("div","tp-cols");
+    [["Where the money leaks", t.leak],["What we do about it", t.fix]].forEach(function(c){
+      var d = el("div"); d.appendChild(el("h4","",c[0])); d.appendChild(el("p","",c[1])); cols.appendChild(d);
+    });
+    panel.appendChild(cols);
+    if(t.note) panel.appendChild(el("p","tp-note",t.note));
+  }
+  TRADES.forEach(function(t, i){
+    var b = el("button","",t.tab); b.type = "button"; b.setAttribute("role","tab");
+    b.addEventListener("click", function(){ show(i); });
+    b.addEventListener("keydown", function(e){
+      if(e.key === "ArrowRight" || e.key === "ArrowLeft"){ var n = (i + (e.key === "ArrowRight" ? 1 : TRADES.length - 1)) % TRADES.length; show(n); tabs.children[n].focus(); }
+    });
+    tabs.appendChild(b);
+  });
+  show(0);
+})();
+
+/* sliding strips (client logos, reviews): duplicate each track so the slide loops seamlessly */
+["brand-track","rv-track"].forEach(function(id){
+  var t = document.getElementById(id); if(!t) return;
+  var c = t.cloneNode(true); c.removeAttribute("id"); c.setAttribute("aria-hidden","true");
+  t.parentNode.appendChild(c);
+});
+
+/* copy buttons */
+document.querySelectorAll(".copy").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var text=btn.getAttribute("data-copy"),original=btn.textContent;
+    function done(msg){btn.textContent=msg;setTimeout(function(){btn.textContent=original},1800)}
+    function select(){
+      var n=document.getElementById(btn.getAttribute("data-src"));
+      if(n){var r=document.createRange();r.selectNodeContents(n);var s=window.getSelection();s.removeAllRanges();s.addRange(r);done("Selected")}
+      else{done("Copy manually")}
+    }
+    try{navigator.clipboard.writeText(text).then(function(){done("Copied")},select)}catch(e){select()}
+  });
+});
+
+</script>
+</body>
+</html>

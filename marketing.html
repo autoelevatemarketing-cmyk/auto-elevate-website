@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marketing · Auto Elevate Marketing</title>
+<link rel="icon" href="logo-mark.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:t;border-left:1px solid var(--line-2);margin-left:10px}
+.timeline li{position:relative;padding:0 0 28px 30px;counter-increment:t}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:counter(t);position:absolute;left:-12px;top:0;width:23px;height:23px;border-radius:50%;background:var(--bg);border:1px solid var(--accent);color:var(--accent);font-family:var(--mono);font-size:.66rem;display:grid;place-items:center}
+.timeline h3{margin-bottom:4px}
+.timeline p{color:var(--muted);font-size:.92rem;max-width:60ch}
+.channels{display:grid;gap:12px}
+.channel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:10px}
+.channel ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.channel li{display:flex;gap:10px;font-size:.9rem;color:var(--muted)}
+.channel li::before{content:"";flex-shrink:0;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:9px}
+.ledger{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.86rem}
+.ledger-wrap{overflow-x:auto}
+.ledger table{width:100%;border-collapse:collapse;min-width:520px}
+.ledger th,.ledger td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.ledger th{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);font-weight:500}
+.ledger td.num{font-variant-numeric:tabular-nums;text-align:right}
+.ledger th.num{text-align:right}
+.ledger tr:last-child td{border-bottom:0}
+.ledger .flag{color:var(--accent-2)}
+.ledger caption{caption-side:bottom;padding:10px 14px;text-align:left;color:var(--muted-2);font-size:.74rem}
+.box{display:inline-block;width:14px;height:14px;border:1px solid var(--line-2);border-radius:3px;vertical-align:middle}
+.box.on{background:var(--accent);border-color:var(--accent)}
+@media (min-width:760px){.channels{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="rail hrow">
+    <a class="logo" href="index.html"><img class="mark" src="logo-mark.png" alt=""><b>Auto Elevate Marketing</b></a>
+    <nav id="nav" aria-label="Main">
+      <a href="marketing.html" aria-current="page">Marketing</a>
+      <a href="websites.html">Websites</a>
+      <a href="team.html">Team</a>
+      <a href="index.html#results">Results</a>
+    </nav>
+    <div class="hright">
+      <a class="btn btn-primary btn-sm" href="index.html#book">Book a call</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="phero">
+  <div class="rail narrow">
+    <span class="kicker hot">Marketing</span>
+    <h1>Marketing that ends in a <span class="ser">booked job.</span></h1>
+    <p class="lede" style="margin-inline:auto">Clicks and likes don't pay for a unit. We run the ads, answer every enquiry and chase it until there's a date in your diary, then show you every job we booked.</p>
+    <div class="ctas" style="justify-content:center">
+      <a class="btn btn-primary" href="index.html#book">Book a strategy call</a>
+      <a class="btn btn-ghost" href="#process">How a lead gets booked</a>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- WHERE LEADS COME FROM -->
+<section class="band">
+  <div class="rail">
+    <div class="sec-top center">
+      <span class="kicker hot">Where the work comes from</span>
+      <h2>Two sources. <span class="ser">One team</span> answering both.</h2>
+      <p class="lede">Most agencies only care about the leads their ads bring in. We handle everything that lands in your inbox.</p>
+    </div>
+    <div class="channels">
+      <div class="channel">
+        <span class="kicker hot">01 · Paid</span>
+        <h3>Meta ads on Facebook and Instagram</h3>
+        <ul>
+          <li>Separate campaigns for the jobs you want more of, not one generic ad for the whole shop</li>
+          <li>Targeted to people near your unit, so enquiries come from your own area</li>
+          <li>Creative made from your own footage: your builds, your cars, your unit</li>
+          <li>New ads tested all the time, and the ones that don't book get switched off</li>
+        </ul>
+      </div>
+      <div class="channel">
+        <span class="kicker hot">02 · Yours</span>
+        <h3>Every enquiry from your own channels</h3>
+        <ul>
+          <li>Instagram and Facebook DMs and comments</li>
+          <li>Google enquiries and WhatsApp messages</li>
+          <li>Website and contact forms</li>
+          <li>Old enquiries that never booked, picked back up</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- PROCESS -->
+<section class="band" id="process">
+  <div class="rail split">
+    <div class="sec-top">
+      <span class="kicker hot">From enquiry to booking</span>
+      <h2>What happens to <span class="ser">every lead.</span></h2>
+      <p class="lede">The same process for every enquiry, whether it came from an ad or a DM on a Sunday night. Our team works the phones, WhatsApp, SMS and email so you can stay in the bay.</p>
+    </div>
+    <ol class="timeline">
+      <li><h3>Answered within minutes</h3><p>A real reply as soon as the enquiry comes in. Most leads book with whoever answers first.</p></li>
+      <li><h3>Qualified and quoted</h3><p>We find out the car, the job and the budget, then quote using your prices and your rules.</p></li>
+      <li><h3>Followed up until it's a yes or a no</h3><p>No reply? We keep going by phone, WhatsApp, SMS and email. One message and a shrug is how most enquiries get lost.</p></li>
+      <li><h3>Booked into your diary</h3><p>A date, a time and the job details, straight into your calendar. Deposits taken where you want them.</p></li>
+      <li><h3>Reminded so they turn up</h3><p>Confirmation, day-before and same-day messages, so the slot you kept free doesn't end up a no-show.</p></li>
+      <li><h3>Picked back up later</h3><p>Anyone who didn't book goes onto a reactivation list and gets another message down the line.</p></li>
+    </ol>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- WHAT YOU SEE -->
+<section class="band">
+  <div class="rail split">
+    <div class="sec-top">
+      <span class="kicker hot">What you see</span>
+      <h2>Every booking, <span class="ser">on the record.</span></h2>
+      <p class="lede">Every job we book goes into our tracker with the service, the value and the date. Before we bill anything based on bookings, you get the itemised list, with a column to tick anything that didn't go ahead.</p>
+      <div class="grid2" style="margin-top:24px">
+        <div class="card"><h3>Your own CRM</h3><p>Every lead and every conversation, in an account in your name.</p></div>
+        <div class="card"><h3>Weekly reports</h3><p>Leads, bookings and what the ads cost, every week.</p></div>
+        <div class="card"><h3>Monthly strategy call</h3><p>What worked, what didn't, and what we push next month.</p></div>
+        <div class="card"><h3>Nothing hidden</h3><p>Cancellations and no-shows come off. Your ad account stays yours.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="ledger">
+        <div class="ledger-wrap">
+          <table>
+            <caption>How the monthly list looks. Example rows, not a real client.</caption>
+            <thead><tr><th>Date</th><th>Service</th><th class="num">Value</th><th>Didn't go ahead?</th></tr></thead>
+            <tbody>
+              <tr><td>3 Nov</td><td>Starlight headliner</td><td class="num">£650</td><td><span class="box" aria-label="No"></span></td></tr>
+              <tr><td>4 Nov</td><td>Ambient lighting</td><td class="num">£399</td><td><span class="box" aria-label="No"></span></td></tr>
+              <tr><td>6 Nov</td><td>Window tint, rears</td><td class="num">£180</td><td><span class="box on" aria-label="Yes"></span> <span class="flag">No-show</span></td></tr>
+              <tr><td>8 Nov</td><td>Ambient + stars</td><td class="num">£900</td><td><span class="box" aria-label="No"></span></td></tr>
+              <tr><td>11 Nov</td><td>Wireless CarPlay</td><td class="num">£450</td><td><span class="box" aria-label="No"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- SERVICES WE RUN ADS FOR -->
+<section class="band">
+  <div class="rail center">
+    <div class="sec-top">
+      <span class="kicker hot">What we run ads for</span>
+      <h2>Built for <span class="ser">styling work.</span></h2>
+      <p class="lede">We only work with auto styling shops in the UK and USA, so we already know what each job is worth and what a styling customer responds to.</p>
+    </div>
+    <div class="chips">
+      <span>Window tinting</span><span>Wraps</span><span>Paint protection film</span><span>Ambient lighting</span><span>Starlight headliners</span><span>Remaps</span><span>CarPlay &amp; screens</span><span>Body kits</span><span>Steering wheels</span><span>Security &amp; trackers</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="rail">
+    <div class="cta-band">
+      <h2>See what it would book <span class="ser">for your shop.</span></h2>
+      <p class="lede">A 30-minute call. We look at your area, your services and your capacity, and tell you straight whether it'll work.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="index.html#book">Book a strategy call</a>
+        <a class="btn btn-ghost" href="https://wa.me/447984164704?text=Hi%20Reuben%2C%20I%27d%20like%20to%20talk%20about%20getting%20more%20bookings%20for%20my%20shop." target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="rail">
+    <div class="frow">
+      <a href="index.html"><img class="flogo" src="logo-full.png" alt="Auto Elevate Marketing"></a>
+      <div class="flinks"><a href="marketing.html">Marketing</a><a href="websites.html">Websites</a><a href="team.html">Team</a><a href="careers.html">Careers</a><a href="privacy.html">Privacy</a><a href="sms-terms.html">SMS terms</a><a href="https://stupendous-pie-cd0c61.netlify.app/" target="_blank" rel="noopener">Team login</a><a href="index.html#book">Book a call</a><a href="https://wa.me/447984164704" target="_blank" rel="noopener" style="color:var(--accent)">WhatsApp 07984 164704</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="nav.js"></script>
+</body>
+</html>

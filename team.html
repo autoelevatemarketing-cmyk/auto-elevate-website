@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Team · Auto Elevate Marketing</title>
+<link rel="icon" href="logo-mark.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.founder{display:grid;gap:28px;align-items:center}
+.photo{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center top;border-radius:14px;border:1px solid var(--line-2);background:var(--surface)}
+.founder .photo{max-width:420px}
+.role{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.founder p{color:var(--muted);max-width:56ch}
+.big-num{font-size:clamp(2.4rem,5vw,3.2rem);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--accent)}
+@media (min-width:760px){.founder{grid-template-columns:.8fr 1.2fr}}
+.people{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-bottom:clamp(28px,4vw,40px)}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 16px;display:grid;justify-items:center;gap:6px;text-align:center}
+.avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px;background:radial-gradient(90% 90% at 30% 20%,rgba(240,96,31,.35),rgba(240,96,31,.08));border:1px solid rgba(240,96,31,.35);font-size:1.6rem;font-weight:800;letter-spacing:-.03em;color:var(--fg);object-fit:cover}
+.person h3{font-size:1.05rem}
+@media (min-width:760px){.people{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="rail hrow">
+    <a class="logo" href="index.html"><img class="mark" src="logo-mark.png" alt=""><b>Auto Elevate Marketing</b></a>
+    <nav id="nav" aria-label="Main">
+      <a href="marketing.html">Marketing</a>
+      <a href="websites.html">Websites</a>
+      <a href="team.html" aria-current="page">Team</a>
+      <a href="index.html#results">Results</a>
+    </nav>
+    <div class="hright">
+      <a class="btn btn-primary btn-sm" href="index.html#book">Book a call</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="phero">
+  <div class="rail narrow">
+    <span class="kicker hot">Meet the team</span>
+    <h1>The people <span class="ser">filling your diary.</span></h1>
+    <p class="lede" style="margin-inline:auto">A small team that only works with auto styling shops, across the UK and USA. Ads, follow-up and bookings, all in-house.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="rail founder">
+    <img class="photo" src="team/reuben.jpg" alt="Reuben Baker">
+    <div>
+      <span class="role">Founder</span>
+      <h2 style="margin-top:10px">Reuben Baker</h2>
+      <p style="margin-top:16px">Reuben started Auto Elevate to fix the thing that loses styling shops the most money: enquiries that never get a proper reply. He looks after the ads, the strategy and every shop we work with.</p>
+      <div class="ctas"><a class="btn btn-ghost btn-sm" href="index.html#book">Book a call with Reuben</a></div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<section class="band">
+  <div class="rail">
+    <div class="sec-top center">
+      <span class="kicker hot">Sales &amp; bookings</span>
+      <h2>The team answering <span class="ser">your enquiries.</span></h2>
+      <p class="lede">Three people whose whole job is turning your enquiries into booked jobs. They reply, quote, follow up and book straight into your diary, across calls, WhatsApp, SMS, email and your socials.</p>
+    </div>
+    <!-- Team members: swap the initials span for <img class="avatar" src="team/name.jpg" alt=""> once photos are in team/ -->
+    <div class="people">
+      <div class="person"><span class="avatar" aria-hidden="true">J</span><h3>Jerome</h3><span class="role">Sales &amp; bookings</span></div>
+      <div class="person"><span class="avatar" aria-hidden="true">R</span><h3>Rica</h3><span class="role">Sales &amp; bookings</span></div>
+      <div class="person"><span class="avatar" aria-hidden="true">M</span><h3>Mustafa</h3><span class="role">Media buyer · Ads</span></div>
+      <div class="person"><span class="avatar" aria-hidden="true">Y</span><h3>Yoji</h3><span class="role">Sales &amp; bookings</span></div>
+    </div>
+    <div class="grid3">
+      <div class="card"><span class="big-num">Minutes</span><h3>To reply to a new lead</h3><p>Every enquiry gets a real person straight away, not an auto-reply and a callback tomorrow.</p></div>
+      <div class="card"><span class="big-num">Mon–Sat</span><h3>Covering your inbox</h3><p>Evenings and Saturdays are when most styling enquiries come in, so that's when the team is on.</p></div>
+      <div class="card"><span class="big-num">Styling only</span><h3>No generic call centre</h3><p>They know a starlight from a tint and quote using your prices, your rules and your diary.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="rail">
+    <div class="cta-band" style="margin-bottom:16px;text-align:left;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+      <div><span class="kicker hot">We're hiring</span><h3 style="margin-top:8px;font-size:1.3rem">Great at sales? Join the team.</h3><p class="muted" style="margin-top:6px;font-size:.92rem">We're looking for closers who can book 100+ jobs a month.</p></div>
+      <a class="btn btn-ghost" href="careers.html">See the role →</a>
+    </div>
+    <div class="cta-band">
+      <h2>Talk to the team.</h2>
+      <p class="lede">A 30-minute call with Reuben about your shop, your area and what you want more of.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="index.html#book">Book a strategy call</a>
+        <a class="btn btn-ghost" href="https://wa.me/447984164704" target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="rail">
+    <div class="frow">
+      <a href="index.html"><img class="flogo" src="logo-full.png" alt="Auto Elevate Marketing"></a>
+      <div class="flinks"><a href="marketing.html">Marketing</a><a href="websites.html">Websites</a><a href="team.html">Team</a><a href="careers.html">Careers</a><a href="privacy.html">Privacy</a><a href="sms-terms.html">SMS terms</a><a href="https://stupendous-pie-cd0c61.netlify.app/" target="_blank" rel="noopener">Team login</a><a href="https://wa.me/447984164704" target="_blank" rel="noopener" style="color:var(--accent)">WhatsApp 07984 164704</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="nav.js"></script>
+</body>
+</html>
