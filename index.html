@@ -380,27 +380,6 @@ footer{border-top:1px solid var(--line);padding-block:32px;color:var(--muted-2);
 
 /* The strips (ticker, logos, testimonials, reviews) always auto-scroll, even with the OS "reduce motion" setting on. */
 </style>
-<!-- Meta Pixel -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1122288688888052');
-fbq('track', 'PageView');
-
-// Counts a WhatsApp tap as a lead, once per visit
-var leadSent = false;
-document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
-  if (a && !leadSent) { leadSent = true; fbq('track', 'Lead'); }
-});
-</script>
-<!-- End Meta Pixel -->
 </head>
 <body><div class="tbar" aria-label="Live from our booking tracker">
   <div class="tbar-track" id="tbar-track"></div>

@@ -1,4 +1,4 @@
-/* Google Analytics (Google tag GTM-N7CV2XPK -> GA4 G-2D1XYRKYZG), only after the visitor accepts.
+/* Google Analytics (Google tag GTM-N7CV2XPK -> GA4 G-2D1XYRKYZG) and the Meta Pixel, only after the visitor accepts.
    - Shows a small cookie banner until they choose; the choice is kept in localStorage ("aem-consent").
    - Adds a "Cookie settings" link to the footer so they can change their mind.
    - Sends named events: whatsapp_click, book_call_click, vsl_sound_on, testimonial_play.
@@ -22,12 +22,26 @@
     document.head.appendChild(s);
   }
 
+  /* Meta Pixel 1122288688888052: same consent as GA (standard Meta base code, loaded only after Accept) */
+  var PIXEL = "1122288688888052", pixelOn = false, leadSent = false;
+  function loadPixel(){
+    if (pixelOn) return; pixelOn = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";
+    n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", PIXEL);
+    fbq("track", "PageView");
+  }
+
+  function loadAll(){ loadGA(); loadPixel(); }
+
   function track(name, params){ if (loaded) gtag("event", name, params || {}); }
 
-  function clearGACookies(){
+  function clearTrackingCookies(){
     document.cookie.split(";").forEach(function(c){
       var n = c.split("=")[0].trim();
-      if (/^_ga/.test(n)) {
+      if (/^(_ga|_fbp|_fbc)/.test(n)) {
         var host = location.hostname.replace(/^www\./, "");
         ["", "; domain=" + host, "; domain=." + host].forEach(function(d){
           document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
@@ -53,13 +67,13 @@
     banner = document.createElement("div");
     banner.className = "ck"; banner.setAttribute("role", "dialog"); banner.setAttribute("aria-label", "Cookie choice");
     banner.innerHTML =
-      "<p>We'd like to use analytics cookies (Google Analytics) to see which pages are useful, so we can improve the site. " +
+      "<p>We'd like to use cookies from Google Analytics and the Meta Pixel to see which pages are useful and how our ads perform. " +
       "The site works the same either way. <a href=\"privacy.html#cookies\">Privacy policy</a></p>" +
       "<div class=\"ck-btns\"><button type=\"button\" class=\"ck-no\">Reject</button><button type=\"button\" class=\"ck-yes\">Accept</button></div>";
-    banner.querySelector(".ck-yes").onclick = function(){ setChoice("granted"); hideBanner(); loadGA(); };
+    banner.querySelector(".ck-yes").onclick = function(){ setChoice("granted"); hideBanner(); loadAll(); };
     banner.querySelector(".ck-no").onclick = function(){
       var was = getChoice(); setChoice("denied"); hideBanner();
-      if (was === "granted") { clearGACookies(); location.reload(); }
+      if (was === "granted") { clearTrackingCookies(); location.reload(); }
     };
     document.body.appendChild(banner);
   }
@@ -81,7 +95,10 @@
     if (a) {
       var h = a.getAttribute("href") || "";
       var where = a.closest("header") ? "header" : a.closest("footer") ? "footer" : "page";
-      if (h.indexOf("wa.me") > -1) track("whatsapp_click", { link_text:(a.textContent||"").trim().slice(0,60), placement:where });
+      if (h.indexOf("wa.me") > -1) {
+        track("whatsapp_click", { link_text:(a.textContent||"").trim().slice(0,60), placement:where });
+        if (pixelOn && !leadSent) { leadSent = true; fbq("track", "Lead"); }   /* one Meta Lead per visit */
+      }
       else if (h.indexOf("leadconnectorhq.com/widget/bookings") > -1) track("book_call_click", { link_text:(a.textContent||"").trim().slice(0,60), placement:where });
     }
     var s = t.closest(".vsl-sound");
@@ -101,8 +118,8 @@
   function start(){
     addFooterLink();
     var c = getChoice();
-    if (c === "granted") loadGA();
-    else if (c === "denied") clearGACookies();   /* GA can rewrite a cookie as the page unloads, so clear again here */
+    if (c === "granted") loadAll();
+    else if (c === "denied") clearTrackingCookies();   /* GA can rewrite a cookie as the page unloads, so clear again here */
     else showBanner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

@@ -8,27 +8,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="legal.css">
-<!-- Meta Pixel -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1122288688888052');
-fbq('track', 'PageView');
-
-// Counts a WhatsApp tap as a lead, once per visit
-var leadSent = false;
-document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
-  if (a && !leadSent) { leadSent = true; fbq('track', 'Lead'); }
-});
-</script>
-<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -162,7 +141,9 @@ document.addEventListener('click', function (e) {
   <section id="cookies">
     <h2>9. Cookies and tracking</h2>
     <p>Our website may use cookies and similar technology, such as the Meta Pixel and Google tags, to measure how our ads perform and which pages lead to enquiries. Where the law requires it, we'll ask for your consent before setting non-essential cookies, and you can change your mind at any time. You can also block or delete cookies in your browser settings.</p>
-    <p><b>Google Analytics.</b> If you click Accept on our cookie banner, we use Google Analytics (provided by Google) to see how visitors use the site: which pages they view, how they found us, roughly where they are (country or city), their device type, and clicks on our WhatsApp and booking buttons. Google Analytics sets cookies whose names start with <code>_ga</code>, which last up to 2 years. We don't use it for advertising. If you click Reject, Google Analytics doesn't run. To change your choice, use the <b>Cookie settings</b> link at the bottom of any page.</p>
+    <p><b>Google Analytics.</b> If you click Accept on our cookie banner, we use Google Analytics (provided by Google) to see how visitors use the site: which pages they view, how they found us, roughly where they are (country or city), their device type, and clicks on our WhatsApp and booking buttons. Google Analytics sets cookies whose names start with <code>_ga</code>, which last up to 2 years. We don't use Google Analytics for advertising.</p>
+    <p><b>Meta Pixel.</b> If you click Accept, we also use the Meta Pixel (provided by Meta, which runs Facebook and Instagram) to measure how our ads perform: it records page visits and when you tap one of our WhatsApp buttons. It sets cookies named <code>_fbp</code> and <code>_fbc</code>, which last up to 3 months. Meta may use this information as described in its own privacy policy.</p>
+    <p>If you click Reject, neither Google Analytics nor the Meta Pixel runs. To change your choice, use the <b>Cookie settings</b> link at the bottom of any page.</p>
   </section>
 
   <section id="rights">
