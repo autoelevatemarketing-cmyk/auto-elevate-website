@@ -52,20 +52,20 @@ label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
 <section id="s-intro" class="wrap">
  <div class="hero">
   <div>
-   <div class="note" style="color:var(--acc);font-weight:700;font-size:14px">UK phone sales · assessment</div>
-   <h1>Ten calls. <em>Book three.</em></h1>
-   <p class="lede">This is how we hire closers. You'll ring 10 people who enquired about car styling (ambient lighting, starlights and more) for one of the shops we work with. They answer out loud, they push back, and each has their own reason for holding back. Your job is to book the job: a day in the diary and the deposit agreed on the call.</p>
-   <div class="rules">
+   <div class="note" style="color:var(--acc);font-weight:700;font-size:14px" id="iK">UK phone sales · assessment</div>
+   <h1 id="iH">Ten calls. <em>Book three.</em></h1>
+   <p class="lede" id="iL">This is how we hire closers. You'll ring 10 people who enquired about car styling (ambient lighting, starlights and more) for one of the shops we work with. They answer out loud, they push back, and each has their own reason for holding back. Your job is to book the job: a day in the diary and the deposit agreed on the call.</p>
+   <div class="rules" id="iRules">
     <div><b>10 calls</b><span>Ten different customers, one after another. You can take a break between calls.</span></div>
     <div><b>3 to pass</b><span>A booking counts when they agree a specific day and the deposit (or finance) on the call.</span></div>
     <div><b>No re-dials</b><span>Every call counts once they answer. Closing or refreshing the page mid-call counts as not booked.</span></div>
     <div><b>60–90 mins</b><span>Use Chrome or Edge on a laptop, in a quiet room, with a microphone.</span></div>
    </div>
-   <p class="note">Before you start, you'll get a full briefing pack: the products, what's included, prices and how a great call goes. Read it properly, because the customers notice if you don't know your stuff. Then you get <b style="color:var(--ink)">up to 5 practice calls</b> with different customers, with coaching after each one. They don't count towards your score.</p>
+   <p class="note" id="iNote">Before you start, you'll get a full briefing pack: the products, what's included, prices and how a great call goes. Read it properly, because the customers notice if you don't know your stuff. Then you get <b style="color:var(--ink)">up to 5 practice calls</b> with different customers, with coaching after each one. They don't count towards your score.</p>
   </div>
   <div class="card">
-   <h2 style="font-size:24px;margin-bottom:6px">Start the test</h2>
-   <p class="note" style="margin-bottom:14px">One attempt per person.</p>
+   <h2 style="font-size:24px;margin-bottom:6px" id="iCardH">Start the test</h2>
+   <p class="note" style="margin-bottom:14px" id="iCardS">One attempt per person.</p>
    <div id="browserWarn" class="warn" hidden>Your browser can't turn speech into text. Please open this link in <b>Chrome</b> or <b>Edge</b> on a laptop or desktop. You can still type, but this is a phone test, so talk if you can.</div>
    <div id="noCode" class="warn" hidden>This link is missing its access code. Use the exact link you were sent.</div>
    <div class="form">
@@ -73,7 +73,7 @@ label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
     <input type="email" id="fEmail" placeholder="Email" autocomplete="email" aria-label="Email">
     <input type="tel" id="fPhone" placeholder="Mobile number" autocomplete="tel" aria-label="Mobile number">
    </div>
-   <label class="chk"><input type="checkbox" id="fOk"> <span>I understand my calls are saved as text transcripts and reviewed by Auto Elevate Marketing for this job application. No audio is recorded.</span></label>
+   <label class="chk"><input type="checkbox" id="fOk"> <span id="iConsent">I understand my calls are saved as text transcripts and reviewed by Auto Elevate Marketing for this job application. No audio is recorded.</span></label>
    <button class="btn acc" id="fGo" style="width:100%" disabled>Continue to the briefing pack</button>
    <div class="err" id="fErr"></div>
   </div>
@@ -120,7 +120,7 @@ label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
  <div class="note" style="color:var(--acc);font-weight:700;font-size:14px">Step 2 of 4 · Sound check</div>
  <h1>Can you hear them, and can they hear you?</h1>
  <div class="mstep" id="ms1"><span class="n">1</span><div><b>Turn your volume up and play a customer's voice.</b><br><button class="btn" id="mPlay" style="margin-top:10px">Play a test voice</button></div></div>
- <div class="mstep" id="ms2"><span class="n">2</span><div><b>Hold the button (or the space bar) and say "Hi, it's MCR Customs".</b> Your browser will ask to use your microphone: click Allow.<br><button class="btn" id="mTalk" style="margin-top:10px">Hold to talk</button><div class="heard" id="mHeard">What we hear appears here…</div></div></div>
+ <div class="mstep" id="ms2"><span class="n">2</span><div><b>Click the button and say "Hi, it's MCR Customs".</b> Your browser will ask to use your microphone: click Allow. It stops listening when you pause.<br><button class="btn" id="mTalk" style="margin-top:10px">Test my mic</button><div class="heard" id="mHeard">What we hear appears here…</div></div></div>
  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px"><button class="btn acc" id="mGo" disabled>I'm ready</button><button class="btn" id="mSkip">My mic isn't working: I'll type</button></div>
 </section>
 
@@ -157,7 +157,9 @@ label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
 .rnd svg{width:32px;height:32px}
 .dial{background:var(--ok);color:#03210f}
 .talk{background:var(--acc);color:#1a0800}
-.talk.on{background:#fff;color:#1a0800;box-shadow:0 0 0 10px rgba(240,96,31,.25)}
+.talk.on{background:#fff;color:#1a0800;box-shadow:0 0 0 10px rgba(240,96,31,.25);animation:lis 1.4s infinite}
+@keyframes lis{50%{box-shadow:0 0 0 16px rgba(240,96,31,.12)}}
+.talk.muted{background:var(--s3);color:var(--mute)}
 .hang{width:58px;height:58px;background:#d9362b;color:#fff;justify-self:end}
 .hang svg{width:28px;height:28px}
 .clock{font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px}
@@ -172,6 +174,9 @@ label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
 .pcust[aria-pressed=true]{border-color:var(--acc)}
 .pcust .a{width:44px;height:44px;border-radius:50%;background:var(--s3);display:grid;place-items:center;font-weight:800;color:var(--acc)}
 .fb{background:var(--s2);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.hist{display:grid;gap:6px;margin-top:10px}
+.hist div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;font-size:14px;padding:8px 10px;border-radius:10px;background:var(--s2)}
+.grp{font-size:13px;font-weight:700;color:var(--mute);margin:12px 0 2px}
 .result{border-radius:16px;padding:18px;margin-top:14px;border:1px solid var(--line);background:var(--s1)}
 .ref details{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:12px}
 .ref summary{cursor:pointer;font-weight:700;min-height:28px}
@@ -186,7 +191,7 @@ label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
    <div class="next" id="nextBox"></div>
    <div id="resultBox"></div>
    <div class="ref">
-    <details><summary>How to talk on the call</summary><p style="margin-top:8px;font-size:15px">Hold <b>space</b> (or hold the orange mic button) while you speak, and let go when you've finished. Wait for the customer to finish before you talk. If speech isn't working, type your line in the box under the phone and press Enter.</p></details>
+    <details><summary>How to talk on the call</summary><p style="margin-top:8px;font-size:15px">Just talk, like a normal phone call. When you pause, what you said is sent and the customer replies. The mic switches off while they're talking, so let them finish. Tap the mic button to mute, or press <b>space</b> to send straight away. Prefer holding a button to talk? Untick "Hands-free" under the phone. If speech isn't working, type in the box under the phone. Headphones help.</p></details>
     <details><summary>Price card (MCR Customs)</summary><div id="pcard" style="margin-top:8px"></div></details>
     <details><summary>Price finder by model</summary><div id="finder" style="margin-top:8px"></div></details>
    </div>
@@ -203,6 +208,7 @@ label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
     <button class="rnd hang" id="hang" aria-label="Hang up" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.3 14.6c4.7-4.1 12.7-4.1 17.4 0 .4.4.4 1 0 1.4l-2 2a1 1 0 0 1-1.3.1l-2.2-1.6a1 1 0 0 1-.4-.8v-2a11 11 0 0 0-5.6 0v2a1 1 0 0 1-.4.8l-2.2 1.6a1 1 0 0 1-1.3-.1l-2-2a1 1 0 0 1 0-1.4z"/></svg></button>
    </div>
    <div class="hint" id="hint"></div>
+   <label class="hint" style="display:flex;gap:8px;justify-content:center;align-items:center;cursor:pointer" id="hfWrap"><input type="checkbox" id="hf" checked style="width:18px;height:18px"> Hands-free: just talk, it sends when you pause</label>
    <div class="tbox" id="tbox" hidden><input type="text" id="tin" placeholder="Or type what you'd say, then Enter" autocomplete="off" aria-label="Type your reply"><button class="btn acc" id="tsend">Send</button></div>
   </div>
  </div>
@@ -255,8 +261,9 @@ const OBJ={
 </script>
 <script>
 {
+const TRAINING=/*TRAINING*/false;
 const API="https://sorozowdcfukxipvnurd.supabase.co/functions/v1/hiring-test";
-const LS="ae-sales-test";
+const LS=TRAINING?"ae-sales-training":"ae-sales-test";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -270,12 +277,18 @@ const auth=()=>({test_id:sess.test_id,token:sess.token});
 function show(id){for(const s of ["intro","brief","mic","call","done"])$("s-"+s).hidden=s!==id;scrollTo(0,0)}
 
 /* ---- intro ---- */
+if(TRAINING){document.title="Training line · Auto Elevate Marketing";$("iK").textContent="Sales team · training line";$("iH").innerHTML="Practise on the phone. <em>Every day.</em>";
+ $("iL").textContent="Ring any of our 13 practice customers, as often as you like. They answer out loud, push back, and each has a real reason they're holding back. After every call you get your score, the lines to fix, and what the customer was really thinking.";
+ $("iRules").innerHTML=`<div><b>13 customers</b><span>From easy warm-ups to the toughest ones in the hiring test.</span></div><div><b>Instant coaching</b><span>Scorecard, best moment, better lines, facts you got wrong.</span></div><div><b>Your history</b><span>Every call is saved. Sign in with the same email to keep it.</span></div><div><b>Use Chrome</b><span>Chrome or Edge on a laptop, with a microphone.</span></div>`;
+ $("iNote").textContent="The briefing pack (products, prices and the price finder) is one click away whenever you need it.";
+ $("iCardH").textContent="Sign in";$("iCardS").textContent="Use the same email each time to keep your call history.";$("fPhone").hidden=true;
+ $("iConsent").textContent="I understand my practice calls are saved as text so Reuben can review them with me. No audio is recorded.";$("fGo").textContent="Go to the training line"}
 if(!SR)$("browserWarn").hidden=false;
 if(!code&&!sess)$("noCode").hidden=false;
 const fchk=()=>{$("fGo").disabled=!($("fName").value.trim().length>2&&/.+@.+\..+/.test($("fEmail").value)&&$("fOk").checked&&code)};
 ["fName","fEmail","fPhone"].forEach(i=>$(i).oninput=fchk);$("fOk").onchange=fchk;
 $("fGo").onclick=async()=>{$("fGo").disabled=true;$("fErr").textContent="";
- try{const d=await api({action:"start",code,name:$("fName").value,email:$("fEmail").value,phone:$("fPhone").value});sess={test_id:d.test_id,token:d.token,briefed:false};localStorage.setItem(LS,JSON.stringify(sess));st=d.state;$("who").textContent=st.name;show("brief")}
+ try{const d=await api(TRAINING?{action:"t_start",code,name:$("fName").value,email:$("fEmail").value}:{action:"start",code,name:$("fName").value,email:$("fEmail").value,phone:$("fPhone").value});sess={test_id:d.test_id,token:d.token,briefed:false};localStorage.setItem(LS,JSON.stringify(sess));st=d.state;$("who").textContent=st.name;show(TRAINING?"mic":"brief")}
  catch(e){$("fErr").textContent=e.message;fchk()}};
 
 /* ---- briefing ---- */
@@ -290,7 +303,8 @@ function finder(id){const box=$(id);box.innerHTML=`<input type="search" class="f
  inp.oninput=draw;box.querySelectorAll("[data-mk]").forEach(b=>b.onclick=()=>{mk=mk===b.dataset.mk?"":b.dataset.mk;box.querySelectorAll("[data-mk]").forEach(x=>x.classList.toggle("on",x.dataset.mk===mk));draw()});draw()}
 finder("finderB");finder("finder");$("pcard").innerHTML=ptab();
 $("bOk").onchange=()=>$("bGo").disabled=!$("bOk").checked;
-$("bGo").onclick=()=>{sess.briefed=true;localStorage.setItem(LS,JSON.stringify(sess));show("mic")};
+if(TRAINING){$("bOk").closest("label").hidden=true;$("bGo").disabled=false;$("bGo").textContent="Back to the calls"}
+$("bGo").onclick=()=>{sess.briefed=true;localStorage.setItem(LS,JSON.stringify(sess));if(TRAINING){show("call");paintCalls();return}show("mic")};
 
 /* ---- voices ---- */
 let VO={m:null,f:null};
@@ -314,9 +328,9 @@ function stopRec(cb){if(!recOn){cb&&cb("");return}onHeard=cb;try{rec.stop()}catc
 /* ---- mic check ---- */
 $("mPlay").onclick=async()=>{await speak("Hiya, yeah, I can hear you. Is that the lighting place?","m");$("ms1").classList.add("ok");micReady()};
 const mt=$("mTalk");
-const mDown=e=>{e&&e.preventDefault();if(startRec(t=>$("mHeard").textContent=t||"…"))mt.textContent="Listening… let go when done"};
-const mUp=()=>{if(!recOn)return;stopRec(t=>{mt.textContent="Hold to talk";$("mHeard").textContent=t||"Didn't catch anything. Try again, a bit closer to the mic.";if(t){$("ms2").classList.add("ok");micReady()}})};
-mt.addEventListener("pointerdown",mDown);mt.addEventListener("pointerup",mUp);mt.addEventListener("pointercancel",mUp);
+let mTimer=0;
+mt.onclick=()=>{if(recOn)return;if(startRec(t=>{$("mHeard").textContent=t||"…";clearTimeout(mTimer);mTimer=setTimeout(()=>stopRec(done),1300)})){mt.textContent="Listening…";clearTimeout(mTimer);mTimer=setTimeout(()=>stopRec(done),6000)}};
+function done(t){mt.textContent="Test my mic";$("mHeard").textContent=t||"Didn't catch anything. Try again, a bit closer to the mic.";if(t){$("ms2").classList.add("ok");micReady()}}
 function micReady(){$("mGo").disabled=!($("ms1").classList.contains("ok")&&$("ms2").classList.contains("ok"))}
 $("mGo").onclick=()=>enterCalls();$("mSkip").onclick=()=>{typeOnly=true;enterCalls()};
 if(!SR){$("mTalk").disabled=true;$("mHeard").textContent="Speech to text isn't available in this browser. Use Chrome or Edge, or carry on and type."}
@@ -334,36 +348,76 @@ function paintPractice(){const pr=st.practice;$("cStep").textContent="Step 3 of 
  $("nextBox").querySelectorAll(".pcust").forEach(b=>b.onclick=()=>{if(live)return;pickId=b.dataset.id;paintPractice()});
  $("goReal").onclick=()=>{if(live)return;if(pr.left&&!confirm("Start the real test now? You'll lose your remaining "+pr.left+" practice call"+(pr.left>1?"s":"")+", and every call from here counts."))return;mode="test";$("resultBox").innerHTML="";$("log").innerHTML="";paintCalls()};
  ui()}
-function paintCalls(){if(mode==="practice"){paintPractice();return}if(st.done){finishTest();return}$("cStep").textContent="Step 4 of 4 · The test";
+function paintTraining(){$("cStep").textContent="Training line";$("cTitle").textContent=st.name.split(" ")[0]+"'s practice";
+ $("slots").innerHTML="";$("slots").style.display="none";
+ if(!pickId)pickId=st.customers[0].id;P=st.customers.find(c=>c.id===pickId);$("av").textContent=P.name[0];$("hsName").textContent=P.name;$("hsSub").textContent=P.car;
+ const warm=st.customers.slice(0,3),hard=st.customers.slice(3);
+ const card=c=>`<button class="pcust" data-id="${esc(c.id)}" aria-pressed="${c.id===pickId}"><span class="a">${esc(c.name[0])}</span><span><b>${esc(c.name)} · ${esc(c.car)}</b><br><span class="note">Enquired about ${esc(c.want)}</span></span></button>`;
+ $("nextBox").innerHTML=`<div class="note">${st.calls} calls so far · ${st.booked} booked · ${st.today} today</div>
+ <div class="grp">Warm-ups</div><div class="pc" style="margin-top:4px">${warm.map(card).join("")}</div>
+ <div class="grp">Hiring-test level</div><div class="pc" style="margin-top:4px">${hard.map(card).join("")}</div>
+ <button class="btn" id="openBrief" style="width:100%;margin-top:4px">Open the briefing pack</button>
+ ${st.history.length?`<div class="grp">Recent calls</div><div class="hist">${st.history.slice(0,10).map(h=>`<div><span>${esc(h.name)}</span><span style="color:${h.status==="booked"?"var(--ok)":"var(--mute)"}">${h.status==="booked"?"Booked":"Not booked"}</span><b>${h.score==null?"–":h.score+"/10"}</b></div>`).join("")}</div>`:""}`;
+ $("nextBox").querySelectorAll(".pcust").forEach(b=>b.onclick=()=>{if(live)return;pickId=b.dataset.id;paintTraining()});
+ $("openBrief").onclick=()=>{if(!live)show("brief")};ui()}
+function paintCalls(){if(mode==="training"){paintTraining();return}if(mode==="practice"){paintPractice();return}if(st.done){finishTest();return}$("cStep").textContent="Step 4 of 4 · The test";
  $("cTitle").textContent=`Call ${st.i+1} of ${st.total}`;slots($("slots"));
  P=st.next;$("av").textContent=P.name[0];$("hsName").textContent=P.name;$("hsSub").textContent=P.car;
  $("nextBox").innerHTML=`<div class="note">Up next · ${st.closed} booked so far, you need 3</div><h3 style="margin:6px 0 6px">${esc(P.name)} · ${esc(P.car)}</h3><p style="margin:0;font-size:15px">Enquired about <b>${esc(P.want)}</b> through a Facebook ad for MCR Customs. You're ringing them back as MCR Customs. When you're ready, press the green button.</p>`;
  ui()}
-function ui(){$("dial").hidden=live;$("talk").hidden=!live||typeOnly;$("hang").hidden=!live;$("tbox").hidden=!live;
- $("talk").disabled=phase!=="rep";$("tsend").disabled=phase!=="rep";$("talk").classList.toggle("on",recOn&&phase==="rep");
- $("hsState").textContent={ringing:"Ringing…",cust:P?.name+" is talking",think:P?.name+" is thinking…",rep:recOn?"Listening to you…":"Your turn",idle:""}[phase]||"";
- if(!live)hint("Press the green button to ring "+esc(P?.name||"")+".");else if(phase==="rep")hint(recOn?"Talking… let go when you've finished":typeOnly?"Type your reply below and press Enter":"Hold <kbd>space</kbd> or hold the orange button to talk");else hint("&nbsp;")}
+function ui(){$("dial").hidden=live;$("talk").hidden=!live||typeOnly;$("hang").hidden=!live;$("tbox").hidden=!live;$("hfWrap").hidden=!SR||typeOnly;
+ $("talk").disabled=handsFree?false:phase!=="rep";$("tsend").disabled=phase!=="rep";$("talk").classList.toggle("on",recOn&&phase==="rep");$("talk").classList.toggle("muted",handsFree&&micMuted);
+ $("talk").setAttribute("aria-label",handsFree?(micMuted?"Unmute":"Mute"):"Hold to talk");
+ $("hsState").textContent={ringing:"Ringing…",cust:P?.name+" is talking",think:P?.name+" is thinking…",rep:handsFree?(micMuted?"Muted":recOn?"Listening…":"Your turn"):recOn?"Listening to you…":"Your turn",idle:""}[phase]||"";
+ if(!live)hint("Press the green button to ring "+esc(P?.name||"")+".");
+ else if(phase==="rep")hint(typeOnly?"Type your reply below and press Enter":handsFree?(micMuted?"Mic muted. Tap the mic to unmute.":"Just talk. It sends when you pause, or press <kbd>space</kbd> to send now."):recOn?"Talking… let go when you've finished":"Hold <kbd>space</kbd> or hold the orange button to talk");
+ else hint(phase==="cust"?"Listening to "+esc(P?.name||"")+"…":"&nbsp;")}
 function bub(cls,t){const d=document.createElement("div");d.className=cls==="sys"?"sys":"bub "+cls;d.textContent=t;$("log").appendChild(d);$("log").scrollTop=1e6;return d}
 let AC=null;function ring(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){return()=>{}}const a=AC,g=a.createGain();g.gain.value=0;g.connect(a.destination);const o1=a.createOscillator(),o2=a.createOscillator();o1.frequency.value=400;o2.frequency.value=450;o1.connect(g);o2.connect(g);o1.start();o2.start();const t=a.currentTime;for(let k=0;k<3;k++){const b=t+k*3;[[0,.4],[.6,1]].forEach(([s,e])=>{g.gain.setValueAtTime(.05,b+s);g.gain.setValueAtTime(0,b+e)})}let on=true;return()=>{if(!on)return;on=false;try{o1.stop();o2.stop()}catch(e){}}}
-async function custSay(t){$("av").classList.add("talk");await speak(t,P.voice);$("av").classList.remove("talk")}
+let curAudio=null;
+function playB64(b64){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;curAudio=null;res(v)}};try{const a=new Audio("data:audio/mpeg;base64,"+b64);curAudio=a;a.onended=()=>fin(true);a.onerror=()=>fin(false);a.play().catch(()=>fin(false));setTimeout(()=>fin(true),45000)}catch(e){fin(false)}})}
+async function custSay(t,audio){$("av").classList.add("talk");let ok=false;if(audio)ok=await playB64(audio);if(!ok)await speak(t,P.voice);$("av").classList.remove("talk")}
+/* hands-free listening: talk naturally, it sends when you pause */
+let handsFree=!!SR,micMuted=false,autoTimer=0;
+function listen(){if(!live||phase!=="rep"||typeOnly||!handsFree||micMuted||recOn)return;
+ if(!liveB)liveB=bub("r live","…");heard="";interim="";
+ rec=new SR();rec.lang="en-GB";rec.continuous=true;rec.interimResults=true;
+ rec.onresult=e=>{let f="",it="";for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)f+=r[0].transcript+" ";else it+=r[0].transcript}heard=f.trim();interim=it.trim();const t=(heard+" "+interim).trim();if(liveB)liveB.textContent=t||"…";clearTimeout(autoTimer);if(t)autoTimer=setTimeout(()=>{try{rec.stop()}catch(x){}},1300)};
+ rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){typeOnly=true;hint("Microphone blocked. Type instead, or allow the mic in the address bar and reload.");ui()}};
+ rec.onend=()=>{recOn=false;clearTimeout(autoTimer);const t=(heard+" "+interim).trim();heard="";interim="";
+  if(t&&live&&phase==="rep"&&!micMuted){if(liveB){liveB.remove();liveB=null}repSays(t);return}
+  if(live&&phase==="rep"&&handsFree&&!micMuted&&!typeOnly){setTimeout(listen,150)}else if(liveB){liveB.remove();liveB=null}
+  ui()};
+ try{rec.start();recOn=true}catch(e){recOn=false}ui()}
+function stopListen(){clearTimeout(autoTimer);if(recOn){heard="";interim="";try{rec.abort()}catch(e){try{rec.stop()}catch(x){}}}}
+$("hf").onchange=e=>{handsFree=e.target.checked;stopListen();if(liveB){liveB.remove();liveB=null}ui();if(handsFree)listen()};
 $("dial").onclick=async()=>{if(live)return;live=true;phase="ringing";$("log").innerHTML="";$("resultBox").innerHTML="";ui();$("av").classList.add("ring");bub("sys","Calling "+P.name+"…");const stop=ring();
- let d;try{[d]=await Promise.all([api(mode==="practice"?{action:"p_answer",...auth(),persona:P.id}:{action:"answer",...auth()}),sleep(2500+Math.random()*2000)])}catch(e){stop();$("av").classList.remove("ring");live=false;phase="idle";bub("sys","Couldn't connect: "+e.message);ui();return}
+ let d;try{[d]=await Promise.all([api(mode!=="test"?{action:"p_answer",...auth(),persona:P.id}:{action:"answer",...auth()}),sleep(2500+Math.random()*2000)])}catch(e){stop();$("av").classList.remove("ring");live=false;phase="idle";bub("sys","Couldn't connect: "+e.message);ui();return}
  stop();$("av").classList.remove("ring");if(d.state){st=d.state;live=false;paintCalls();return}
  if(mode==="practice"&&st.practice){st.practice.n++;st.practice.left=Math.max(0,st.practice.left-1)}
  t0=Date.now();clockI=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$("clock").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},500);
- phase="cust";ui();bub("c",d.first);await custSay(d.first);phase="rep";ui();if(typeOnly)$("tin").focus()};
+ phase="cust";ui();bub("c",d.first);await custSay(d.first,d.audio);if(!live)return;phase="rep";ui();listen();if(typeOnly)$("tin").focus()};
 async function repSays(t){t=t.trim();if(!t||phase!=="rep")return;bub("r",t);phase="think";ui();const th=bub("c live","…");
- try{const d=await api({action:"say",...auth(),text:t,practice:mode==="practice"});th.remove();
+ try{const d=await api({action:"say",...auth(),text:t,practice:mode!=="test"});th.remove();
   if(d.status==="dropped"){bub("sys","The call timed out.");return endCall(d.final)}
-  bub("c",d.say);phase="cust";ui();await custSay(d.say);
+  bub("c",d.say);phase="cust";ui();await custSay(d.say,d.audio);if(!live)return;
   if(d.status==="booked"){bub("sys","Booked");return endCall()}
   if(d.status==="ended"){bub("sys",P.name+" hung up");return endCall()}
-  phase="rep";ui()}
- catch(e){th.remove();bub("sys","Line problem: "+e.message+". Say that again.");phase="rep";ui()}}
-async function endCall(){if(!live)return;live=false;phase="idle";clearInterval(clockI);if(recOn)stopRec(()=>{});try{speechSynthesis.cancel()}catch(e){}ui();
+  phase="rep";ui();listen()}
+ catch(e){th.remove();bub("sys","Line problem: "+e.message+". Say that again.");phase="rep";ui();listen()}}
+async function endCall(){if(!live)return;live=false;phase="idle";clearInterval(clockI);stopListen();if(liveB){liveB.remove();liveB=null}try{curAudio&&curAudio.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}ui();
  $("resultBox").innerHTML=`<div class="result"><b>Saving the call…</b></div>`;
- try{const d=await api({action:"hangup",...auth(),practice:mode==="practice"});const r=d.result;st=d.state;
+ try{const d=await api({action:"hangup",...auth(),practice:mode!=="test"});const r=d.result;st=d.state;
   const booked=r&&r.status==="booked";
+  if(mode==="training"){const f=r||{};const fixes={};(f.lines||[]).forEach(l=>{if(l&&l.n)fixes[l.n]=l});
+   $("resultBox").innerHTML=`<div class="result" style="border-color:${booked?"var(--ok)":"var(--line)"}"><h3 style="color:${booked?"var(--ok)":"var(--ink)"}">${booked?"Booked!":"Not booked"}${f.score!=null?` · ${f.score}/10`:""}</h3>${f.verdict?`<p style="margin:6px 0 0;color:var(--mute)">${esc(f.verdict)}</p>`:""}
+   ${f.best?`<div class="fb"><b>Best moment.</b> ${esc(f.best)}</div>`:""}
+   ${(f.lines||[]).map(l=>`<div class="fb" style="border-left:3px solid var(--gold)"><b>Fix:</b> ${esc(l.why)}<br><b>Try:</b> "${esc(l.better)}"</div>`).join("")}
+   ${(f.wrong_facts||[]).length?`<div class="fb" style="border-left:3px solid var(--bad)"><b>Got wrong:</b> ${f.wrong_facts.map(esc).join(" · ")}</div>`:""}
+   <div class="fb"><b>${f.uncovered?"You found":"You missed"} what ${esc(P.name)} was really thinking:</b> ${esc(f.hidden||"")}</div>
+   ${(f.checks||[]).length?`<details class="fb"><summary style="cursor:pointer;font-weight:700">Scorecard</summary>${f.checks.map((k,i)=>`<div style="padding:4px 0">${k.pass?"✅":"❌"} ${esc(["Opened with the shop's name","Said why they were ringing","Asked about the car first","Usual price, then discounted","All including VAT and fitting","Battery / warranty unprompted","Offered bundle or extra","Sent quote by WhatsApp","Asked which day","Asked for the deposit"][i]||"")}<br><span class="note">${esc(k.note||"")}</span></div>`).join("")}</details>`:""}
+   <button class="btn acc" id="again" style="margin-top:10px">Ring ${esc(P.name)} again</button></div>`;
+   paintTraining();$("again").onclick=()=>{$("resultBox").innerHTML="";$("dial").click()};return}
   if(mode==="practice"){const f=r||{};
    $("resultBox").innerHTML=`<div class="result" style="border-color:${booked?"var(--ok)":"var(--line)"}"><h3 style="color:${booked?"var(--ok)":"var(--ink)"}">Practice call: ${booked?"booked!":"not booked"}${f.score!=null?` · ${f.score}/10 on the scorecard`:""}</h3>
    ${f.best?`<div class="fb"><b>Best moment.</b> ${esc(f.best)}</div>`:""}
@@ -376,21 +430,23 @@ async function endCall(){if(!live)return;live=false;phase="idle";clearInterval(c
  catch(e){$("resultBox").innerHTML=`<div class="result"><b>Couldn't save the call: ${esc(e.message)}</b><br><button class="btn" id="retryHang" style="margin-top:8px">Try again</button></div>`;$("retryHang").onclick=()=>{live=true;endCall()}}}
 $("hang").onclick=()=>{if(live){bub("sys","You hung up");endCall()}};
 const talk=$("talk");
-const tDown=e=>{e&&e.preventDefault();if(phase!=="rep"||typeOnly||recOn)return;liveB=bub("r live","…");if(startRec(t=>{if(liveB)liveB.textContent=t||"…"}))ui();else{liveB.remove();liveB=null}};
-const tUp=()=>{if(!recOn)return;stopRec(t=>{if(liveB){liveB.remove();liveB=null}ui();if(t)repSays(t);else hint("Didn't catch that. Hold <kbd>space</kbd> and try again.")});ui()};
+const tDown=e=>{e&&e.preventDefault();if(handsFree)return;if(phase!=="rep"||typeOnly||recOn)return;liveB=bub("r live","…");if(startRec(t=>{if(liveB)liveB.textContent=t||"…"}))ui();else{liveB.remove();liveB=null}};
+const tUp=()=>{if(handsFree||!recOn)return;stopRec(t=>{if(liveB){liveB.remove();liveB=null}ui();if(t)repSays(t);else hint("Didn't catch that. Hold <kbd>space</kbd> and try again.")});ui()};
 talk.addEventListener("pointerdown",tDown);talk.addEventListener("pointerup",tUp);talk.addEventListener("pointercancel",tUp);
-document.addEventListener("keydown",e=>{if(e.code!=="Space"||e.repeat||e.target.closest("input,textarea"))return;if(!$("s-mic").hidden){e.preventDefault();mDown()}else if(!$("s-call").hidden&&live){e.preventDefault();tDown()}});
-document.addEventListener("keyup",e=>{if(e.code!=="Space"||e.target.closest("input,textarea"))return;if(!$("s-mic").hidden){e.preventDefault();mUp()}else if(!$("s-call").hidden&&live){e.preventDefault();tUp()}});
+talk.addEventListener("click",()=>{if(!handsFree||!live)return;micMuted=!micMuted;if(micMuted){stopListen();if(liveB){liveB.remove();liveB=null}}ui();if(!micMuted)listen()});
+document.addEventListener("keydown",e=>{if(e.code!=="Space"||e.repeat||e.target.closest("input,textarea"))return;if(!$("s-call").hidden&&live){e.preventDefault();if(handsFree){if(recOn){clearTimeout(autoTimer);try{rec.stop()}catch(x){}}}else tDown()}});
+document.addEventListener("keyup",e=>{if(e.code!=="Space"||e.target.closest("input,textarea"))return;if(!$("s-call").hidden&&live&&!handsFree){e.preventDefault();tUp()}});
 $("tsend").onclick=()=>{const v=$("tin").value;if(!v.trim()||phase!=="rep")return;$("tin").value="";repSays(v)};
 $("tin").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("tsend").click()}});
 addEventListener("beforeunload",e=>{if(live){e.preventDefault();e.returnValue=""}});
-function enterCalls(){mode=st.practice&&st.practice.open?"practice":"test";show("call");paintCalls()}
+function enterCalls(){mode=TRAINING?"training":st.practice&&st.practice.open?"practice":"test";show("call");paintCalls()}
 function finishTest(){show("done");slots($("dSlots"));$("dTitle").textContent=`You booked ${st.closed} out of ${st.total}.`;
  $("dText").textContent=st.closed>=3?"That's a pass. Thanks for taking the test. Reuben will be in touch about next steps.":"Thanks for taking the test. The pass mark is 3 bookings. Reuben has your results and will be in touch.";
  try{localStorage.setItem(LS,JSON.stringify({...sess,finished:true}))}catch(e){}}
 
 /* ---- resume ---- */
 (async()=>{if(!sess)return;try{const d=await api({action:"state",...auth()});st=d.state;$("who").textContent=st.name;
+  if(TRAINING){enterCalls();return}
   if(st.done){finishTest();return}
   if(d.dropped)setTimeout(()=>bub("sys","Your last call was cut off, so it counted as not booked."),300);
   if(!sess.briefed){show("brief");return}
