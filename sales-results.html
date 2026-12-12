@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales test results · Auto Elevate Marketing</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="logo-mark.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#0A0807;--s1:#15110F;--s2:#1D1815;--s3:#29221E;--line:rgba(255,255,255,.09);--ink:#F7F4F2;--mute:#A09995;--dim:#776F6A;--acc:#F0601F;--ok:#3CD27A;--bad:#FF5A4E;--gold:#FFC857;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.15}
+p{margin:0 0 10px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:11px;border:1px solid var(--line);background:var(--s2);font-weight:700}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#1a0800}
+.btn.red{border-color:rgba(255,90,78,.4);color:var(--bad)}
+input,textarea{font:15px "Plus Jakarta Sans",sans-serif;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+textarea{width:100%;min-height:110px}
+.note{font-size:13px;color:var(--dim)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px max(16px,3vw);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top img{height:28px}
+.lock{max-width:420px;margin:12vh auto;padding:0 18px;text-align:center}
+.lock input{width:100%;text-align:center;font-size:18px;margin:16px 0 10px}
+.app{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);min-height:calc(100vh - 62px)}
+.list{border-right:1px solid var(--line);padding:16px;overflow-y:auto;max-height:calc(100vh - 62px)}
+.link{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.link code{display:block;word-break:break-all;background:var(--bg);padding:8px 10px;border-radius:8px;margin:8px 0;font-size:13px}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--s1);margin-bottom:8px}
+.row[aria-pressed=true]{border-color:var(--acc)}
+.row .big{font-weight:800;font-size:22px;text-align:center}
+.row b{display:block}
+.row span{font-size:13px;color:var(--dim)}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px}
+.pill.p{background:rgba(60,210,122,.15);color:var(--ok)}.pill.f{background:rgba(255,90,78,.12);color:var(--bad)}.pill.i{background:rgba(255,200,87,.12);color:var(--gold)}
+.main{padding:22px clamp(16px,3vw,40px);overflow-y:auto;max-height:calc(100vh - 62px)}
+.head{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.head .sc{font-size:56px;font-weight:800;color:var(--acc);line-height:1}
+.call{background:var(--s1);border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
+.call>summary{cursor:pointer;padding:14px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;list-style:none}
+.call>summary::-webkit-details-marker{display:none}
+.cbody{padding:0 16px 16px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.ln{padding:7px 0;border-bottom:1px solid var(--line)}
+.ln .w{font-size:12px;font-weight:700;color:var(--dim)}
+.ln.r .w{color:var(--acc)}
+.fix{margin-top:6px;padding:8px 12px;border-radius:10px;background:rgba(255,200,87,.08);border-left:3px solid var(--gold);font-size:14px}
+.chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.y{color:var(--ok);font-weight:800}.x{color:var(--bad);font-weight:800}
+.box{background:var(--s2);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.list,.main{max-height:none}.cbody{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><img src="logo-full.png" alt="Auto Elevate Marketing"><span class="note">Phone sales test · results</span></div>
+<div class="lock" id="lock"><h1 style="font-size:28px">Results</h1><p class="note" style="margin-top:8px">Enter your admin passcode.</p><input type="password" id="pc" placeholder="Passcode" aria-label="Passcode"><button class="btn acc" id="pcGo" style="width:100%">Open</button><p class="note" id="pcErr" style="color:var(--bad);margin-top:10px"></p></div>
+<div class="app" id="app" hidden>
+ <aside class="list"><div class="link" id="linkBox"></div><div id="rows"></div></aside>
+ <main class="main" id="main"><p class="note" style="font-size:16px;margin-top:20px">Pick a candidate.</p></main>
+</div>
+<script>
+{
+const API="https://sorozowdcfukxipvnurd.supabase.co/functions/v1/hiring-test";
+const TEST_URL=location.origin+location.pathname.replace(/[^/]*$/,"")+"sales-test.html";
+const SCORE=["Opened with the shop's name","Said why they were ringing, fast","Asked about the car before any price","Usual price, then the discounted one","\"All including VAT and fitting\"","Battery or warranty, unprompted","Offered a bundle or second service","Sent the quote by WhatsApp or text","Asked which day, not whether","Asked for the deposit (or ran finance)"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let pc=sessionStorage.getItem("ae-results-pc")||"",data=null,sel=null;
+async function api(b){const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"admin",admin_code:pc,...b})});const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||"Error "+r.status);return d}
+async function load(){try{data=await api({op:"list"});sessionStorage.setItem("ae-results-pc",pc);$("lock").hidden=true;$("app").hidden=false;paint()}catch(e){$("pcErr").textContent=e.message;$("lock").hidden=false;$("app").hidden=true}}
+$("pcGo").onclick=()=>{pc=$("pc").value.trim();load()};$("pc").onkeydown=e=>{if(e.key==="Enter")$("pcGo").click()};
+const statusPill=t=>t.done?(t.pass?`<span class="pill p">PASSED</span>`:`<span class="pill f">NOT PASSED</span>`):`<span class="pill i">IN PROGRESS · call ${t.i+1}</span>`;
+function paint(){const link=TEST_URL+"?code="+data.access_code;
+ $("linkBox").innerHTML=`<b>Test link to send candidates</b><code id="lk">${esc(link)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn acc" id="cp">Copy link</button><button class="btn" id="tg">${data.active?"Close the test":"Open the test"}</button><button class="btn" id="nc">New link</button></div><p class="note" style="margin:8px 0 0">${data.active?"The test is open.":"The test is closed: nobody can start it."} "New link" stops the old link from working.</p>`;
+ $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(link);$("cp").textContent="Copied"}catch(e){$("cp").textContent="Select and copy above"}};
+ $("tg").onclick=async()=>{await api({op:"toggle",active:!data.active});load()};
+ $("nc").onclick=async()=>{if(!confirm("Make a new link? The old link will stop working for anyone who hasn't started yet."))return;await api({op:"newcode"});load()};
+ const t=data.tests;
+ $("rows").innerHTML=t.length?t.map(x=>`<button class="row" data-id="${esc(x.id)}" aria-pressed="${sel===x.id}"><span class="big" style="color:${x.done?(x.pass?"var(--ok)":"var(--bad)"):"var(--gold)"}">${x.closed}/${x.total}</span><span><b>${esc(x.name)}</b><span>${new Date(x.created_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · ${statusPill(x)}${x.avg!=null?` · avg ${x.avg}/10`:""}${x.practice_n?` · practice ${x.practice_closed}/${x.practice_n}`:""}</span></span></button>`).join(""):`<p class="note">No candidates yet. Send the link above.</p>`;
+ if(sel)open(sel)}
+$("rows").onclick=e=>{const b=e.target.closest(".row");if(!b)return;sel=b.dataset.id;document.querySelectorAll(".row").forEach(x=>x.setAttribute("aria-pressed",x===b));open(sel)};
+async function open(id){const m=$("main");m.innerHTML=`<p class="note">Loading…</p>`;let d;try{d=await api({op:"get",test_id:id})}catch(e){m.innerHTML=`<p>${esc(e.message)}</p>`;return}
+ const t=d.test,calls=d.calls.filter(c=>!c.practice),prac=d.calls.filter(c=>c.practice);const sc=calls.filter(c=>c.score!=null).map(c=>c.score);const avg=sc.length?(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1):"–";
+ m.innerHTML=`<div class="head"><div class="sc">${t.closed}/10</div><div><h2 style="font-size:26px">${esc(t.name)} ${statusPill({...t,total:10})}</h2><p style="margin:6px 0 0;color:var(--mute)">${esc(t.email||"")}${t.phone?" · "+esc(t.phone):""} · started ${new Date(t.created_at).toLocaleString("en-GB")}${t.finished_at?" · finished "+new Date(t.finished_at).toLocaleString("en-GB"):""}</p><p style="margin:4px 0 0;color:var(--mute)">Average scorecard ${avg}/10 over ${sc.length} test calls · practice: ${t.practice_n||0} calls, ${t.practice_closed||0} booked</p></div></div>
+ <div class="box"><b>Your notes on ${esc(t.name)}</b><textarea id="nt" placeholder="Interview? Strengths, red flags…" style="margin-top:8px">${esc(t.notes||"")}</textarea><div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><button class="btn acc" id="ns">Save notes</button><span class="note" id="nm"></span><span style="flex:1"></span><button class="btn red" id="del">Delete candidate</button></div></div>
+ <h3 style="margin:18px 0 8px">Test calls</h3>${calls.map(c=>callHTML(c,t)).join("")||'<p class="note">No test calls yet.</p>'}
+ ${prac.length?`<h3 style="margin:22px 0 8px">Practice calls <span class="note">(not scored towards the test)</span></h3>`+prac.map((c,i)=>callHTML({...c,label:"Practice "+(i+1)},t)).join(""):""}`;
+ $("ns").onclick=async()=>{$("nm").textContent="Saving…";try{await api({op:"note",test_id:id,notes:$("nt").value});$("nm").textContent="Saved"}catch(e){$("nm").textContent=e.message}};
+ $("del").onclick=async()=>{if(!confirm("Delete "+t.name+" and all their calls? This can't be undone."))return;await api({op:"delete",test_id:id});sel=null;m.innerHTML="";load()}}
+function callHTML(c,t){const g=c.grading||{};const fixes={};(g.lines||[]).forEach(l=>{if(l&&l.n)fixes[l.n]=l});let n=0;
+ const st={booked:"Booked",ended:"Customer hung up",hung:"Candidate hung up",dropped:"Cut off",live:"In progress"}[c.status]||c.status;
+ const secs=c.ended_at?Math.round((new Date(c.ended_at)-new Date(c.started_at))/1000):null;
+ const tr=(c.transcript||[]).map(l=>{if(l.w==="r"){n++;const f=fixes[n];return `<div class="ln r"><div class="w">${esc(t.name.split(" ")[0])}</div>${esc(l.t)}${f?`<div class="fix">${esc(f.why)}<br><b>Better:</b> "${esc(f.better)}"</div>`:""}</div>`}return `<div class="ln"><div class="w">${esc(c.persona_name)}</div>${esc(l.t)}</div>`}).join("");
+ return `<details class="call"><summary><b style="font-size:16px">${c.label?esc(c.label):"Call "+(c.idx+1)}: ${esc(c.persona_name)}</b><span class="pill ${c.status==="booked"?"p":c.status==="live"?"i":"f"}">${esc(st)}</span>${c.score!=null?`<span>${c.score}/10 scorecard</span>`:""}${secs?`<span class="note">${Math.floor(secs/60)}m ${secs%60}s</span>`:""}<span class="note" style="flex-basis:100%">${esc(c.verdict||"")}</span></summary>
+ <div class="cbody"><div><h3 style="margin-bottom:6px">Transcript</h3>${tr}</div><div>
+ ${g.best?`<div class="box"><b>Best moment.</b> ${esc(g.best)}</div>`:""}
+ ${(g.wrong_facts||[]).filter(Boolean).length?`<div class="box" style="border-left:3px solid var(--bad)"><b>Got wrong:</b><br>${g.wrong_facts.map(esc).join("<br>")}</div>`:""}
+ <div class="box"><b>${g.uncovered?"Uncovered":"Missed"} the real concern.</b> ${esc(c.hidden||"")}</div>
+ ${(g.checks||[]).length?`<div class="box"><b>Scorecard</b>${g.checks.slice(0,10).map((k,i)=>`<div class="chk"><span class="${k.pass?"y":"x"}">${k.pass?"✓":"✗"}</span><span><b>${esc(SCORE[i])}</b><br><span class="note">${esc(k.note||"")}</span></span></div>`).join("")}</div>`:""}
+ </div></div></details>`}
+if(pc)load();
+}
+</script>
+</body>
+</html>

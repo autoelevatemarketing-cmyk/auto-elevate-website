@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone sales test · Auto Elevate Marketing</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="logo-mark.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#0A0807;--s1:#15110F;--s2:#1D1815;--s3:#29221E;--line:rgba(255,255,255,.09);--ink:#F7F4F2;--mute:#A09995;--dim:#776F6A;--acc:#F0601F;--ok:#3CD27A;--bad:#FF5A4E;--gold:#FFC857;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.015em}
+p{margin:0 0 12px}
+a{color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(18px,4vw)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+.top img{height:40px}
+.top span{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:12px;border:1px solid var(--line);background:var(--s2);font-weight:700}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#1a0800}
+.btn:disabled{opacity:.4;cursor:default}
+.note{font-size:13px;color:var(--dim)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:22px}
+section[hidden]{display:none!important}
+input[type=text],input[type=email],input[type=tel],input[type=search],textarea{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:12px 0;cursor:pointer}
+label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
+.err{color:var(--bad);font-weight:600;margin-top:10px;min-height:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="top"><img src="logo-full.png" alt="Auto Elevate Marketing"><span id="who"></span></div></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;padding-block:40px 60px;align-items:start}
+.hero h1{font-size:clamp(36px,5.5vw,58px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.lede{font-size:18px;color:var(--mute);margin:16px 0 22px;max-width:60ch}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.rules div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px}
+.rules b{display:block;font-size:24px;color:var(--acc);font-weight:800}
+.rules span{font-size:14px;color:var(--mute)}
+.form{display:grid;gap:12px}
+.warn{background:rgba(255,200,87,.08);border:1px solid rgba(255,200,87,.3);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<section id="s-intro" class="wrap">
+ <div class="hero">
+  <div>
+   <div class="note" style="color:var(--acc);font-weight:700;font-size:14px">UK phone sales · assessment</div>
+   <h1>Ten calls. <em>Book three.</em></h1>
+   <p class="lede">This is how we hire closers. You'll ring 10 people who enquired about car styling (ambient lighting, starlights and more) for one of the shops we work with. They answer out loud, they push back, and each has their own reason for holding back. Your job is to book the job: a day in the diary and the deposit agreed on the call.</p>
+   <div class="rules">
+    <div><b>10 calls</b><span>Ten different customers, one after another. You can take a break between calls.</span></div>
+    <div><b>3 to pass</b><span>A booking counts when they agree a specific day and the deposit (or finance) on the call.</span></div>
+    <div><b>No re-dials</b><span>Every call counts once they answer. Closing or refreshing the page mid-call counts as not booked.</span></div>
+    <div><b>60–90 mins</b><span>Use Chrome or Edge on a laptop, in a quiet room, with a microphone.</span></div>
+   </div>
+   <p class="note">Before you start, you'll get a full briefing pack: the products, what's included, prices and how a great call goes. Read it properly, because the customers notice if you don't know your stuff. Then you get <b style="color:var(--ink)">up to 5 practice calls</b> with different customers, with coaching after each one. They don't count towards your score.</p>
+  </div>
+  <div class="card">
+   <h2 style="font-size:24px;margin-bottom:6px">Start the test</h2>
+   <p class="note" style="margin-bottom:14px">One attempt per person.</p>
+   <div id="browserWarn" class="warn" hidden>Your browser can't turn speech into text. Please open this link in <b>Chrome</b> or <b>Edge</b> on a laptop or desktop. You can still type, but this is a phone test, so talk if you can.</div>
+   <div id="noCode" class="warn" hidden>This link is missing its access code. Use the exact link you were sent.</div>
+   <div class="form">
+    <input type="text" id="fName" placeholder="Full name" autocomplete="name" aria-label="Full name">
+    <input type="email" id="fEmail" placeholder="Email" autocomplete="email" aria-label="Email">
+    <input type="tel" id="fPhone" placeholder="Mobile number" autocomplete="tel" aria-label="Mobile number">
+   </div>
+   <label class="chk"><input type="checkbox" id="fOk"> <span>I understand my calls are saved as text transcripts and reviewed by Auto Elevate Marketing for this job application. No audio is recorded.</span></label>
+   <button class="btn acc" id="fGo" style="width:100%" disabled>Continue to the briefing pack</button>
+   <div class="err" id="fErr"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.brief{padding-block:30px 60px}
+.brief h1{font-size:clamp(30px,4vw,42px);font-weight:800}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}
+.bsec{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.bsec h3{font-size:19px;margin-bottom:10px}
+.bsec dl{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px 14px;margin:0;font-size:15px}
+.bsec dt{font-weight:700;color:var(--acc)}
+.bsec dd{margin:0}
+.ptab{width:100%;border-collapse:collapse;font-size:14px}
+.ptab td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ptab td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--s2);font-size:14px}
+.chip.on{border-color:var(--acc);color:var(--acc)}
+.fres details{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.fres summary{cursor:pointer;font-weight:700}
+.sticky{position:sticky;bottom:0;background:rgba(10,8,7,.94);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:14px 0;margin-top:24px}
+@media(max-width:820px){.bgrid{grid-template-columns:1fr}.bsec dl{grid-template-columns:1fr}}
+</style>
+<section id="s-brief" class="wrap brief" hidden>
+ <div class="note" style="color:var(--acc);font-weight:700;font-size:14px">Step 1 of 4 · Briefing pack</div>
+ <h1>Know what you're selling.</h1>
+ <p class="lede" style="font-size:17px">Read all of this. On every call you're ringing as <b>MCR Customs</b>, a car styling shop in Manchester. The price card and the price finder stay on screen during your calls, but the product knowledge needs to be in your head.</p>
+ <div class="bgrid" id="briefGrid"></div>
+ <div class="sticky"><div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><label class="chk" style="margin:0"><input type="checkbox" id="bOk"> <span>I've read the whole briefing pack</span></label><button class="btn acc" id="bGo" disabled>Next: check your microphone</button></div></div>
+</section>
+
+<style>
+.mic{padding-block:40px 60px;max-width:760px}
+.mic h1{font-size:clamp(30px,4vw,42px);font-weight:800}
+.mstep{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin:20px 0}
+.mstep .n{width:44px;height:44px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-weight:800;color:var(--acc)}
+.mstep.ok .n{background:var(--ok);color:#03210f}
+.heard{background:var(--s2);border-radius:12px;padding:12px 14px;margin-top:10px;min-height:48px;font-size:16px}
+</style>
+<section id="s-mic" class="wrap mic" hidden>
+ <div class="note" style="color:var(--acc);font-weight:700;font-size:14px">Step 2 of 4 · Sound check</div>
+ <h1>Can you hear them, and can they hear you?</h1>
+ <div class="mstep" id="ms1"><span class="n">1</span><div><b>Turn your volume up and play a customer's voice.</b><br><button class="btn" id="mPlay" style="margin-top:10px">Play a test voice</button></div></div>
+ <div class="mstep" id="ms2"><span class="n">2</span><div><b>Hold the button (or the space bar) and say "Hi, it's MCR Customs".</b> Your browser will ask to use your microphone: click Allow.<br><button class="btn" id="mTalk" style="margin-top:10px">Hold to talk</button><div class="heard" id="mHeard">What we hear appears here…</div></div></div>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px"><button class="btn acc" id="mGo" disabled>I'm ready</button><button class="btn" id="mSkip">My mic isn't working: I'll type</button></div>
+</section>
+
+<style>
+.callv{padding-block:24px 60px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start}
+.slots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:12px 0 18px}
+.slots i{height:42px;border-radius:10px;background:var(--s2);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--dim)}
+.slots i.y{background:rgba(60,210,122,.18);color:var(--ok)}
+.slots i.n{background:rgba(255,90,78,.12);color:var(--bad)}
+.slots i.c{outline:2px solid var(--acc);color:var(--acc)}
+.next{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:18px}
+.next h3{font-size:22px}
+.hs{background:linear-gradient(180deg,#0e0b0a,#060504);border:1px solid var(--line);border-radius:38px;padding:20px 16px 18px;display:flex;flex-direction:column;height:min(720px,calc(100vh - 40px));position:sticky;top:16px;box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 0 0 6px #120e0c}
+.hs-top{text-align:center;padding:6px 0 10px}
+.av{width:86px;height:86px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-weight:800;font-size:32px;background:var(--s3);color:var(--acc);position:relative}
+.av.talk::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid var(--acc);animation:pulse 1s infinite}
+.av.ring{animation:wob .5s infinite}
+@keyframes wob{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes pulse{0%{opacity:1;transform:scale(.94)}100%{opacity:0;transform:scale(1.18)}}
+.hs-name{font-size:23px;font-weight:800}
+.hs-sub{color:var(--dim);font-size:14px}
+.hs-state{font-size:14px;color:var(--acc);font-weight:700;min-height:21px;margin-top:2px}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:4px 2px}
+.bub{max-width:86%;padding:9px 13px;border-radius:16px;font-size:15px;animation:pop .2s}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}}
+.bub.c{background:var(--s3);align-self:flex-start;border-bottom-left-radius:4px}
+.bub.r{background:#3a1d0d;align-self:flex-end;border-bottom-right-radius:4px}
+.bub.live{opacity:.6;font-style:italic}
+.sys{align-self:center;font-size:12px;color:var(--dim);text-align:center;padding:2px 8px}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding-top:12px}
+.rnd{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.rnd[hidden]{display:none}
+.rnd svg{width:32px;height:32px}
+.dial{background:var(--ok);color:#03210f}
+.talk{background:var(--acc);color:#1a0800}
+.talk.on{background:#fff;color:#1a0800;box-shadow:0 0 0 10px rgba(240,96,31,.25)}
+.hang{width:58px;height:58px;background:#d9362b;color:#fff;justify-self:end}
+.hang svg{width:28px;height:28px}
+.clock{font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px}
+.hint{text-align:center;font-size:13px;color:var(--mute);margin-top:8px;min-height:20px}
+.hint kbd{font:700 12px "Plus Jakarta Sans";border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--s2)}
+.tbox{display:flex;gap:6px;margin-top:8px}
+.tbox[hidden]{display:none}
+.tbox input{min-height:44px;padding:10px 12px}
+.tbox .btn{min-height:44px;padding:8px 14px}
+.pc{display:grid;gap:8px;margin:12px 0}
+.pcust{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--s2)}
+.pcust[aria-pressed=true]{border-color:var(--acc)}
+.pcust .a{width:44px;height:44px;border-radius:50%;background:var(--s3);display:grid;place-items:center;font-weight:800;color:var(--acc)}
+.fb{background:var(--s2);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.result{border-radius:16px;padding:18px;margin-top:14px;border:1px solid var(--line);background:var(--s1)}
+.ref details{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:12px}
+.ref summary{cursor:pointer;font-weight:700;min-height:28px}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}.hs{position:static;height:620px}.slots{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<section id="s-call" class="wrap callv" hidden>
+ <div class="cgrid">
+  <div>
+   <div class="note" style="color:var(--acc);font-weight:700;font-size:14px" id="cStep">Step 4 of 4 · The test</div>
+   <h1 style="font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-top:4px" id="cTitle">Call 1 of 10</h1>
+   <div class="slots" id="slots"></div>
+   <div class="next" id="nextBox"></div>
+   <div id="resultBox"></div>
+   <div class="ref">
+    <details><summary>How to talk on the call</summary><p style="margin-top:8px;font-size:15px">Hold <b>space</b> (or hold the orange mic button) while you speak, and let go when you've finished. Wait for the customer to finish before you talk. If speech isn't working, type your line in the box under the phone and press Enter.</p></details>
+    <details><summary>Price card (MCR Customs)</summary><div id="pcard" style="margin-top:8px"></div></details>
+    <details><summary>Price finder by model</summary><div id="finder" style="margin-top:8px"></div></details>
+   </div>
+  </div>
+  <div class="hs" aria-live="polite">
+   <div class="hs-top"><div class="av" id="av">?</div><div class="hs-name" id="hsName"></div><div class="hs-sub" id="hsSub"></div><div class="hs-state" id="hsState"></div></div>
+   <div class="log" id="log"></div>
+   <div class="ctl">
+    <span class="clock" id="clock"></span>
+    <span style="display:grid;justify-items:center">
+     <button class="rnd dial" id="dial" aria-label="Call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></button>
+     <button class="rnd talk" id="talk" aria-label="Hold to talk" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+    </span>
+    <button class="rnd hang" id="hang" aria-label="Hang up" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.3 14.6c4.7-4.1 12.7-4.1 17.4 0 .4.4.4 1 0 1.4l-2 2a1 1 0 0 1-1.3.1l-2.2-1.6a1 1 0 0 1-.4-.8v-2a11 11 0 0 0-5.6 0v2a1 1 0 0 1-.4.8l-2.2 1.6a1 1 0 0 1-1.3-.1l-2-2a1 1 0 0 1 0-1.4z"/></svg></button>
+   </div>
+   <div class="hint" id="hint"></div>
+   <div class="tbox" id="tbox" hidden><input type="text" id="tin" placeholder="Or type what you'd say, then Enter" autocomplete="off" aria-label="Type your reply"><button class="btn acc" id="tsend">Send</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="s-done" class="wrap" hidden style="padding-block:60px 80px;max-width:760px">
+ <div class="note" style="color:var(--acc);font-weight:700;font-size:14px">Test complete</div>
+ <h1 style="font-size:clamp(34px,5vw,52px);font-weight:800;margin:6px 0 14px" id="dTitle"></h1>
+ <div class="slots" id="dSlots"></div>
+ <p class="lede" id="dText"></p>
+</section>
+
+<script>
+const MODELS=[["Audi", "Audi A1 8X - 2010-2018", [["12-inch Linux screen", "£460"], ["10.25-inch Android screen", "£520"], ["12-inch Android screen", "£575"], ["CarPlay / Android Auto MMI", "£405", "Uses original screen"], ["Reverse camera", "£200"], ["Digital dashboard", "£570"], ["Dashboard and Screen Sync Combo", "£1,145"], ["Steering-wheel frame", "£405"]], "No OEM+ ambient-lighting kit available. Universal ambient and starlight packages may still be offered."], ["Audi", "Audi A3 8P - 2003-2013", [["CarPlay / Android Auto screen", "£405", "Only screen option listed"], ["Reverse camera", "£200"], ["Digital dashboard", "£570"], ["Dashboard and Screen Sync Combo", "£1,030"], ["Steering-wheel frame", "£405"]], "No OEM+ ambient-lighting kit available."], ["Audi", "Audi A3 8V - 2012-2020", [["12-inch Linux screen", "£460"], ["10.25-inch Android screen", "£520"], ["12-inch Android screen", "£575"], ["CarPlay / Android Auto MMI", "£405", "Uses original screen"], ["Reverse camera", "£200"], ["Digital dashboard", "£570"], ["Dashboard and Screen Sync Combo", "£1,145"], ["Steering-wheel frame", "£405"], ["OEM+ ambient-lighting kit", "£690"]], "OEM+ kit: front LED air vents, 2 dashboard strips, 4 replacement door trims with built-in ambient lighting, 4 door-handle lights, 4 door-storage lights. Factory-screen coding is available for compatible 2017 onwards vehicles; earlier vehicles use app control. Full replacement door trims are for five-door models only; three-door models receive LED door strips instead."], ["Audi", "Audi A3 8Y - 2020 ONWARDS", [["Factory-style reverse camera", "£405"], ["OEM+ ambient-lighting kit", "£690"], ["Replacement centre-console ambient trim", "+£140", "Optional add-on"]], "No aftermarket CarPlay screen or digital-dashboard upgrade listed. OEM+ kit includes 2 dashboard strips, centre-console pocket light, 4 replacement door trims, door ambient glow, handles, storage and footwells. Vehicles up to and including 2024 can normally be coded to the factory screen. Later vehicles may be SFID2 locked and require unlocking; without an unlock, the kit remains app controlled."], ["Audi", "Audi A4 / A5 B8-B8.5 - 2007-2016", [["8.9-inch factory-style Linux screen", "£460"], ["12.25-inch tablet-style Linux screen", "£460"], ["8.9-inch factory-style Android screen", "£575"], ["12.25-inch tablet-style Android screen", "£575"], ["CarPlay / Android Auto on original screen", "£405"], ["Reverse camera", "£200"], ["Digital dashboard", "£575"], ["Dashboard and Screen Sync Combo", "£1,145"], ["Steering-wheel frame", "£405"], ["Ambient trim-replacement kit", "£690"], ["Illuminated replacement speaker covers", "+£230", "Optional add-on"]], "Ambient kit includes dashboard strip, 4 replacement door trims, door storage, handles, footwells and replacement centre-console trim. This kit cannot be coded to the factory screen; it is controlled separately."], ["Audi", "Audi A4 / A5 B9-B9.5 - 2016-2024", [["12-inch Android screen", "£575", "Only screen option listed"], ["Reverse-camera add-on", "+£200", "Only with Android screen"], ["Digital cockpit", "£575"], ["Digital Cockpit and Screen Sync Combo", "£1,150"], ["OEM+ coded ambient-lighting kit", "£805"]], "Ambient kit includes 2 dashboard strips, 2 centre-console lights, cup-holder lighting, door strips/glow/handles/storage and footwells. The kit is coded into the vehicle. Confirm exact year and factory system before booking."], ["Audi", "Audi A6 / A7 C7-C7.5 - 2011-2018", [["12-inch Linux screen", "£460"], ["10-inch Android screen", "£520"], ["12-inch Android screen", "£575"], ["Reverse camera", "£200"], ["Digital cockpit", "£575"], ["Digital Cockpit and Screen Sync Combo", "£1,150"], ["OEM+ ambient trim-replacement kit", "£805"]], "Ambient kit includes 2 replacement dashboard trims, replacement centre-console trim, 4 replacement door trims, 4 door strips, storage lights, handles and footwells."], ["Audi", "Audi A6 / A7 C8 - 2018 ONWARDS", [["OEM+ ambient-lighting kit", "£920"], ["Illuminated speaker covers", "+£230", "Optional add-on"], ["Replacement dashboard trim with glow", "+£140", "Optional add-on"]], "No screen, reverse-camera or digital-cockpit upgrades have been confirmed for this generation. Ambient kit includes dashboard, centre console, footwells, doors, handles, storage, ambient glow and dome light."], ["Audi", "Audi Q2 - 2016-2026", [["12-inch Linux screen", "£460", "2016-2021"], ["10.25-inch Android screen", "£520", "2016-2021"], ["12-inch Android screen", "£575", "2016-2021"], ["CarPlay / Android Auto MMI", "£405", "Uses original screen; 2016-2021"], ["Reverse camera", "£200", "2016-2021"], ["Digital dashboard", "£570", "2016-2021"], ["Dashboard and Screen Sync Combo", "£1,145", "2016-2021"], ["Steering-wheel frame", "£405"], ["OEM+ ambient-lighting kit", "£690", "2019-2026"]], "Confirmed ranges overlap. Ambient kit includes dashboard strips, 4 LED air vents, footwells, door strips, replacement handle trims, storage and handle lights. Confirm exact compatibility before booking."], ["Audi", "Audi Q3 8U - 2011-2019", [["12-inch Linux screen", "£460"], ["10.25-inch Android screen", "£520"], ["12-inch Android screen", "£575"], ["CarPlay / Android Auto MMI", "£405", "Uses original screen"], ["Reverse camera", "£200"], ["Digital dashboard", "£570"], ["Dashboard and Screen Sync Combo", "£1,145"], ["Steering-wheel frame", "£405"], ["OEM+ ambient-lighting kit", "£690"]], "No LED air vents are included for the Q3. Compatible 2017 onwards vehicles may be coded to the factory screen; earlier vehicles use app control."], ["Audi", "Audi Q3 F3 - 2019-2024", [["OEM+ ambient-lighting kit", "£805"]], "No screen, reverse-camera or digital-cockpit upgrades confirmed. Ambient kit includes dashboard strips/glow, footwells, door strips/storage/handles/underglow and illuminated front-passenger/copilot logo."], ["Audi", "Audi Q5 8R - 2009-2017", [["12-inch Linux screen", "£460"], ["10.25-inch Android screen", "£520"], ["12-inch Android screen", "£575"], ["CarPlay / Android Auto MMI", "£405", "Uses original screen"], ["Reverse camera", "£200"], ["Digital dashboard", "£570"], ["Dashboard and Screen Sync Combo", "£1,145"], ["Steering-wheel frame", "£405"], ["OEM+ ambient-lighting kit", "£690"]], "Ambient kit includes front LED air vents, dashboard strips, replacement door trims, handles and storage. Compatible 2017 vehicles may be coded to the factory screen; earlier vehicles use app control."], ["Audi", "Audi Q5 B9-B9.5 - 2017-2024", [["12-inch Android screen", "£575", "Only screen option listed"], ["Reverse-camera add-on", "+£200", "Only with Android screen"], ["Digital cockpit", "£575"], ["Digital Cockpit and Screen Sync Combo", "£1,150"], ["OEM+ coded ambient-lighting kit", "£805"]], "Ambient kit includes dashboard strips, centre-console lights, cup-holder lighting, door strips/glow/handles/storage and footwells."], ["Audi", "Audi Q7 4L - 2005-2015", [["10-inch Android screen", "£575", "Android only"], ["12-inch Android screen", "£635", "Android only"], ["CarPlay / Android Auto MMI", "£405", "Uses original screen"], ["Reverse camera", "£200"], ["Digital dashboard", "£690"], ["Dashboard and Screen Sync Combo", "£1,145"], ["Steering-wheel frame", "£405"], ["OEM+ ambient-lighting kit", "£690", "App controlled"]], "No Linux replacement screens are offered. Ambient kit includes front LED air vents, dashboard strips, replacement door trims, handles and storage. This generation uses app control."], ["Audi", "Audi Q7 4M - 2015 ONWARDS", [["OEM+ ambient-lighting kit", "£805"]], "No screen, digital-cockpit, reverse-camera or steering-wheel options have been confirmed. Ambient kit includes dashboard/glow, centre console, cup holder, footwells, door strips/glow/handles/pockets and dome-light glow."], ["Audi", "Audi Q8 4M8 - 2018 ONWARDS", [["OEM+ ambient-lighting kit", "£920"]], "No screen, digital-cockpit, reverse-camera or steering-wheel options have been confirmed. Ambient kit includes dashboard/glow, centre console, cup holder, footwells, door strips/glow/handles/pockets and dome-light glow."], ["Audi", "Audi TT MK2 8J - 2006-2014", [["CarPlay / Android Auto screen", "£405", "Only screen option listed"], ["Reverse camera", "£200"], ["Digital dashboard", "£570"], ["Dashboard and Screen Sync Combo", "£1,030"], ["Steering-wheel frame", "£405"]], "No OEM+ ambient-lighting kit available"], ["BMW", "BMW 1 Series E81/E82/E87/E88 (2004-2013)", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["Reverse-camera add-on", "£200"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["F-Series LCI M Sport leather wheel", "£345"], ["F-Series LCI M Sport carbon wheel", "£460"], ["Road Angel Halo Pro front/rear 2K", "£400"]], ""], ["BMW", "BMW 1/2 Series F20/F21/F22/F23/F45/F46 (2011-2021)", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["8.8-inch Android screen", "£520"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["CarPlay MMI box", "£400"], ["Reverse-camera add-on", "£200"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["Flat-bottom leather", "£310"], ["Flat-bottom carbon", "£415"], ["Airbag add-on", "£35"], ["OEM+ coded ambient kit", "£690"], ["Dynamic indicators", "£85"], ["LCD key", "£230"], ["Puddle lights - 2", "£45"], ["Puddle lights - 4", "£65"], ["Full bodykit", "£520"], ["Road Angel Halo Pro front/rear 2K", "£400"]], ""], ["BMW", "BMW 3 Series E90/E91/E92/E93 (2005-2013)", [["8.8-inch Linux screen", "£400"], ["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["8.8-inch Android screen", "£520"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["F-Series LCI M Sport leather wheel", "£345"], ["F-Series LCI M Sport carbon wheel", "£460"], ["Replacement-trim ambient kit", "£690"], ["Road Angel Halo Pro front/rear 2K", "£400"]], ""], ["BMW", "BMW 3/4 Series F30/F31/F32/F33/F34/F36 (2012-2020)", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["8.8-inch Android screen", "£520"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["14.9-inch Android screen", "£690"], ["CarPlay MMI box", "£400"], ["Reverse-camera add-on", "£200"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["Digital AC panel", "£375"], ["Flat-bottom leather", "£310"], ["Flat-bottom carbon", "£415"], ["Airbag add-on", "£35"], ["Dynamic indicators", "£85"], ["LCD key", "£230"], ["Puddle lights - 2", "£45"], ["Puddle lights - 4", "£65"], ["Full bodykit", "£520"], ["Road Angel Halo Pro front/rear 2K", "£400"], ["GTS taillights - 3 Series", "£560"], ["GTS taillights - 4 Series", "£645"], ["OEM+ coded ambient kit", "£690"], ["Dash trims with built-in ambient", "£290"]], ""], ["BMW", "BMW 3/4 Series G-Series (2019 onwards)", [["3 Series / M3 standard ambient kit", "£690"], ["3 Series / M3 including speakers", "£1,145"], ["4 Series / M4 standard ambient kit", "£690"], ["4 Series / M4 including speakers", "£1,145"], ["Full bodykit", "£520"], ["Road Angel Halo Pro front/rear 2K", "£400"]], "No aftermarket screens or virtual cockpits. CarPlay may be possible on the original screen, but check compatibility and price with a technician."], ["BMW", "BMW 5/6 Series E60/E61/E63/E64 (2003-2010)", [["8.8-inch Linux screen", "£400"], ["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["8.8-inch Android screen", "£520"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["F-Series LCI M Sport leather wheel", "£345"], ["F-Series LCI M Sport carbon wheel", "£460"], ["Road Angel Halo Pro front/rear 2K", "£400"]], ""], ["BMW", "BMW 5 Series F10/F11 (2010-2017)", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["14.9-inch Android screen", "£720"], ["CarPlay on original screen", "£400"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["Digital AC panel", "£400"], ["Flat-bottom leather", "£310"], ["Flat-bottom carbon", "£415"], ["Airbag add-on", "£35"], ["Replacement-trim ambient kit", "£920"], ["Full bodykit", "£575"]], ""], ["BMW", "BMW 5 Series G30/G31 (2017-2023)", [["CarPlay on original screen", "£400"], ["12-inch Android screen", "£575"], ["14.9-inch Android screen", "£775"], ["Reverse camera", "£200"], ["Replacement-trim ambient kit", "£805"]], "Infotainment upgrades need an EVO system."], ["BMW", "BMW 7 Series F01/F02 (2008-2015)", [["10.25-inch Linux screen", "£400"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["CarPlay on original screen", "£400"], ["Reverse camera", "£200"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["Flat-bottom leather", "£310"], ["Flat-bottom carbon", "£415"], ["Airbag add-on", "£35"], ["OEM+ ambient-lighting kit", "£920"]], ""], ["BMW", "BMW X1 E84 (2009-2015)", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["Reverse camera", "£200"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["F-Series LCI M Sport leather wheel", "£345"], ["F-Series LCI M Sport carbon wheel", "£460"]], ""], ["BMW", "BMW X1 F48 (2015-2022)", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["8.8-inch Android screen", "£520"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["CarPlay on original screen", "£400"], ["Reverse camera", "£200"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["Flat-bottom leather", "£310"], ["Flat-bottom carbon", "£415"], ["Airbag add-on", "£35"], ["OEM+ ambient-lighting kit", "£690"], ["LED air vents", "£140"], ["Road Angel Halo Pro front/rear 2K", "£400"]], ""], ["BMW", "BMW X2 F39 (2018-2023)", [["12.25-inch Linux screen", "£460"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["CarPlay on original screen", "£400"], ["Reverse camera", "£200"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["Flat-bottom leather", "£310"], ["Flat-bottom carbon", "£415"], ["Airbag add-on", "£35"], ["OEM+ ambient-lighting kit", "£690"], ["LED air vents", "£140"], ["Road Angel Halo Pro front/rear 2K", "£400"]], ""], ["BMW", "BMW X3 E83 (2003-2010)", [["CarPlay / Android Auto screen", "£400"], ["Reverse camera", "£200"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["F-Series LCI M Sport leather wheel", "£345"], ["F-Series LCI M Sport carbon wheel", "£460"]], ""], ["BMW", "BMW X3 F25 / X4 F26 (2010-2018)", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["8.8-inch Android screen", "£520"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["CarPlay on original screen", "£400"], ["Reverse camera", "£200"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["Flat-bottom leather", "£310"], ["Flat-bottom carbon", "£415"], ["Airbag add-on", "£35"], ["OEM+ ambient-lighting kit", "£690"], ["Road Angel Halo Pro front/rear 2K", "£400"]], ""], ["BMW", "BMW X5 E53 (1999-2006)", [["CarPlay / Android Auto screen", "£400"], ["Reverse camera", "£200"], ["F-Series LCI M Sport leather wheel", "£345"], ["F-Series LCI M Sport carbon wheel", "£460"]], ""], ["BMW", "BMW X5 E70 / X6 E71/E72 (2006-2014)", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["8.8-inch Android screen", "£520"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["CarPlay on original screen", "£400"], ["Reverse camera", "£200"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["F-Series LCI M Sport leather wheel", "£345"], ["F-Series LCI M Sport carbon wheel", "£460"], ["OEM+ ambient-lighting kit", "£805"]], ""], ["BMW", "BMW X5 F15 / X6 F16 (2013-2019)", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["8.8-inch Android screen", "£520"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["CarPlay on original screen", "£400"], ["Reverse camera", "£200"], ["Virtual Cockpit V1", "£520"], ["Virtual Cockpit V2", "£575"], ["Cockpit and Screen Sync Combo", "£1,145"], ["Digital AC panel", "£400"], ["Flat-bottom leather", "£310"], ["Flat-bottom carbon", "£415"], ["Airbag add-on", "£35"], ["OEM+ ambient-lighting kit", "£690"], ["Replacement door trims", "£115"], ["Full bodykit", "£920"], ["Road Angel Halo Pro front/rear 2K", "£400"]], ""], ["BMW", "BMW X3 G01 / X4 G02 (2017-2025)", [["12-inch Android screen", "£575"], ["Reverse camera", "£200"]], "Only the 12-inch Android screen and reverse camera are listed for this model."], ["Mercedes", "A W176 / CLA C117-X117 / GLA X156 / B W246 - 2012-2020", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["CarPlay / Android Auto on original screen", "£400"], ["Digital dashboard", "£575"], ["Dashboard and Screen Sync Combo", "£1,145"], ["OEM+ ambient-lighting kit", "£690"], ["Rear LED vents with USB chargers", "£175"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], "2016-onwards cars can have the OEM+ ambient coded to the factory screen. Earlier cars are app controlled."], ["Mercedes", "A W177 / CLA C118-X118 / GLA H247 / B W247 - 2018 onwards", [["Wireless full-screen CarPlay / Android Auto", "£345"], ["Full OEM ambient-lighting upgrade", "£805"], ["Partial OEM ambient-lighting package", "£460"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], "MBUX cars: factory-screen CarPlay is the only infotainment upgrade."], ["Mercedes", "C-Class W204-S204-C204 - 2007-2015", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["CarPlay / Android Auto on original screen", "£400"], ["Digital dashboard", "£690"], ["Dashboard and Screen Sync Combo", "£1,145"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], ""], ["Mercedes", "C-Class W205 / GLC X253 - Pre-facelift", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["CarPlay / Android Auto on original screen", "£400"], ["Digital dashboard", "£575"], ["Dashboard and Screen Sync Combo", "£1,145"], ["Full OEM ambient-lighting kit", "£805"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], ""], ["Mercedes", "C-Class W205 / GLC X253 - Facelift", [["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["CarPlay / Android Auto on original screen", "£400"], ["Digital dashboard", "£575"], ["Dashboard and Screen Sync Combo", "£1,145"], ["Full OEM ambient-lighting kit", "£805"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], "Don't quote Linux screens. Offer Android or CarPlay on the original screen only."], ["Mercedes", "C-Class W206-S206 / GLC X254-C254 - 2021 onwards", [["Full OEM ambient-lighting kit", "£805"], ["Front and rear LED vents", "£400"], ["Door speaker covers", "£220"], ["Tweeters", "£345"], ["Rear of front-seat light strips", "£175"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], "Right-hand-drive cars don't get the dashboard or centre-console ambient trim."], ["Mercedes", "E-Class W212-S212 - 2009-2016", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["CarPlay / Android Auto on original screen", "£400"], ["Digital dashboard", "£690"], ["Dashboard and Screen Sync Combo", "£1,145"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], "The digital dashboard and sync combo are for the saloon only, not the S212 estate."], ["Mercedes", "E-Class W213-S213 - 2016-2023", [["Full digital centre screen and dashboard", "£1,035"], ["OEM+ ambient-lighting add-on", "£690"], ["Behind-screen glow", "£105"], ["Dome-light glow", "£205"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], ""], ["Mercedes", "ML W164 / GL X164 - 2005-2012", [["CarPlay / Android Auto screen", "£400"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], ""], ["Mercedes", "ML W166 / GL X166 - 2011-2015", [["10.25-inch Linux screen", "£400"], ["12.25-inch Linux screen", "£460"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], ""], ["Mercedes", "GLE / GLS - 2016-2018", [["12.25-inch Linux screen", "£460"], ["12.25-inch Android screen", "£575"], ["Digital dashboard", "£690"], ["Dashboard and Screen Sync Combo", "£1,145"], ["Replacement-trim ambient kit", "£860"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], "Only 12.25-inch replacement screens are listed."], ["Mercedes", "GLE V167-C167 / GLS X167 - 2020-2025", [["OEM+ ambient-lighting add-on", "£690"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], ""], ["Mercedes", "S-Class W222 / W223", [["CarPlay / Android Auto on original screen", "£460"], ["OEM+ ambient-lighting add-on", "£690"], ["Behind-screen glow", "£105"], ["Dome-light glow", "£205"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], "No aftermarket replacement screen. CarPlay on the original screen only."], ["Mercedes", "Mercedes-AMG GT C190-R190 - 2015-2023", [["10.25-inch Android screen", "£520"], ["12.25-inch Android screen", "£575"], ["CarPlay / Android Auto on original screen", "£400"], ["Digital dashboard", "£575"], ["Dashboard and Screen Sync Combo", "£1,145"], ["OEM+ ambient-lighting kit", "£690"], ["Steering-wheel frame / bone", "£460"], ["Complete facelift-style carbon wheel", "£860"], ["Reverse-camera retrofit", "£200"]], ""], ["VW", "Golf Mk5 / Mk6 (2003-2012)", [["CarPlay / Android Auto screen", "£350"], ["Reverse camera", "£175"], ["Digital dashboard", "£500"], ["Dashboard + screen sync combo", "£900"]], "No OEM+ ambient kit. Universal ambient and starlights can be offered."], ["VW", "Golf Mk7 / Mk7.5 (2012-2020)", [["CarPlay / Android Auto screen", "£350"], ["Aftermarket reverse camera", "£175"], ["OEM-style flip-badge reverse camera", "£400"], ["Digital dashboard", "£500"], ["Dashboard + screen sync combo", "£900"], ["Digital AC control panel", "£300"], ["OEM+ ambient lighting kit", "£600"], ["Golf coded kit (sales script price)", "£699.99"]], "The OEM+ kit includes a replacement dash trim with built-in ambient, centre-console glow, 4 footwells, replacement door trims, door handles, door storage and illuminated speakers. It can be coded to the factory screen on 2017-onwards cars (Mk7: 10 colours on the screen, Mk7.5: 30, and the app gives 64). 3-door cars get LED door strips instead. The price sheet shows both £600 and £699.99 for the Golf, so check which applies before you quote."], ["VW", "Polo 6R (2009-2014)", [["CarPlay / Android Auto screen", "£350"], ["Reverse camera", "£175"], ["Digital dashboard", "£500"], ["Dashboard + screen sync combo", "£900"]], "No OEM+ ambient kit."], ["VW", "Polo 6C (2014-2017)", [["CarPlay / Android Auto screen", "£350"], ["Reverse camera", "£175"]], "No digital dashboard and no OEM+ ambient kit."], ["VW", "Scirocco (2009-2016)", [["CarPlay / Android Auto screen", "£350"], ["Reverse camera", "£175"], ["Digital dashboard", "£500"], ["Dashboard + screen sync combo", "£900"]], "No OEM+ ambient kit. Universal ambient and starlights can be offered."], ["VW", "Caddy Mk3 (2004-2015)", [["CarPlay / Android Auto screen", "£350"], ["Reverse camera", "£175"], ["Digital dashboard", "£500"], ["Dashboard + screen sync combo", "£900"]], "No OEM+ ambient kit."], ["VW", "Caddy Mk4 (2015-2020)", [["CarPlay / Android Auto screen", "£350"], ["Reverse camera", "£175"]], "No digital dashboard and no OEM+ ambient kit."], ["VW", "Tiguan Mk1 (2009-2017)", [["CarPlay / Android Auto screen", "£350"], ["Reverse camera", "£175"], ["Digital dashboard", "£500"], ["Dashboard + screen sync combo", "£900"]], "No OEM+ ambient kit."], ["VW", "Tiguan Mk2 (2017-2021)", [["OEM+ replacement-trim ambient kit", "£600"], ["Coded LED-strip ambient kit", "£500"]], "Both kits can be coded into 2017-2021 cars. £600 gets replacement ambient door trims, and £500 gets LED door strips instead. No infotainment, dashboard or steering-wheel upgrades are listed."]];
+const PRICE=[["Ambient package (dash, front & rear doors, handles, pockets, footwells)","£399.99"],["Ambient package for vans","£400"],["LED air vents with the ambient package (Mercedes and Audi with round vents only)","£299.99"],["LED air vents on their own (Mercedes and Audi with round vents only)","£345"],["Speaker lights","£40 each"],["Centre console strip / cup holder lights","£40 each"],["Panoramic roof strip","£140"],["Extra strip","from £30"],["Starlights: 600 / 700 / 800 stars","£599.99 / £699.99 / £799.99"],["Starlights: 900 / 1000 / 1200 stars","£899.99 / £999.99 / £1,145"],["Starlights: 1600 / 1900 / 2400 stars","£1,430 / £1,660 / £2,010"],["2-tone stars: 450 / 600 / 850 / 1200","£649.99 / £749.99 / £949.99 / £1,249.99"],["Bundle: ambient package + 550 stars","£899.99"],["Coded / OEM+ ambient kits (model-specific, use the price finder)","£500–£920"],["Mercedes / BMW / Audi / Golf coded package (sales script price)","£699.99"],["CarPlay on the current screen","£399.99"],["Universal screen 10.3\" / 12.3\"","£499.99 / £549.99"],["Reverse camera add-on","£200"],["Digital dash (BMW, VW/Audi, Mercedes)","£549.99"],["Dash cam: Road Angel Halo Pro, front and rear","£400"],["F1 light","£99"],["Booking deposit (MCR)","£100"]];
+const BRIEF=[
+ ["Who you're ringing for",[["You are the shop","Auto Elevate Marketing books jobs for car styling shops around the UK. On every call you introduce yourself as the shop: \"Hi, it's MCR Customs.\" Never as Auto Elevate."],["Where leads come from","Facebook, Instagram and TikTok ads, and website forms. The customer asked for information, so they're expecting a call. Ring within 5 minutes."],["Your job","Book the job: a specific day, with the deposit paid while you're on the phone. The shop's fitters do the work."],["The pitch, in one line","Fully insured, unit-based, 500+ cars done, hardwired with no battery drain, an OEM-style finish and a warranty on every install."],["Prices","Every client sells the same products. Prices differ a little from shop to shop, so on live calls always quote from that client's pinned price card. Everything in this test uses MCR Customs' prices (Manchester, 1085A Stockport Road, M19 2RE)."]]],
+ ["Ambient lighting (universal kit)",[["What it is","LED light strips fitted around the interior that glow in any colour, like a factory option on a Mercedes."],["The package · £399.99","Dash, front and rear doors, door handles, door pockets and footwells. Vans are £400."],["Add-ons","LED air vents (only for Mercedes and Audis with round air vents): £299.99 with the package, or £345 on their own. Speaker lights £40 each. Centre console strip £40. Cup holder lights £40. Panoramic roof strip £140. Extra strips from £30."],["Control","An app on their phone called Cardi Magic, with any colour and animated sequences."],["Wiring","Hardwired to the ignition, so there's no battery drain. Say this before they ask."],["Warranty","A full year on ambient installs."],["Time","Usually 2 to 3 hours, but tell the customer 3 to 4 hours."],["Before the work","The fitter walks round the car with the customer and confirms exactly where the lights go."],["Taste","\"You don't wanna make it look like a disco ball.\" Talking someone out of overbuying earns their trust."]]],
+ ["Coded / OEM+ ambient (factory look)",[["What it is","Factory-style kits for specific models, often with replacement trims that have the lights built in. Many can be coded so they're controlled through the car's own screen (iDrive on a BMW, MMI on an Audi, the Mercedes screen). No app and no exposed wiring."],["Who wants it","Anyone who says \"OEM\", \"factory\" or \"through my screen\", or who has a premium German car. It adds spec and resale value."],["Price","It depends on the model: usually £600 to £920. The sales script price for the Mercedes, BMW, Audi and Golf coded packages is £699.99. Use the price finder."],["Mercedes coded package · £699.99","Front and rear doors, dash, footwells, door pockets, door handles, air vents, speaker covers, centre console, and optional tweeters. Controlled through the car's screen. Usually about 6 hours, so tell them it's a full day."],["BMW coded package","Main and driver dash glow, dual centre console glow, door glows, door pockets and speaker covers, and four footwells. Integrated into iDrive. 3, 4 and 5 Series from 2012 onwards. Usually 5 to 6 hours, so tell them it's a full day."],["Audi coded package","Dash, front and rear doors, door pockets, door handles, footwells and cupholders, finished to OEM standard."],["Golf Mk7 / Mk7.5","10 colours through the screen on the Mk7, and 30 on the Mk7.5. The app gives up to 64 colours, two-tone and flowing rainbow modes."],["Lead time","Coded kits aren't kept in stock. They take about 2 weeks to arrive, so book the date at least 2 weeks out."],["Before you quote","Always confirm the exact model and year (ideally the reg). Some models have no OEM+ kit, and some years can't be coded to the screen. Get it wrong and you lose the lead."]]],
+ ["Starlights",[["What it is","Fibre-optic stars fitted into the headliner (roof lining), so the ceiling looks like a night sky. Sometimes called \"the Rolls-Royce look\"."],["Packages","600 stars £599.99, 700 £699.99, 800 £799.99, 900 £899.99, 1000 £999.99, 1200 £1,145, 1600 £1,430, 1900 £1,660, 2400 £2,010. 600 is the entry point."],["2-tone","Two colours at once: 450 stars £649.99, 600 £749.99, 850 £949.99, 1200 £1,249.99."],["Sunroof or panoramic roof?","That's fine. They can still be fitted."],["Control","An app called My Smart LED, with any colour and patterns."],["Warranty","Lifetime warranty on all star packages."],["Time","Usually 3 to 6 hours, so tell them it's a full day."]]],
+ ["Ambient + stars bundle",[["Package · £899.99","The full ambient package plus 550 starlights, against £399.99 + £599.99 if bought separately. Usually 6 to 8 hours, so tell them it's a full day: drop it in the morning, collect it at the end of the day."],["How to offer it","\"Most people just go for both.\" Only about 8% of ambient jobs go out bundled, and a bundle is worth more than double a single job."]]],
+ ["Screens, CarPlay and dashes",[["Before you quote","Always confirm the reg first. Screens need a £100 deposit, and the unit takes 7 to 10 days to order."],["Universal","CarPlay on the current screen £399.99. 10.3\" screen £499.99. 12.3\" screen £549.99. Reverse camera +£200."],["BMW factory-look screens","8.8\" or 10.3\" £520. 12.3\" £575. CarPlay on the current screen £405. G-Series style (3, 4 and 5 Series) £625."],["Mercedes C-Class 2018","10.3\" £499.99. 12.3\" £549.99. CarPlay on the current screen £300."],["Digital dashes","BMW, VW/Audi and Mercedes: £549.99."],["Linux vs Android screens","Linux screens are the cheaper option. Android screens run apps and cost more. The finder lists which a model can take."],["Other bits","Dash cam (Road Angel Halo Pro, front and rear, 2K) £400. F1 light £99."]]],
+ ["Paying and booking",[["Deposit (MCR)","£100 to secure the booking, non-refundable. They can reschedule up to 3 times with at least 5 days' notice. Other clients often take £50. Check the client's card."],["The rule people miss","Removing a service from a booking counts as a cancellation, and they're charged 50% of that service. Mention it kindly when you confirm."],["How they pay","Send the payment details or link while you're on the call, stay on the line, and ask for a screenshot once it's paid."],["Finance","Payment Assist (0% over 4 months) or Klarna. To set it up you need their first and last name, email, mobile, address, town, postcode and vehicle reg. A person can only have one Payment Assist plan at a time, so if they already have one, use Klarna."],["Saying the price","Give the usual price first, then theirs, and finish with \"all including VAT and fitting\"."]]],
+ ["Getting there",[["Address","MCR Customs: 1085A Stockport Road, Manchester M19 2RE. It's a unit, so send a pin and a photo of the entrance with the booking reminder."],["Waiting","Most people wait nearby or get dropped off. Say how long the job takes before they ask how they'll get home."],["Always over-quote the time","Fitters regularly hit problems: stubborn trims, wiring, parts that don't fit first time. Always quote the longer end of the range. A car that's ready early makes a happy customer, and one that's ready late gets a complaint and a bad review. Never promise \"done by lunch\"."],["Far away","More than about 90 minutes away? Be honest, offer the earliest slot, and quote a realistic collection time."],["Proof","Send Instagram or TikTok reels of the same model, plus the Google reviews."]]],
+ ["When they say it's cheaper elsewhere",[["The industry price","A universal ambient install sits around £275 to £400. Anyone offering £150 is cutting corners."],["What cheap means","Cheap kits, messy installs, no insurance and no aftercare, and they disappear when something goes wrong."],["What we are","Fully insured, unit-based and 500+ cars done. Hardwired with no battery drain, OEM-style finish, quality parts, a warranty on every job, and countless five-star Google reviews."],["Close it","\"If you want it done once and done right, this is where you book.\""]]]
+];
+const STEPS=[
+ ["Name, shop, \"you okay?\"","Hello, [name]. It's FB Customs. You okay?","No preamble and no apology for ringing. Three seconds."],
+ ["Say why you're ringing","Are you still looking to get booked in for the ambience or starlights?","\"Still looking to get booked in\" assumes the booking is happening."],
+ ["Ask about the car before any price","Is that a hard top or a soft top? How many doors you got?","It makes the quote feel tailored, and gives you room to adjust later."],
+ ["Usual price first, then theirs","Usually 450. We discount it down to 350, all including VAT and fitting.","Never a bare price. \"All including VAT and fitting\" stops the \"what's the real total?\" worry."],
+ ["Kill the battery fear unprompted","It's hardwired to your ignition so your battery doesn't drain, and we give you a full year's warranty.","The biggest unspoken fear about aftermarket lighting."],
+ ["Bundle as the normal choice","If you get both done together we do a combo package, so you save yourself around £150 to £250.","Only about 8% of ambient jobs are bundled, and a bundle is worth roughly double."],
+ ["Send the quote on WhatsApp mid-call","I've just dropped your message now. Just put a dot or an emoji, respond back to it.","Their reply proves the number works and opens the chat for follow-ups."],
+ ["Ask which day, not whether","I can get it in for the nineteenth or the twentieth. Which day is best for you?","Two named dates. Never \"would you like to book?\""],
+ ["Deposit on the call, stay on the line","All we take is a £50 deposit, it comes off the total bill. Did you just get a text? Click that link.","Don't hang up until it's paid."],
+ ["Upsell only after it's booked","If there's anything else, like tints, I'm more than happy to do that on the same day.","If they say no, drop it at once."]
+];
+const OBJ={
+ price:{t:"Just want a price",say:"Just looking for a ballpark figure.",n:"46 leads, the #1 objection",mean:"They're interested. People who ask the price are thinking of buying.",wrong:"Dodging the price, or pasting the whole price list. A bare price on the first call cut bookings from 58% to 39% (Service Direct).",doit:"Give a range, say what moves the price, ask one question, then offer two slots.",wa:"Hi [name], for a [car] our ambient lighting is usually £X–£Y fitted, depending on whether you want dash, doors and footwells or the full kit. It's hardwired so your battery won't drain, with a full year's warranty. Which areas were you thinking? I'll send the exact price and our next free slots.",call:"Good question. It's between £X and £Y, and the difference is [A or B]. Can I ask two quick things so I give you the right number?",jer:"\"Usually that's around £990. I quoted you £750. I'll do it for you for £700.\" He never gives a bare number."},
+ xmas:{t:"After Christmas",say:"Probably closer to Christmas.",n:"40 leads, plus 11 payday",mean:"A real timing problem, or a soft no.",wrong:"Accepting \"January\" with no date and no hold.",doit:"Turn \"later\" into a booked date now. The deposit holds today's price, comes off the total, and they can still reschedule. For payday, book the day after payday or offer a split.",wa:"No problem at all. Most people are booking January now so they keep December's price. Pop the deposit down (it comes off the total) and I'll hold £X for you, and you can still move the date. Week of the 12th or the 19th?",call:"When do you get paid? I'll pencil you in for the day after and hold the price. Or you can split it into 3 and get it done this week.",jer:"\"If you get paid next month, or you wanna wait until after Christmas, I can do a £50 deposit. That secures your discounted period anyway. You can reschedule if you need to.\""},
+ dear:{t:"Too expensive",say:"You guys are expensive, man.",n:"25 leads, plus 10 discount and 6 cheaper",mean:"No budget, a different spec being compared, or they can't see the value yet.",wrong:"Discounting before anyone asks. Four different prices for one package. Finance mentioned only after the no.",doit:"Ask what they're comparing. Offer a smaller package or a split before a discount. Only discount for something in return, like a deposit today.",wa:"What did they quote for? Is it hardwired with an app and a warranty, or plug-in strips? If it's the same, I'll tell you straight. If not, here's the difference.",call:"Fair enough. Is it the total, or more that you're not sure it's worth it? If it's the total, we can split it into 3, or start with the £399.99 package and add extras later.",jer:"\"Okay, what prices have you been given?\" He finds out it's a two-door, rescopes, and lands at £270. The lower price comes from a smaller job, so he isn't caving."},
+ think:{t:"I'll think about it",say:"Gonna think it over, then I'll be in touch.",n:"35 leads",mean:"There's a concern they haven't said: price, how it'll look, a partner, or timing.",wrong:"\"No problem mate\" and silence. Even on Jerome's calls: \"We'll contact you going into next year.\" No date means the booking is probably lost.",doit:"Name the three usual reasons, ask which one it is, and fix that one thing. If they still want time, agree a set time to check back.",wa:"No rush at all. So I send you the right thing, is it the price, the date, or seeing more examples on your car? I'll check in Thursday at 6, if that's OK.",call:"Of course. Normally when someone says that it's the price, the date, or they're not sure how it'll look in their car. Which is it for you?",jer:"His better version: \"Is it something you wanna get done this year or next year?\" It turns a maybe into a timeframe."},
+ far:{t:"Too far away",say:"How do I get home from Sheffield to Wakefield?",n:"36 leads",mean:"Is it worth the trip, and how do I get home?",wrong:"Pasting the address and nothing else.",doit:"Answer before they ask: how long the job takes, where they can wait, a lift or a train, Saturdays and an early slot. Always quote the longer time, because a car that is ready late loses the customer.",wa:"We're at [address], about [X] mins from you. Allow 3 to 4 hours for ambient, so most people wait in [café] or we drop you at [station]. We do Saturdays too. Want the 9am so you're away early afternoon?",call:"Most people drop it first thing and grab a coffee nearby. Allow three to four hours. Shall I put you in for 9am so you're on your way home early afternoon?",jer:"\"If you're able to go down to the shopping centre, or there's a café nearby, you can take a break for three, four hours.\""},
+ text:{t:"Message me instead",say:"In work atm so WhatsApp is cool.",n:"32 leads",mean:"A channel preference, not a no. 72% of under-40s would rather get a text (YouGov).",wrong:"The dialler keeps ringing after they've said WhatsApp: \"please stop contacting me\".",doit:"Switch completely. Do the whole sale in text, reply fast, and stop the call steps for that contact.",wa:"No worries, we'll sort it all on here 👍 Quick ones: what car and year, and is it ambient, stars or both? I'll send the price and a couple of photos of the same car.",call:"No problem, I'll drop you a WhatsApp now with everything on it.",jer:"The customer says \"I can only talk briefly\". Jerome keeps it to one question and gets the finance approved in under four minutes."},
+ oem:{t:"Will it look factory?",say:"Would it link in with the current system?",n:"25 leads",mean:"They're worried about how it'll look in their car.",wrong:"Quoting before checking fitment for the trim and year.",doit:"List exactly what's included, and send photos of the same model. Offer the coded kit if they mention OEM or the screen.",wa:"Here's one we did on a [same car] last month. If you want it to look factory, the coded kit runs through your car's own screen, so there's no app. Want me to hold a slot?",call:"Most people go for the coded kit. It runs through your own screen and you get the vents included.",jer:"\"You don't wanna make it look like a disco ball in your car.\" Talking them out of overbuying earns their trust."},
+ wife:{t:"Partner decides",say:"I'll check with the wife when I get home.",n:"8 leads",mean:"Someone else has a say, and they need something to show them.",wrong:"\"Let me know what she thinks.\"",doit:"Ask what you think she'll ask. Send a video and a one-line price they can show her, and hold a provisional slot.",wa:"Here's a 20-second video of the same car, and the price in one line to show her: £X all in, Saturday 14th at 9am held for you. Just reply yes tonight and it's locked.",call:"Totally get it. What do you think she'll ask? I'll send a quick video and hold Saturday for you until tomorrow night.",jer:"He sends over a coded kit he fitted \"a couple of weeks ago\" on the same model, while the customer is still on the call."},
+ fin:{t:"Finance and deposits",say:"Can I pay monthly?",n:"18 leads",mean:"Usually a buying signal. Worry about a deposit is about trust.",wrong:"Finance only mentioned after the no. A 25-minute Clearpay checkout.",doit:"Offer the split early. Send the link during the call and stay on the line. The deposit comes off the bill, and the date can be moved once.",wa:"You can spread it with Klarna or Payment Assist, 0% over 4 months. The deposit comes off the total and you can still move the date.",call:"Hold on, don't do the deposit. It's interest free over four months with Payment Assist, so that covers the lot.",jer:"\"Payment Assist is just like Klarna. You've gotta run through it anyway. If it gets accepted, you just make the first payment.\""}
+};
+</script>
+<script>
+{
+const API="https://sorozowdcfukxipvnurd.supabase.co/functions/v1/hiring-test";
+const LS="ae-sales-test";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const code=new URLSearchParams(location.search).get("code")||"";
+let sess=null;try{sess=JSON.parse(localStorage.getItem(LS)||"null")}catch(e){}
+let st=null,P=null,live=false,phase="idle",t0=0,clockI=0,mood=40,mode="test",pickId=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let typeOnly=!SR;
+async function api(body){const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});let d={};try{d=await r.json()}catch(e){}if(!r.ok||d.error)throw new Error(d.error||("Error "+r.status));return d}
+const auth=()=>({test_id:sess.test_id,token:sess.token});
+function show(id){for(const s of ["intro","brief","mic","call","done"])$("s-"+s).hidden=s!==id;scrollTo(0,0)}
+
+/* ---- intro ---- */
+if(!SR)$("browserWarn").hidden=false;
+if(!code&&!sess)$("noCode").hidden=false;
+const fchk=()=>{$("fGo").disabled=!($("fName").value.trim().length>2&&/.+@.+\..+/.test($("fEmail").value)&&$("fOk").checked&&code)};
+["fName","fEmail","fPhone"].forEach(i=>$(i).oninput=fchk);$("fOk").onchange=fchk;
+$("fGo").onclick=async()=>{$("fGo").disabled=true;$("fErr").textContent="";
+ try{const d=await api({action:"start",code,name:$("fName").value,email:$("fEmail").value,phone:$("fPhone").value});sess={test_id:d.test_id,token:d.token,briefed:false};localStorage.setItem(LS,JSON.stringify(sess));st=d.state;$("who").textContent=st.name;show("brief")}
+ catch(e){$("fErr").textContent=e.message;fchk()}};
+
+/* ---- briefing ---- */
+function dl(rows){return `<dl>${rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`}
+function ptab(){return `<table class="ptab">${PRICE.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table><p class="note" style="margin:8px 0 0">Prices include VAT and fitting.</p>`}
+$("briefGrid").innerHTML=BRIEF.map(([h,rows])=>`<div class="bsec"><h3>${esc(h)}</h3>${dl(rows)}</div>`).join("")+`<div class="bsec"><h3>Price card</h3>${ptab()}</div><div class="bsec"><h3>Price finder by model</h3><div id="finderB"></div></div><div class="bsec"><h3>How a great call goes</h3><dl>${STEPS.map((x,i)=>`<dt>${i+1}. ${esc(x[0])}</dt><dd>"${esc(x[1])}"</dd>`).join("")}</dl></div><div class="bsec"><h3>When they push back</h3><dl>${Object.values(OBJ).map(o=>`<dt>"${esc(o.say)}"</dt><dd>${esc(o.call)}</dd>`).join("")}</dl></div>`;
+function finder(id){const box=$(id);box.innerHTML=`<input type="search" class="fin" placeholder="Model or chassis code, e.g. A3, F30, C-Class, Golf" aria-label="Search models"><div class="chips">${["Audi","BMW","Mercedes","VW"].map(m=>`<button class="chip" data-mk="${m}">${m}</button>`).join("")}</div><div class="fres"></div>`;
+ const inp=box.querySelector(".fin"),res=box.querySelector(".fres");let mk="";const nm=m=>m[0]==="VW"?"VW "+m[1]:m[0]==="Mercedes"?"Mercedes "+m[1]:m[1];
+ const draw=()=>{const q=inp.value.trim().toLowerCase();const hits=MODELS.filter(m=>(!mk||m[0]===mk)&&(!q||nm(m).toLowerCase().includes(q)));
+  if(!q&&!mk){res.innerHTML=`<p class="note">${MODELS.length} models listed. Not there? The universal ambient package (£399.99) and starlights fit almost anything.</p>`;return}
+  res.innerHTML=hits.length?hits.slice(0,mk&&!q?40:8).map(m=>`<details ${hits.length<=2?"open":""}><summary>${esc(nm(m))}</summary><table class="ptab" style="margin-top:6px">${m[2].map(r=>`<tr><td>${esc(r[0])}${r[2]?` <span class="note">(${esc(r[2])})</span>`:""}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>${m[3]?`<p class="note" style="margin:6px 0 0">${esc(m[3])}</p>`:""}</details>`).join(""):`<p class="note">Not listed. Offer the universal ambient package (£399.99) and starlights.</p>`};
+ inp.oninput=draw;box.querySelectorAll("[data-mk]").forEach(b=>b.onclick=()=>{mk=mk===b.dataset.mk?"":b.dataset.mk;box.querySelectorAll("[data-mk]").forEach(x=>x.classList.toggle("on",x.dataset.mk===mk));draw()});draw()}
+finder("finderB");finder("finder");$("pcard").innerHTML=ptab();
+$("bOk").onchange=()=>$("bGo").disabled=!$("bOk").checked;
+$("bGo").onclick=()=>{sess.briefed=true;localStorage.setItem(LS,JSON.stringify(sess));show("mic")};
+
+/* ---- voices ---- */
+let VO={m:null,f:null};
+function pickVoices(){const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const gb=vs.filter(v=>/GB|UK/i.test(v.lang+v.name));const pool=gb.length?gb:vs;
+ const male=/male(?!.*female)|ryan|thomas|george|daniel|arthur|oliver|guy|alfie|elliot|noah|ethan/i,female=/female|sonia|libby|hazel|susan|kate|serena|martha|maisie|bella|mia|olivia|amy|emma/i;
+ VO.m=pool.find(v=>/Google UK English Male/i.test(v.name))||pool.find(v=>male.test(v.name))||pool[0]||null;
+ VO.f=pool.find(v=>/Google UK English Female/i.test(v.name))||pool.find(v=>female.test(v.name))||pool.find(v=>v!==VO.m)||pool[0]||null}
+if("speechSynthesis" in window){pickVoices();speechSynthesis.onvoiceschanged=pickVoices}
+function speak(text,g){return new Promise(res=>{if(!("speechSynthesis" in window)){setTimeout(res,600);return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=VO[g]||VO.m;if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";u.rate=1.04;u.pitch=g==="f"?1.05:.95;let done=false;const fin=()=>{if(!done){done=true;res()}};u.onend=fin;u.onerror=fin;setTimeout(fin,2500+text.length*90);speechSynthesis.speak(u)})}
+
+/* ---- speech recognition (push to talk) ---- */
+let rec=null,recOn=false,heard="",interim="",onHeard=null,liveB=null;
+function startRec(target){if(!SR||recOn)return false;heard="";interim="";try{speechSynthesis.cancel()}catch(e){}
+ rec=new SR();rec.lang="en-GB";rec.continuous=true;rec.interimResults=true;
+ rec.onresult=e=>{let f="",it="";for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)f+=r[0].transcript+" ";else it+=r[0].transcript}heard=f.trim();interim=it.trim();target&&target((heard+" "+interim).trim())};
+ rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){typeOnly=true;hint("Microphone blocked. Type your replies instead, or allow the mic in the address bar and reload.");$("tbox").hidden=false}};
+ rec.onend=()=>{recOn=false;const t=(heard+" "+interim).trim();const cb=onHeard;onHeard=null;cb&&cb(t)};
+ try{rec.start();recOn=true;return true}catch(e){return false}}
+function stopRec(cb){if(!recOn){cb&&cb("");return}onHeard=cb;try{rec.stop()}catch(e){recOn=false;cb&&cb((heard+" "+interim).trim())}}
+
+/* ---- mic check ---- */
+$("mPlay").onclick=async()=>{await speak("Hiya, yeah, I can hear you. Is that the lighting place?","m");$("ms1").classList.add("ok");micReady()};
+const mt=$("mTalk");
+const mDown=e=>{e&&e.preventDefault();if(startRec(t=>$("mHeard").textContent=t||"…"))mt.textContent="Listening… let go when done"};
+const mUp=()=>{if(!recOn)return;stopRec(t=>{mt.textContent="Hold to talk";$("mHeard").textContent=t||"Didn't catch anything. Try again, a bit closer to the mic.";if(t){$("ms2").classList.add("ok");micReady()}})};
+mt.addEventListener("pointerdown",mDown);mt.addEventListener("pointerup",mUp);mt.addEventListener("pointercancel",mUp);
+function micReady(){$("mGo").disabled=!($("ms1").classList.contains("ok")&&$("ms2").classList.contains("ok"))}
+$("mGo").onclick=()=>enterCalls();$("mSkip").onclick=()=>{typeOnly=true;enterCalls()};
+if(!SR){$("mTalk").disabled=true;$("mHeard").textContent="Speech to text isn't available in this browser. Use Chrome or Edge, or carry on and type."}
+
+/* ---- calls ---- */
+function slots(el){el.innerHTML=Array.from({length:st.total},(_,i)=>{const r=st.results.find(x=>x.idx===i);return `<i class="${r?(r.status==="booked"?"y":"n"):i===st.i&&!st.done?"c":""}">${r?(r.status==="booked"?"✓":"✗"):i+1}</i>`}).join("")}
+function hint(h){$("hint").innerHTML=h}
+function paintPractice(){const pr=st.practice;$("cStep").textContent="Step 3 of 4 · Practice";$("cTitle").textContent="Practice round";
+ $("slots").innerHTML=Array.from({length:pr.max},(_,i)=>`<i class="${i<pr.n?"":""}" style="${i<pr.n?"background:var(--s3);color:var(--mute)":""}">${i<pr.n?"✓":i+1}</i>`).join("");
+ if(!pickId||!pr.customers.some(c=>c.id===pickId))pickId=pr.customers[0].id;P=pr.customers.find(c=>c.id===pickId);
+ $("av").textContent=P.name[0];$("hsName").textContent=P.name;$("hsSub").textContent=P.car;
+ $("nextBox").innerHTML=`<div class="note">${pr.left} of ${pr.max} practice calls left · ${pr.closed} booked in practice</div><p style="margin:8px 0 4px;font-size:15px">Warm up before the real thing. These customers aren't in the test, and practice calls don't count towards your score. After each call you'll get your score and one thing to fix. You can ring the same customer again to try to close them.</p>
+ ${pr.left?`<div class="pc">${pr.customers.map(c=>`<button class="pcust" data-id="${esc(c.id)}" aria-pressed="${c.id===pickId}"><span class="a">${esc(c.name[0])}</span><span><b>${esc(c.name)} · ${esc(c.car)}</b><br><span class="note">Enquired about ${esc(c.want)}</span></span></button>`).join("")}</div>`:`<p style="margin:10px 0;font-weight:700">You've used all your practice calls.</p>`}
+ <button class="btn ${pr.left?"":"acc"}" id="goReal" style="width:100%;margin-top:6px">Start the real test (10 calls)</button>`;
+ $("nextBox").querySelectorAll(".pcust").forEach(b=>b.onclick=()=>{if(live)return;pickId=b.dataset.id;paintPractice()});
+ $("goReal").onclick=()=>{if(live)return;if(pr.left&&!confirm("Start the real test now? You'll lose your remaining "+pr.left+" practice call"+(pr.left>1?"s":"")+", and every call from here counts."))return;mode="test";$("resultBox").innerHTML="";$("log").innerHTML="";paintCalls()};
+ ui()}
+function paintCalls(){if(mode==="practice"){paintPractice();return}if(st.done){finishTest();return}$("cStep").textContent="Step 4 of 4 · The test";
+ $("cTitle").textContent=`Call ${st.i+1} of ${st.total}`;slots($("slots"));
+ P=st.next;$("av").textContent=P.name[0];$("hsName").textContent=P.name;$("hsSub").textContent=P.car;
+ $("nextBox").innerHTML=`<div class="note">Up next · ${st.closed} booked so far, you need 3</div><h3 style="margin:6px 0 6px">${esc(P.name)} · ${esc(P.car)}</h3><p style="margin:0;font-size:15px">Enquired about <b>${esc(P.want)}</b> through a Facebook ad for MCR Customs. You're ringing them back as MCR Customs. When you're ready, press the green button.</p>`;
+ ui()}
+function ui(){$("dial").hidden=live;$("talk").hidden=!live||typeOnly;$("hang").hidden=!live;$("tbox").hidden=!live;
+ $("talk").disabled=phase!=="rep";$("tsend").disabled=phase!=="rep";$("talk").classList.toggle("on",recOn&&phase==="rep");
+ $("hsState").textContent={ringing:"Ringing…",cust:P?.name+" is talking",think:P?.name+" is thinking…",rep:recOn?"Listening to you…":"Your turn",idle:""}[phase]||"";
+ if(!live)hint("Press the green button to ring "+esc(P?.name||"")+".");else if(phase==="rep")hint(recOn?"Talking… let go when you've finished":typeOnly?"Type your reply below and press Enter":"Hold <kbd>space</kbd> or hold the orange button to talk");else hint("&nbsp;")}
+function bub(cls,t){const d=document.createElement("div");d.className=cls==="sys"?"sys":"bub "+cls;d.textContent=t;$("log").appendChild(d);$("log").scrollTop=1e6;return d}
+let AC=null;function ring(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){return()=>{}}const a=AC,g=a.createGain();g.gain.value=0;g.connect(a.destination);const o1=a.createOscillator(),o2=a.createOscillator();o1.frequency.value=400;o2.frequency.value=450;o1.connect(g);o2.connect(g);o1.start();o2.start();const t=a.currentTime;for(let k=0;k<3;k++){const b=t+k*3;[[0,.4],[.6,1]].forEach(([s,e])=>{g.gain.setValueAtTime(.05,b+s);g.gain.setValueAtTime(0,b+e)})}let on=true;return()=>{if(!on)return;on=false;try{o1.stop();o2.stop()}catch(e){}}}
+async function custSay(t){$("av").classList.add("talk");await speak(t,P.voice);$("av").classList.remove("talk")}
+$("dial").onclick=async()=>{if(live)return;live=true;phase="ringing";$("log").innerHTML="";$("resultBox").innerHTML="";ui();$("av").classList.add("ring");bub("sys","Calling "+P.name+"…");const stop=ring();
+ let d;try{[d]=await Promise.all([api(mode==="practice"?{action:"p_answer",...auth(),persona:P.id}:{action:"answer",...auth()}),sleep(2500+Math.random()*2000)])}catch(e){stop();$("av").classList.remove("ring");live=false;phase="idle";bub("sys","Couldn't connect: "+e.message);ui();return}
+ stop();$("av").classList.remove("ring");if(d.state){st=d.state;live=false;paintCalls();return}
+ if(mode==="practice"&&st.practice){st.practice.n++;st.practice.left=Math.max(0,st.practice.left-1)}
+ t0=Date.now();clockI=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$("clock").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},500);
+ phase="cust";ui();bub("c",d.first);await custSay(d.first);phase="rep";ui();if(typeOnly)$("tin").focus()};
+async function repSays(t){t=t.trim();if(!t||phase!=="rep")return;bub("r",t);phase="think";ui();const th=bub("c live","…");
+ try{const d=await api({action:"say",...auth(),text:t,practice:mode==="practice"});th.remove();
+  if(d.status==="dropped"){bub("sys","The call timed out.");return endCall(d.final)}
+  bub("c",d.say);phase="cust";ui();await custSay(d.say);
+  if(d.status==="booked"){bub("sys","Booked");return endCall()}
+  if(d.status==="ended"){bub("sys",P.name+" hung up");return endCall()}
+  phase="rep";ui()}
+ catch(e){th.remove();bub("sys","Line problem: "+e.message+". Say that again.");phase="rep";ui()}}
+async function endCall(){if(!live)return;live=false;phase="idle";clearInterval(clockI);if(recOn)stopRec(()=>{});try{speechSynthesis.cancel()}catch(e){}ui();
+ $("resultBox").innerHTML=`<div class="result"><b>Saving the call…</b></div>`;
+ try{const d=await api({action:"hangup",...auth(),practice:mode==="practice"});const r=d.result;st=d.state;
+  const booked=r&&r.status==="booked";
+  if(mode==="practice"){const f=r||{};
+   $("resultBox").innerHTML=`<div class="result" style="border-color:${booked?"var(--ok)":"var(--line)"}"><h3 style="color:${booked?"var(--ok)":"var(--ink)"}">Practice call: ${booked?"booked!":"not booked"}${f.score!=null?` · ${f.score}/10 on the scorecard`:""}</h3>
+   ${f.best?`<div class="fb"><b>Best moment.</b> ${esc(f.best)}</div>`:""}
+   ${f.fix?`<div class="fb" style="border-left:3px solid var(--gold)"><b>Fix this next time.</b> ${esc(f.fix.why)}<br><b>Try:</b> "${esc(f.fix.better)}"</div>`:""}
+   ${(f.wrong_facts||[]).length?`<div class="fb" style="border-left:3px solid var(--bad)"><b>Got wrong:</b> ${f.wrong_facts.map(esc).join(" · ")}</div>`:""}
+   ${f.uncovered?"":`<div class="fb">There was something holding ${esc(P.name)} back that you didn't uncover. Ask what's stopping them.</div>`}</div>`;
+   paintPractice();return}
+  $("resultBox").innerHTML=`<div class="result" style="border-color:${booked?"var(--ok)":"var(--line)"}"><h3 style="color:${booked?"var(--ok)":"var(--ink)"}">${booked?"Booked.":"Not booked."}</h3><p class="note" style="margin:6px 0 0">${st.done?"That was your last call.":`${st.closed} booked out of ${st.i} so far. Take a breather if you need one, then ring the next customer.`}</p></div>`;
+  if(st.done)setTimeout(finishTest,1800);else paintCalls()}
+ catch(e){$("resultBox").innerHTML=`<div class="result"><b>Couldn't save the call: ${esc(e.message)}</b><br><button class="btn" id="retryHang" style="margin-top:8px">Try again</button></div>`;$("retryHang").onclick=()=>{live=true;endCall()}}}
+$("hang").onclick=()=>{if(live){bub("sys","You hung up");endCall()}};
+const talk=$("talk");
+const tDown=e=>{e&&e.preventDefault();if(phase!=="rep"||typeOnly||recOn)return;liveB=bub("r live","…");if(startRec(t=>{if(liveB)liveB.textContent=t||"…"}))ui();else{liveB.remove();liveB=null}};
+const tUp=()=>{if(!recOn)return;stopRec(t=>{if(liveB){liveB.remove();liveB=null}ui();if(t)repSays(t);else hint("Didn't catch that. Hold <kbd>space</kbd> and try again.")});ui()};
+talk.addEventListener("pointerdown",tDown);talk.addEventListener("pointerup",tUp);talk.addEventListener("pointercancel",tUp);
+document.addEventListener("keydown",e=>{if(e.code!=="Space"||e.repeat||e.target.closest("input,textarea"))return;if(!$("s-mic").hidden){e.preventDefault();mDown()}else if(!$("s-call").hidden&&live){e.preventDefault();tDown()}});
+document.addEventListener("keyup",e=>{if(e.code!=="Space"||e.target.closest("input,textarea"))return;if(!$("s-mic").hidden){e.preventDefault();mUp()}else if(!$("s-call").hidden&&live){e.preventDefault();tUp()}});
+$("tsend").onclick=()=>{const v=$("tin").value;if(!v.trim()||phase!=="rep")return;$("tin").value="";repSays(v)};
+$("tin").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("tsend").click()}});
+addEventListener("beforeunload",e=>{if(live){e.preventDefault();e.returnValue=""}});
+function enterCalls(){mode=st.practice&&st.practice.open?"practice":"test";show("call");paintCalls()}
+function finishTest(){show("done");slots($("dSlots"));$("dTitle").textContent=`You booked ${st.closed} out of ${st.total}.`;
+ $("dText").textContent=st.closed>=3?"That's a pass. Thanks for taking the test. Reuben will be in touch about next steps.":"Thanks for taking the test. The pass mark is 3 bookings. Reuben has your results and will be in touch.";
+ try{localStorage.setItem(LS,JSON.stringify({...sess,finished:true}))}catch(e){}}
+
+/* ---- resume ---- */
+(async()=>{if(!sess)return;try{const d=await api({action:"state",...auth()});st=d.state;$("who").textContent=st.name;
+  if(st.done){finishTest();return}
+  if(d.dropped)setTimeout(()=>bub("sys","Your last call was cut off, so it counted as not booked."),300);
+  if(!sess.briefed){show("brief");return}
+  show("mic")}catch(e){localStorage.removeItem(LS);sess=null}})();
+}
+</script>
+</body>
+</html>
