@@ -191,7 +191,7 @@ label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
    <div class="next" id="nextBox"></div>
    <div id="resultBox"></div>
    <div class="ref">
-    <details><summary>How to talk on the call</summary><p style="margin-top:8px;font-size:15px">Your mic is <b>off</b> until you tap it, so take your time to think. Tap the orange mic button (or press <b>space</b>) to start talking, and tap it again when you've finished to send. Changed your mind mid-sentence? Press <b>Esc</b> to scrap it. Prefer the mic always on? Tick "Hands-free mode" under the phone and it sends when you pause. If speech isn't working, type in the box under the phone.</p></details>
+    <details><summary>How to talk on the call</summary><p style="margin-top:8px;font-size:15px">Your mic is <b>off</b> until you tap it, so take your time to think. Tap the orange mic button (or press <b>space</b>) to start talking, and tap it again when you've finished to send. Changed your mind mid-sentence? Press <b>Esc</b> to scrap it. Prefer the mic always on? Tick "Hands-free mode" under the phone and it sends when you pause. If speech isn't working, type in the box under the phone.</p><p style="margin-top:8px;font-size:15px"><b>Speech-to-text isn't perfect.</b> It sometimes mishears a word ("five-dollar" for five-door). That's fine: the customer knows and works out what you meant, and the scoring ignores transcription slips. Your words show up live in orange as you talk, so if something comes out badly wrong, press <b>Esc</b> and say it again. Speak at a normal pace, close to the mic, and finish your sentence before you tap send.</p></details>
     <details><summary>Price card (MCR Customs)</summary><div id="pcard" style="margin-top:8px"></div></details>
     <details><summary>Price finder by model</summary><div id="finder" style="margin-top:8px"></div></details>
    </div>
@@ -208,6 +208,7 @@ label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
     <button class="rnd hang" id="hang" aria-label="Hang up" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.3 14.6c4.7-4.1 12.7-4.1 17.4 0 .4.4.4 1 0 1.4l-2 2a1 1 0 0 1-1.3.1l-2.2-1.6a1 1 0 0 1-.4-.8v-2a11 11 0 0 0-5.6 0v2a1 1 0 0 1-.4.8l-2.2 1.6a1 1 0 0 1-1.3-.1l-2-2a1 1 0 0 1 0-1.4z"/></svg></button>
    </div>
    <div class="hint" id="hint"></div>
+   <div class="note" style="text-align:center;font-size:12px;margin-top:2px">Speech-to-text can mishear a word. The customer works out what you meant.</div>
    <label class="hint" style="display:flex;gap:8px;justify-content:center;align-items:center;cursor:pointer" id="hfWrap"><input type="checkbox" id="hf" style="width:18px;height:18px"> Hands-free mode (mic stays on, sends when you pause)</label>
    <div class="tbox" id="tbox" hidden><input type="text" id="tin" placeholder="Or type what you'd say, then Enter" autocomplete="off" aria-label="Type your reply"><button class="btn acc" id="tsend">Send</button></div>
   </div>
