@@ -25,7 +25,7 @@
       var t = document.createElement("button");
       t.type = "button"; t.className = "vsl-sound";
       t.setAttribute("aria-label", "Play " + (box.getAttribute("data-label") || "video"));
-      t.innerHTML = "<span>" + PLAY + "Play video</span>";
+      t.innerHTML = "<span>" + PLAY + (box.getAttribute("data-cta") || "Play video") + "</span>";
       t.addEventListener("click", function(){
         if (src && !v.getAttribute("src")) v.setAttribute("src", src);
         v.muted = false; v.controls = true;

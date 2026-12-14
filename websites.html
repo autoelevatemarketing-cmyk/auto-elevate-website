@@ -51,6 +51,17 @@ a.vslot:hover{border-color:var(--accent)}
 .notify em{font-style:normal;font-family:var(--mono);font-size:.58rem;color:var(--muted-2);margin-left:auto;align-self:flex-start}
 @keyframes notify-in{0%,8%{opacity:0;transform:translateY(-10px) scale(.96)}14%,70%{opacity:1;transform:none}78%,100%{opacity:0;transform:translateY(-6px)}}
 .flip .notify{left:auto;right:-3%}
+.vsl-top{padding-top:clamp(32px,5vw,56px)}
+/* solid toast so it never mixes with the site text behind it */
+.notify{background:#161210;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* phones: show each client's real mobile site, big and centred, instead of a tiny desktop frame */
+@media (max-width:699px){
+  .show{padding:0 0 4px;display:grid;justify-items:center}
+  .show .browser{display:none}
+  .phone{position:relative;right:auto;bottom:auto;width:64%;max-width:250px;border-width:6px;border-radius:30px}
+  .notify,.flip .notify{left:2%;right:auto;top:10%;max-width:78%}
+}
 
 /* hero entrance, button shine, industry ticker, scroll reveal */
 .rise>*{animation:intro-rise .8s cubic-bezier(.2,.7,.2,1) both}
@@ -176,6 +187,22 @@ a.vslot:hover{border-color:var(--accent)}
   <div class="ticker-track" aria-hidden="true"><span>Detailing</span><span>Wraps &amp; PPF</span><span>Window tinting</span><span>Performance &amp; remapping</span><span>Alloy wheels</span><span>Car dealerships</span><span>Body kits</span><span>Lighting &amp; starlights</span><span>Car audio</span><span>Vehicle security</span></div>
 </div>
 
+<!-- VSL -->
+<section class="band vsl-top" id="walkthrough">
+  <div class="rail">
+    <div class="sec-top center reveal">
+      <span class="kicker hot">Watch this first</span>
+      <h2>What your website <span class="ser">should do.</span></h2>
+      <p class="lede">Reuben walks you through how we build sites that turn visitors into enquiries and booked jobs. Under 3 minutes.</p>
+    </div>
+    <div class="vsl-player" data-label="What your website should do" data-tap="1" data-cta="Watch the video · 2:46">
+      <video data-src="media/web-vsl.mp4" poster="sites/web-vsl-poster.jpg" playsinline preload="none"></video>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
 <!-- FREE HOMEPAGE DESIGN FORM (lead-form.js) -->
 <section class="band" id="free-design">
   <div class="rail fd">
@@ -238,22 +265,6 @@ a.vslot:hover{border-color:var(--accent)}
 
 <hr class="hr">
 
-<!-- VSL -->
-<section class="band" id="walkthrough">
-  <div class="rail">
-    <div class="sec-top center reveal">
-      <span class="kicker hot">Watch</span>
-      <h2>What your website <span class="ser">should do.</span></h2>
-      <p class="lede">A short walkthrough of how we build sites that turn visitors into enquiries.</p>
-    </div>
-    <div class="vsl-player" data-label="What your website should do" data-tap="1">
-      <video data-src="media/web-vsl.mp4" poster="sites/web-vsl-poster.jpg" playsinline preload="none"></video>
-    </div>
-  </div>
-</section>
-
-<hr class="hr">
-
 <!-- EXAMPLES: real client sites, scrolling inside the frames -->
 <section class="band" id="example">
   <div class="rail">
@@ -263,7 +274,7 @@ a.vslot:hover{border-color:var(--accent)}
       <p class="lede">All four are live now. Open them on your phone and see how they feel.</p>
     </div>
 
-    <div class="ex reveal">
+    <div class="ex">
       <div class="show">
         <div class="notify" aria-hidden="true"><i>M</i><div><b>New enquiry</b><span>Starlight headliner · quote request</span></div><em>now</em></div>
         <div class="browser">
@@ -285,7 +296,7 @@ a.vslot:hover{border-color:var(--accent)}
       </div>
     </div>
 
-    <div class="ex flip reveal">
+    <div class="ex flip">
       <div class="show">
         <div class="notify" aria-hidden="true"><i>L</i><div><b>New booking</b><span>Ambient lighting · Saturday 10am</span></div><em>now</em></div>
         <div class="browser">
@@ -307,7 +318,7 @@ a.vslot:hover{border-color:var(--accent)}
       </div>
     </div>
 
-    <div class="ex reveal">
+    <div class="ex">
       <div class="show">
         <div class="notify" aria-hidden="true"><i>B</i><div><b>New consultation</b><span>Colour PPF · Lotus Emira</span></div><em>now</em></div>
         <div class="browser">
@@ -329,7 +340,7 @@ a.vslot:hover{border-color:var(--accent)}
       </div>
     </div>
 
-    <div class="ex flip reveal">
+    <div class="ex flip">
       <div class="show">
         <div class="notify" aria-hidden="true"><i>E</i><div><b>New quote request</b><span>Full wrap · satin black</span></div><em>now</em></div>
         <div class="browser">
