@@ -63,7 +63,7 @@ textarea{width:100%;min-height:110px}
 <script>
 {
 const API="https://sorozowdcfukxipvnurd.supabase.co/functions/v1/hiring-test";
-const TEST_URL=location.origin+location.pathname.replace(/[^/]*$/,"")+"sales-test.html";
+const BASE=location.origin+location.pathname.replace(/[^/]*$/,"");const TEST_URL=BASE+"sales-test.html";const TRAIN_URL=BASE+"sales-training.html";
 const SCORE=["Opened with the shop's name","Said why they were ringing, fast","Asked about the car before any price","Usual price, then the discounted one","\"All including VAT and fitting\"","Battery or warranty, unprompted","Offered a bundle or second service","Sent the quote by WhatsApp or text","Asked which day, not whether","Asked for the deposit (or ran finance)"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -71,18 +71,27 @@ let pc=sessionStorage.getItem("ae-results-pc")||"",data=null,sel=null;
 async function api(b){const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"admin",admin_code:pc,...b})});const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||"Error "+r.status);return d}
 async function load(){try{data=await api({op:"list"});sessionStorage.setItem("ae-results-pc",pc);$("lock").hidden=true;$("app").hidden=false;paint()}catch(e){$("pcErr").textContent=e.message;$("lock").hidden=false;$("app").hidden=true}}
 $("pcGo").onclick=()=>{pc=$("pc").value.trim();load()};$("pc").onkeydown=e=>{if(e.key==="Enter")$("pcGo").click()};
-const statusPill=t=>t.done?(t.pass?`<span class="pill p">PASSED</span>`:`<span class="pill f">NOT PASSED</span>`):`<span class="pill i">IN PROGRESS · call ${t.i+1}</span>`;
+const statusPill=t=>t.mode==="training"?`<span class="pill" style="background:rgba(240,96,31,.14);color:var(--acc)">TRAINING</span>`:t.done?(t.pass?`<span class="pill p">PASSED</span>`:`<span class="pill f">NOT PASSED</span>`):`<span class="pill i">IN PROGRESS · call ${t.i+1}</span>`;
 function paint(){const link=TEST_URL+"?code="+data.access_code;
- $("linkBox").innerHTML=`<b>Test link to send candidates</b><code id="lk">${esc(link)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn acc" id="cp">Copy link</button><button class="btn" id="tg">${data.active?"Close the test":"Open the test"}</button><button class="btn" id="nc">New link</button></div><p class="note" style="margin:8px 0 0">${data.active?"The test is open.":"The test is closed: nobody can start it."} "New link" stops the old link from working.</p>`;
+ $("linkBox").innerHTML=`<b>Test link to send candidates</b><code id="lk">${esc(link)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn acc" id="cp">Copy link</button><button class="btn" id="tg">${data.active?"Close the test":"Open the test"}</button><button class="btn" id="nc">New link</button></div><p class="note" style="margin:8px 0 0">${data.active?"The test is open.":"The test is closed: nobody can start it."} "New link" stops the old link from working.</p>
+ <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><b>Training link for your reps</b><code>${esc(TRAIN_URL+"?code="+(data.training_code||""))}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn acc" id="cpT">Copy link</button><button class="btn" id="ncT">New link</button></div><p class="note" style="margin:8px 0 0">Unlimited practice calls, up to 30 per rep per day. Reps sign in with their email.</p>`;
+ $("cpT").onclick=async()=>{try{await navigator.clipboard.writeText(TRAIN_URL+"?code="+data.training_code);$("cpT").textContent="Copied"}catch(e){$("cpT").textContent="Select and copy above"}};
+ $("ncT").onclick=async()=>{if(!confirm("Make a new training link? Reps will need the new one to sign in again."))return;await api({op:"newtraining"});load()};
  $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(link);$("cp").textContent="Copied"}catch(e){$("cp").textContent="Select and copy above"}};
  $("tg").onclick=async()=>{await api({op:"toggle",active:!data.active});load()};
  $("nc").onclick=async()=>{if(!confirm("Make a new link? The old link will stop working for anyone who hasn't started yet."))return;await api({op:"newcode"});load()};
- const t=data.tests;
- $("rows").innerHTML=t.length?t.map(x=>`<button class="row" data-id="${esc(x.id)}" aria-pressed="${sel===x.id}"><span class="big" style="color:${x.done?(x.pass?"var(--ok)":"var(--bad)"):"var(--gold)"}">${x.closed}/${x.total}</span><span><b>${esc(x.name)}</b><span>${new Date(x.created_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · ${statusPill(x)}${x.avg!=null?` · avg ${x.avg}/10`:""}${x.practice_n?` · practice ${x.practice_closed}/${x.practice_n}`:""}</span></span></button>`).join(""):`<p class="note">No candidates yet. Send the link above.</p>`;
+ const row=x=>`<button class="row" data-id="${esc(x.id)}" aria-pressed="${sel===x.id}"><span class="big" style="color:${x.mode==="training"?"var(--acc)":x.done?(x.pass?"var(--ok)":"var(--bad)"):"var(--gold)"}">${x.mode==="training"?(x.avg??"–"):x.closed+"/"+x.total}</span><span><b>${esc(x.name)}</b><span>${new Date(x.created_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · ${statusPill(x)}${x.avg!=null?` · avg ${x.avg}/10`:""}${x.practice_n?` · ${x.mode==="training"?"calls":"practice"} ${x.practice_closed}/${x.practice_n} booked`:""}</span></span></button>`;
+ const hire=data.tests.filter(x=>x.mode!=="training"),train=data.tests.filter(x=>x.mode==="training");
+ $("rows").innerHTML=`<h3 style="margin:4px 0 8px">Candidates</h3>`+(hire.length?hire.map(row).join(""):`<p class="note">No candidates yet. Send the test link above.</p>`)+`<h3 style="margin:18px 0 8px">Reps in training</h3>`+(train.length?train.map(row).join(""):`<p class="note">Nobody has used the training line yet.</p>`);
  if(sel)open(sel)}
 $("rows").onclick=e=>{const b=e.target.closest(".row");if(!b)return;sel=b.dataset.id;document.querySelectorAll(".row").forEach(x=>x.setAttribute("aria-pressed",x===b));open(sel)};
 async function open(id){const m=$("main");m.innerHTML=`<p class="note">Loading…</p>`;let d;try{d=await api({op:"get",test_id:id})}catch(e){m.innerHTML=`<p>${esc(e.message)}</p>`;return}
  const t=d.test,calls=d.calls.filter(c=>!c.practice),prac=d.calls.filter(c=>c.practice);const sc=calls.filter(c=>c.score!=null).map(c=>c.score);const avg=sc.length?(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1):"–";
+ if(t.mode==="training"){m.innerHTML=`<div class="head"><div class="sc">${t.practice_closed}/${t.practice_n}</div><div><h2 style="font-size:26px">${esc(t.name)} ${statusPill(t)}</h2><p style="margin:6px 0 0;color:var(--mute)">${esc(t.email||"")} · booked ${t.practice_closed} of ${t.practice_n} practice calls · average scorecard ${(()=>{const a=prac.filter(c=>c.score!=null).map(c=>c.score);return a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):"–"})()}/10</p></div></div>
+  <div class="box"><b>Your notes on ${esc(t.name)}</b><textarea id="nt" style="margin-top:8px">${esc(t.notes||"")}</textarea><div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><button class="btn acc" id="ns">Save notes</button><span class="note" id="nm"></span><span style="flex:1"></span><button class="btn red" id="del">Delete</button></div></div>
+  <h3 style="margin:18px 0 8px">Calls, newest first</h3>${prac.slice().reverse().map((c,i)=>callHTML({...c,label:"Call "+(prac.length-i)},t)).join("")||'<p class="note">No calls yet.</p>'}`;
+  $("ns").onclick=async()=>{$("nm").textContent="Saving…";try{await api({op:"note",test_id:id,notes:$("nt").value});$("nm").textContent="Saved"}catch(e){$("nm").textContent=e.message}};
+  $("del").onclick=async()=>{if(!confirm("Delete "+t.name+" and all their calls?"))return;await api({op:"delete",test_id:id});sel=null;m.innerHTML="";load()};return}
  m.innerHTML=`<div class="head"><div class="sc">${t.closed}/10</div><div><h2 style="font-size:26px">${esc(t.name)} ${statusPill({...t,total:10})}</h2><p style="margin:6px 0 0;color:var(--mute)">${esc(t.email||"")}${t.phone?" · "+esc(t.phone):""} · started ${new Date(t.created_at).toLocaleString("en-GB")}${t.finished_at?" · finished "+new Date(t.finished_at).toLocaleString("en-GB"):""}</p><p style="margin:4px 0 0;color:var(--mute)">Average scorecard ${avg}/10 over ${sc.length} test calls · practice: ${t.practice_n||0} calls, ${t.practice_closed||0} booked</p></div></div>
  <div class="box"><b>Your notes on ${esc(t.name)}</b><textarea id="nt" placeholder="Interview? Strengths, red flags…" style="margin-top:8px">${esc(t.notes||"")}</textarea><div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><button class="btn acc" id="ns">Save notes</button><span class="note" id="nm"></span><span style="flex:1"></span><button class="btn red" id="del">Delete candidate</button></div></div>
  <h3 style="margin:18px 0 8px">Test calls</h3>${calls.map(c=>callHTML(c,t)).join("")||'<p class="note">No test calls yet.</p>'}
@@ -92,9 +101,11 @@ async function open(id){const m=$("main");m.innerHTML=`<p class="note">Loading�
 function callHTML(c,t){const g=c.grading||{};const fixes={};(g.lines||[]).forEach(l=>{if(l&&l.n)fixes[l.n]=l});let n=0;
  const st={booked:"Booked",ended:"Customer hung up",hung:"Candidate hung up",dropped:"Cut off",live:"In progress"}[c.status]||c.status;
  const secs=c.ended_at?Math.round((new Date(c.ended_at)-new Date(c.started_at))/1000):null;
- const tr=(c.transcript||[]).map(l=>{if(l.w==="r"){n++;const f=fixes[n];return `<div class="ln r"><div class="w">${esc(t.name.split(" ")[0])}</div>${esc(l.t)}${f?`<div class="fix">${esc(f.why)}<br><b>Better:</b> "${esc(f.better)}"</div>`:""}</div>`}return `<div class="ln"><div class="w">${esc(c.persona_name)}</div>${esc(l.t)}</div>`}).join("");
+ const pb=l=>l.u?`<button class="pl" data-u="${esc(l.u)}" title="Play this line" aria-label="Play this line">▶</button>`:"";
+ const hasAudio=(c.transcript||[]).some(l=>l.u);
+ const tr=(c.transcript||[]).map(l=>{if(l.w==="r"){n++;const f=fixes[n];return `<div class="ln r"${l.u?` data-u="${esc(l.u)}"`:""}><div class="w">${pb(l)}${esc(t.name.split(" ")[0])}</div>${esc(l.t)}${f?`<div class="fix">${esc(f.why)}<br><b>Better:</b> "${esc(f.better)}"</div>`:""}</div>`}return `<div class="ln"${l.u?` data-u="${esc(l.u)}"`:""}><div class="w">${pb(l)}${esc(c.persona_name)}</div>${esc(l.t)}</div>`}).join("");
  return `<details class="call"><summary><b style="font-size:16px">${c.label?esc(c.label):"Call "+(c.idx+1)}: ${esc(c.persona_name)}</b><span class="pill ${c.status==="booked"?"p":c.status==="live"?"i":"f"}">${esc(st)}</span>${c.score!=null?`<span>${c.score}/10 scorecard</span>`:""}${secs?`<span class="note">${Math.floor(secs/60)}m ${secs%60}s</span>`:""}<span class="note" style="flex-basis:100%">${esc(c.verdict||"")}</span></summary>
- <div class="cbody"><div><h3 style="margin-bottom:6px">Transcript</h3>${tr}</div><div>
+ <div class="cbody"><div class="trn"><h3 style="margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">Transcript ${hasAudio?`<button class="btn acc playall" style="padding:6px 12px;font-size:14px">▶ Play call</button><button class="btn stopall" style="padding:6px 12px;font-size:14px">■ Stop</button>`:`<span class="note" style="font-weight:400">No recording for this call</span>`}</h3>${tr}</div><div>
  ${g.best?`<div class="box"><b>Best moment.</b> ${esc(g.best)}</div>`:""}
  ${(g.wrong_facts||[]).filter(Boolean).length?`<div class="box" style="border-left:3px solid var(--bad)"><b>Got wrong:</b><br>${g.wrong_facts.map(esc).join("<br>")}</div>`:""}
  <div class="box"><b>${g.uncovered?"Uncovered":"Missed"} the real concern.</b> ${esc(c.hidden||"")}</div>
@@ -102,6 +113,16 @@ function callHTML(c,t){const g=c.grading||{};const fixes={};(g.lines||[]).forEac
  </div></div></details>`}
 if(pc)load();
 }
+/* ---- call playback ---- */
+const PLAYER=new Audio();let playQ=[],playEl=null;
+function stopPlay(){playQ=[];try{PLAYER.pause()}catch(e){}if(playEl)playEl.classList.remove("now");playEl=null}
+function playNext(){if(playEl)playEl.classList.remove("now");const el=playQ.shift();if(!el){playEl=null;return}playEl=el;el.classList.add("now");el.scrollIntoView({block:"nearest",behavior:"smooth"});PLAYER.src=el.dataset.u;PLAYER.play().catch(()=>playNext())}
+PLAYER.onended=playNext;PLAYER.onerror=playNext;
+document.addEventListener("click",e=>{const b=e.target.closest(".pl,.playall,.stopall");if(!b)return;e.preventDefault();
+ if(b.classList.contains("stopall")){stopPlay();return}
+ const box=b.closest(".trn");if(!box)return;const lines=[...box.querySelectorAll(".ln[data-u]")];
+ stopPlay();if(b.classList.contains("pl")){const ln=b.closest(".ln");playQ=lines.slice(lines.indexOf(ln))}else playQ=lines;playNext()});
 </script>
+<style>.pl{background:none;border:1px solid var(--line,#444);color:inherit;border-radius:50%;width:22px;height:22px;font-size:10px;line-height:1;cursor:pointer;margin-right:6px;vertical-align:middle}.pl:hover{background:var(--acc,#f0601f);color:#000}.ln.now{outline:2px solid var(--acc,#f0601f);outline-offset:2px;border-radius:8px}</style>
 </body>
 </html>
