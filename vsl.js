@@ -14,8 +14,27 @@
 
   var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+
   document.querySelectorAll(".vsl-player").forEach(function(box){
     var v = box.querySelector("video"); if(!v) return;
+
+    /* data-tap="1": show the poster only and download nothing until someone taps play (fast first load) */
+    if (box.getAttribute("data-tap")) {
+      var src = v.getAttribute("data-src");
+      var t = document.createElement("button");
+      t.type = "button"; t.className = "vsl-sound";
+      t.setAttribute("aria-label", "Play " + (box.getAttribute("data-label") || "video"));
+      t.innerHTML = "<span>" + PLAY + "Play video</span>";
+      t.addEventListener("click", function(){
+        if (src && !v.getAttribute("src")) v.setAttribute("src", src);
+        v.muted = false; v.controls = true;
+        var q = v.play(); if(q && q.catch) q.catch(function(){});
+        t.remove();
+      });
+      box.appendChild(t);
+      return;
+    }
     v.muted = true;
     var p = v.play(); if(p && p.catch) p.catch(function(){});
     var b = document.createElement("button");

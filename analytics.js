@@ -38,6 +38,12 @@
 
   function track(name, params){ if (loaded) gtag("event", name, params || {}); }
 
+  /* for page scripts (lead-form.js): both do nothing unless the visitor accepted cookies */
+  window.aemTrack = track;
+  window.aemPixel = function(name, params, eventID){
+    if (pixelOn) fbq("track", name, params || {}, eventID ? { eventID: eventID } : undefined);
+  };
+
   function clearTrackingCookies(){
     document.cookie.split(";").forEach(function(c){
       var n = c.split("=")[0].trim();
@@ -58,7 +64,9 @@
     ".ck-btns{display:flex;gap:10px;flex-wrap:wrap}" +
     ".ck-btns button{flex:1;min-width:120px;padding:11px 16px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #F0601F}" +
     ".ck-yes{background:#F0601F;color:#140703}.ck-no{background:transparent;color:#F7F4F2}" +
-    ".ck-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}";
+    ".ck-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}" +
+    "@media (max-width:560px){.ck{left:10px;right:10px;bottom:10px;padding:13px 14px;gap:10px;font-size:.78rem;line-height:1.45}.ck-btns button{padding:9px 12px;min-width:0}}" +
+    "@media (max-width:719px){body.has-mbar .ck{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}";
   document.head.appendChild(css);
 
   var banner;
@@ -97,7 +105,8 @@
       var where = a.closest("header") ? "header" : a.closest("footer") ? "footer" : "page";
       if (h.indexOf("wa.me") > -1) {
         track("whatsapp_click", { link_text:(a.textContent||"").trim().slice(0,60), placement:where });
-        if (pixelOn && !leadSent) { leadSent = true; fbq("track", "Lead"); }   /* one Meta Lead per visit */
+        /* one Meta event per visit: "Lead" normally; "Contact" on pages with an enquiry form, where the form sends the Lead */
+        if (pixelOn && !leadSent) { leadSent = true; fbq("track", document.getElementById("lead-form") ? "Contact" : "Lead"); }
       }
       else if (h.indexOf("leadconnectorhq.com/widget/bookings") > -1) track("book_call_click", { link_text:(a.textContent||"").trim().slice(0,60), placement:where });
     }
