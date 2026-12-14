@@ -73,7 +73,7 @@ label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
     <input type="email" id="fEmail" placeholder="Email" autocomplete="email" aria-label="Email">
     <input type="tel" id="fPhone" placeholder="Mobile number" autocomplete="tel" aria-label="Mobile number">
    </div>
-   <label class="chk"><input type="checkbox" id="fOk"> <span id="iConsent">I understand my calls are saved as text transcripts and reviewed by Auto Elevate Marketing for this job application. No audio is recorded.</span></label>
+   <label class="chk"><input type="checkbox" id="fOk"> <span id="iConsent">I understand my calls are recorded (audio and a text transcript) and reviewed by Auto Elevate Marketing for this job application. Recordings are only used to assess my application.</span></label>
    <button class="btn acc" id="fGo" style="width:100%" disabled>Continue to the briefing pack</button>
    <div class="err" id="fErr"></div>
   </div>
@@ -283,13 +283,13 @@ if(TRAINING){document.title="Training line · Auto Elevate Marketing";$("iK").te
  $("iRules").innerHTML=`<div><b>13 customers</b><span>From easy warm-ups to the toughest ones in the hiring test.</span></div><div><b>Instant coaching</b><span>Scorecard, best moment, better lines, facts you got wrong.</span></div><div><b>Your history</b><span>Every call is saved. Sign in with the same email to keep it.</span></div><div><b>Use Chrome</b><span>Chrome or Edge on a laptop, with a microphone.</span></div>`;
  $("iNote").textContent="The briefing pack (products, prices and the price finder) is one click away whenever you need it.";
  $("iCardH").textContent="Sign in";$("iCardS").textContent="Use the same email each time to keep your call history.";$("fPhone").hidden=true;
- $("iConsent").textContent="I understand my practice calls are saved as text so Reuben can review them with me. No audio is recorded.";$("fGo").textContent="Go to the training line"}
+ $("iConsent").textContent="I understand my practice calls are recorded (audio and a text transcript) so Reuben can review them with me.";$("fGo").textContent="Go to the training line"}
 if(!SR)$("browserWarn").hidden=false;
 if(!code&&!sess)$("noCode").hidden=false;
 const fchk=()=>{$("fGo").disabled=!($("fName").value.trim().length>2&&/.+@.+\..+/.test($("fEmail").value)&&$("fOk").checked&&code)};
 ["fName","fEmail","fPhone"].forEach(i=>$(i).oninput=fchk);$("fOk").onchange=fchk;
 $("fGo").onclick=async()=>{$("fGo").disabled=true;$("fErr").textContent="";
- try{const d=await api(TRAINING?{action:"t_start",code,name:$("fName").value,email:$("fEmail").value}:{action:"start",code,name:$("fName").value,email:$("fEmail").value,phone:$("fPhone").value});sess={test_id:d.test_id,token:d.token,briefed:false};localStorage.setItem(LS,JSON.stringify(sess));st=d.state;$("who").textContent=st.name;show(TRAINING?"mic":"brief")}
+ try{const d=await api(TRAINING?{action:"t_start",code,name:$("fName").value,email:$("fEmail").value,rec_ok:true}:{action:"start",code,name:$("fName").value,email:$("fEmail").value,phone:$("fPhone").value,rec_ok:true});sess={test_id:d.test_id,token:d.token,briefed:false};localStorage.setItem(LS,JSON.stringify(sess));st=d.state;$("who").textContent=st.name;show(TRAINING?"mic":"brief")}
  catch(e){$("fErr").textContent=e.message;fchk()}};
 
 /* ---- briefing ---- */
@@ -387,7 +387,7 @@ function playB64(b64){return new Promise(async res=>{let done=false;const fin=v=
 async function custSay(t,audio){$("av").classList.add("talk");let ok=false;if(audio)ok=await playB64(audio);if(!ok)await speak(t,P.voice);$("av").classList.remove("talk")}
 /* hands-free listening: talk naturally, it sends when you pause */
 let handsFree=false,micMuted=false,autoTimer=0;
-function listen(){if(!live||phase!=="rep"||typeOnly||!handsFree||micMuted||recOn)return;
+function listen(){if(!live||phase!=="rep"||typeOnly||!handsFree||micMuted||recOn)return;recBegin();
  if(!liveB)liveB=bub("r live","…");heard="";interim="";
  rec=new SR();rec.lang="en-GB";rec.continuous=true;rec.interimResults=true;
  rec.onresult=e=>{let f="",it="";for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)f+=r[0].transcript+" ";else it+=r[0].transcript}heard=f.trim();interim=it.trim();const t=(heard+" "+interim).trim();if(liveB)liveB.textContent=t||"…";clearTimeout(autoTimer);if(t)autoTimer=setTimeout(()=>{try{rec.stop()}catch(x){}},1300)};
@@ -399,21 +399,33 @@ function listen(){if(!live||phase!=="rep"||typeOnly||!handsFree||micMuted||recOn
  try{rec.start();recOn=true}catch(e){recOn=false}ui()}
 function stopListen(){clearTimeout(autoTimer);if(recOn){heard="";interim="";try{rec.abort()}catch(e){try{rec.stop()}catch(x){}}}}
 $("hf").onchange=e=>{handsFree=e.target.checked;tapStop(false);stopListen();if(liveB){liveB.remove();liveB=null}ui();if(handsFree)listen()};
-$("dial").onclick=async()=>{if(live)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}live=true;if(innerWidth<900)try{$("av").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}phase="ringing";$("log").innerHTML="";$("resultBox").innerHTML="";ui();$("av").classList.add("ring");bub("sys","Calling "+P.name+"…");const stop=ring();
+$("dial").onclick=async()=>{if(live)return;recInit();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}live=true;if(innerWidth<900)try{$("av").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}phase="ringing";$("log").innerHTML="";$("resultBox").innerHTML="";ui();$("av").classList.add("ring");bub("sys","Calling "+P.name+"…");const stop=ring();
  let d;try{[d]=await Promise.all([api(mode!=="test"?{action:"p_answer",...auth(),persona:P.id}:{action:"answer",...auth()}),sleep(2500+Math.random()*2000)])}catch(e){stop();$("av").classList.remove("ring");live=false;phase="idle";bub("sys","Couldn't connect: "+e.message);ui();return}
  stop();$("av").classList.remove("ring");if(d.state){st=d.state;live=false;paintCalls();return}
  if(mode==="practice"&&st.practice){st.practice.n++;st.practice.left=Math.max(0,st.practice.left-1)}
  t0=Date.now();clockI=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$("clock").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},500);
+ callRec=!!d.rec&&REC_SUPPORTED;if(callRec&&micStreamP)await micStreamP;
  phase="cust";ui();bub("c",d.first);await custSay(d.first,d.audio);if(!live)return;phase="rep";ui();listen();if(typeOnly)$("tin").focus()};
+/* ---- call recording (rep side; the customer side is saved on the server) ---- */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const REC_SUPPORTED=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)&&!IOS;
+let micStream=null,micStreamP=null,callRec=false,mr=null,mrChunks=[];
+function recInit(){if(!REC_SUPPORTED||micStream||micStreamP)return;micStreamP=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(s=>{micStream=s;return s}).catch(()=>{micStreamP=null;return null})}
+function recBegin(){if(!callRec||!micStream||(mr&&mr.state==="recording"))return;try{mrChunks=[];mr=new MediaRecorder(micStream);mr.ondataavailable=e=>{if(e.data&&e.data.size)mrChunks.push(e.data)};mr.start()}catch(e){mr=null}}
+function recEnd(){return new Promise(res=>{if(!mr||mr.state==="inactive"){res({});return}const m=mr;mr=null;let done=false;const fin=v=>{if(!done){done=true;res(v)}};
+ m.onstop=()=>{try{const type=m.mimeType||"audio/webm";const blob=new Blob(mrChunks,{type});if(!blob.size||blob.size>2800000){fin({});return}const fr=new FileReader();fr.onload=()=>fin({audio:String(fr.result).split(",")[1],audio_type:type});fr.onerror=()=>fin({});fr.readAsDataURL(blob)}catch(e){fin({})}};
+ try{m.stop()}catch(e){fin({})}setTimeout(()=>fin({}),2500)})}
+function recDiscard(){if(mr&&mr.state!=="inactive"){try{mr.onstop=null;mr.stop()}catch(e){}}mr=null;mrChunks=[]}
+function recClose(){recDiscard();try{micStream&&micStream.getTracks().forEach(t=>t.stop())}catch(e){}micStream=null;micStreamP=null;callRec=false}
 async function repSays(t){t=t.trim();if(!t||phase!=="rep")return;bub("r",t);phase="think";ui();const th=bub("c live","…");
- try{const d=await api({action:"say",...auth(),text:t,practice:mode!=="test"});th.remove();
+ try{const ra=await recEnd();const d=await api({action:"say",...auth(),text:t,practice:mode!=="test",...ra});th.remove();
   if(d.status==="dropped"){bub("sys","The call timed out.");return endCall(d.final)}
   bub("c",d.say);phase="cust";ui();await custSay(d.say,d.audio);if(!live)return;
   if(d.status==="booked"){bub("sys","Booked");return endCall()}
   if(d.status==="ended"){bub("sys",P.name+" hung up");return endCall()}
   phase="rep";ui();listen()}
  catch(e){th.remove();bub("sys","Line problem: "+e.message+". Say that again.");phase="rep";ui();listen()}}
-async function endCall(){if(!live)return;tapOn=false;tapSend=false;live=false;phase="idle";clearInterval(clockI);stopListen();if(liveB){liveB.remove();liveB=null}try{curAudio&&curAudio.pause()}catch(e){}try{curSrc&&curSrc.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}ui();
+async function endCall(){if(!live)return;recClose();tapOn=false;tapSend=false;live=false;phase="idle";clearInterval(clockI);stopListen();if(liveB){liveB.remove();liveB=null}try{curAudio&&curAudio.pause()}catch(e){}try{curSrc&&curSrc.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}ui();
  $("resultBox").innerHTML=`<div class="result"><b>Saving the call…</b></div>`;
  try{const d=await api({action:"hangup",...auth(),practice:mode!=="test"});const r=d.result;st=d.state;
   const booked=r&&r.status==="booked";
@@ -448,8 +460,8 @@ function tapRun(){rec=new SR();rec.lang="en-GB";rec.continuous=true;rec.interimR
   const t=tapText;tapText="";if(liveB){liveB.remove();liveB=null}ui();
   if(tapSend){if(t)repSays(t);else hint("Didn't catch that. Tap the mic and try again, a bit closer.")}};
  try{rec.start();recOn=true}catch(e){recOn=false}}
-function tapStart(){if(!SR||handsFree||typeOnly||phase!=="rep"||tapOn)return;tapOn=true;tapText="";tapSend=false;liveB=bub("r live","…");tapRun();ui()}
-function tapStop(send){if(!tapOn)return;tapOn=false;tapSend=send;if(recOn){try{rec.stop()}catch(e){recOn=false;rec.onend&&rec.onend()}}else{rec&&rec.onend&&rec.onend()}ui()}
+function tapStart(){if(!SR||handsFree||typeOnly||phase!=="rep"||tapOn)return;recBegin();tapOn=true;tapText="";tapSend=false;liveB=bub("r live","…");tapRun();ui()}
+function tapStop(send){if(!tapOn)return;tapOn=false;tapSend=send;if(!send)recDiscard();if(recOn){try{rec.stop()}catch(e){recOn=false;rec.onend&&rec.onend()}}else{rec&&rec.onend&&rec.onend()}ui()}
 talk.addEventListener("click",()=>{if(!live)return;if(handsFree){micMuted=!micMuted;if(micMuted){stopListen();if(liveB){liveB.remove();liveB=null}}ui();if(!micMuted)listen();return}
  if(tapOn)tapStop(true);else tapStart()});
 document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||$("s-call").hidden||!live)return;
