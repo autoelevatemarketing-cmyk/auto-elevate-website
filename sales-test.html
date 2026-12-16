@@ -159,6 +159,7 @@ label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
 .talk{background:var(--acc);color:#1a0800}
 .talk.on{background:#fff;color:#1a0800;box-shadow:0 0 0 10px rgba(240,96,31,.25);animation:lis 1.4s infinite}
 @keyframes lis{50%{box-shadow:0 0 0 16px rgba(240,96,31,.12)}}
+.rclock{margin-top:8px;font-size:13px;color:var(--mute)}.rclock .rbar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 auto 4px;max-width:220px}.rclock .rbar i{display:block;height:100%;width:100%;background:var(--acc,#f0601f);transition:width .25s linear}.rclock.low{color:#ff6b6b}.rclock.low .rbar i{background:#ff6b6b}
 .talk.muted{background:var(--s3);color:var(--mute)}
 .hang{width:58px;height:58px;background:#d9362b;color:#fff;justify-self:end}
 .hang svg{width:28px;height:28px}
@@ -191,13 +192,13 @@ label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
    <div class="next" id="nextBox"></div>
    <div id="resultBox"></div>
    <div class="ref">
-    <details><summary>How to talk on the call</summary><p style="margin-top:8px;font-size:15px">Your mic is <b>off</b> until you tap it, so take your time to think. Tap the orange mic button (or press <b>space</b>) to start talking, and tap it again when you've finished to send. Changed your mind mid-sentence? Press <b>Esc</b> to scrap it. Prefer the mic always on? Tick "Hands-free mode" under the phone and it sends when you pause. If speech isn't working, type in the box under the phone.</p><p style="margin-top:8px;font-size:15px"><b>Speech-to-text isn't perfect.</b> It sometimes mishears a word ("five-dollar" for five-door). That's fine: the customer knows and works out what you meant, and the scoring ignores transcription slips. Your words show up live in orange as you talk, so if something comes out badly wrong, press <b>Esc</b> and say it again. Speak at a normal pace, close to the mic, and finish your sentence before you tap send.</p></details>
+    <details><summary>How to talk on the call</summary><p style="margin-top:8px;font-size:15px">Your mic is <b>off</b> until you tap it, so take your time to think. Tap the orange mic button (or press <b>space</b>) to start talking, and tap it again when you've finished to send. Changed your mind mid-sentence? Press <b>Esc</b> to scrap it. <b>You've got 15 seconds</b> to start answering after the customer finishes, like a real call. Go quiet for longer and they'll hear dead air. Prefer the mic always on? Tick "Hands-free mode" under the phone and it sends when you pause. If speech isn't working, type in the box under the phone.</p><p style="margin-top:8px;font-size:15px"><b>Speech-to-text isn't perfect.</b> It sometimes mishears a word ("five-dollar" for five-door). That's fine: the customer knows and works out what you meant, and the scoring ignores transcription slips. Your words show up live in orange as you talk, so if something comes out badly wrong, press <b>Esc</b> and say it again. Speak at a normal pace, close to the mic, and finish your sentence before you tap send.</p></details>
     <details><summary>Price card (MCR Customs)</summary><div id="pcard" style="margin-top:8px"></div></details>
     <details><summary>Price finder by model</summary><div id="finder" style="margin-top:8px"></div></details>
    </div>
   </div>
   <div class="hs" aria-live="polite">
-   <div class="hs-top"><div class="av" id="av">?</div><div class="hs-name" id="hsName"></div><div class="hs-sub" id="hsSub"></div><div class="hs-state" id="hsState"></div></div>
+   <div class="hs-top"><div class="av" id="av">?</div><div class="hs-name" id="hsName"></div><div class="hs-sub" id="hsSub"></div><div class="hs-state" id="hsState"></div><div class="rclock" id="rclock" hidden><div class="rbar"><i id="rbar"></i></div><span id="rtxt"></span></div></div>
    <div class="log" id="log"></div>
    <div class="ctl">
     <span class="clock" id="clock"></span>
@@ -369,7 +370,7 @@ function paintCalls(){if(mode==="training"){paintTraining();return}if(mode==="pr
  P=st.next;$("av").textContent=P.name[0];$("hsName").textContent=P.name;$("hsSub").textContent=P.car;
  $("nextBox").innerHTML=`<div class="note">Up next · ${st.closed} booked so far, you need 3</div><h3 style="margin:6px 0 6px">${esc(P.name)} · ${esc(P.car)}</h3><p style="margin:0;font-size:15px">Enquired about <b>${esc(P.want)}</b> through a Facebook ad for MCR Customs. You're ringing them back as MCR Customs. When you're ready, press the green button.</p>`;
  ui()}
-function ui(){$("dial").hidden=live;$("talk").hidden=!live||typeOnly;$("hang").hidden=!live;$("tbox").hidden=!live;$("hfWrap").hidden=!SR||typeOnly;
+function ui(){$("dial").hidden=live;$("talk").hidden=!live||typeOnly;$("hang").hidden=!live;$("tbox").hidden=!live||(!typeOnly&&!!SR);$("hfWrap").hidden=!SR||typeOnly;
  $("talk").disabled=handsFree?false:(phase!=="rep"&&!tapOn);$("tsend").disabled=phase!=="rep";$("talk").classList.toggle("on",(recOn||tapOn)&&phase==="rep");$("talk").classList.toggle("muted",handsFree&&micMuted);
  $("talk").setAttribute("aria-label",handsFree?(micMuted?"Unmute":"Mute"):tapOn?"Send":"Tap to talk");
  $("hsState").textContent={ringing:"Ringing…",cust:P?.name+" is talking",think:P?.name+" is thinking…",rep:handsFree?(micMuted?"Muted":recOn?"Listening…":"Your turn"):tapOn?"Listening to you…":"Your turn · mic off",idle:""}[phase]||"";
@@ -390,7 +391,7 @@ let handsFree=false,micMuted=false,autoTimer=0;
 function listen(){if(!live||phase!=="rep"||typeOnly||!handsFree||micMuted||recOn)return;recBegin();
  if(!liveB)liveB=bub("r live","…");heard="";interim="";
  rec=new SR();rec.lang="en-GB";rec.continuous=true;rec.interimResults=true;
- rec.onresult=e=>{let f="",it="";for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)f+=r[0].transcript+" ";else it+=r[0].transcript}heard=f.trim();interim=it.trim();const t=(heard+" "+interim).trim();if(liveB)liveB.textContent=t||"…";clearTimeout(autoTimer);if(t)autoTimer=setTimeout(()=>{try{rec.stop()}catch(x){}},1300)};
+ rec.onresult=e=>{let f="",it="";for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)f+=r[0].transcript+" ";else it+=r[0].transcript}heard=f.trim();interim=it.trim();const t=(heard+" "+interim).trim();if(t)heardWords();if(liveB)liveB.textContent=t||"…";clearTimeout(autoTimer);if(t)autoTimer=setTimeout(()=>{try{rec.stop()}catch(x){}},1300)};
  rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){typeOnly=true;hint("Microphone blocked. Type instead, or allow the mic in the address bar and reload.");ui()}};
  rec.onend=()=>{recOn=false;clearTimeout(autoTimer);const t=(heard+" "+interim).trim();heard="";interim="";
   if(t&&live&&phase==="rep"&&!micMuted){if(liveB){liveB.remove();liveB=null}repSays(t);return}
@@ -405,7 +406,14 @@ $("dial").onclick=async()=>{if(live)return;recInit();try{AC=AC||new (window.Audi
  if(mode==="practice"&&st.practice){st.practice.n++;st.practice.left=Math.max(0,st.practice.left-1)}
  t0=Date.now();clockI=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$("clock").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},500);
  callRec=!!d.rec&&REC_SUPPORTED;if(callRec&&micStreamP)await micStreamP;
- phase="cust";ui();bub("c",d.first);await custSay(d.first,d.audio);if(!live)return;phase="rep";ui();listen();if(typeOnly)$("tin").focus()};
+ phase="cust";ui();bub("c",d.first);await custSay(d.first,d.audio);if(!live)return;phase="rep";ui();listen();replyClockStart();if(typeOnly)$("tin").focus()};
+/* ---- reply clock: 15s after the customer stops talking for the rep's first words (45s to send if typing) ---- */
+const REPLY_SECS=15,TYPE_SECS=45;let rcT=null,rcStart=0,rcHeard=0,rcLimit=REPLY_SECS;
+function replyClockStop(){clearInterval(rcT);rcT=null;const c=$("rclock");if(c)c.hidden=true}
+function replyClockStart(){replyClockStop();if(!live||phase!=="rep")return;rcStart=Date.now();rcHeard=0;rcLimit=(typeOnly||!SR)?TYPE_SECS:REPLY_SECS;const c=$("rclock");c.hidden=false;
+ const tick=()=>{const left=Math.max(0,rcLimit-(Date.now()-rcStart)/1000);$("rbar").style.width=(left/rcLimit*100)+"%";$("rtxt").textContent=((typeOnly||!SR)?"Send your reply within ":"Start replying within ")+Math.ceil(left)+"s";c.classList.toggle("low",left<=5);if(left<=0){replyClockStop();deadAir()}};tick();rcT=setInterval(tick,250)}
+function heardWords(){if(!rcHeard&&rcStart){rcHeard=Date.now();if(!(typeOnly||!SR))replyClockStop()}}
+function deadAir(){if(!live||phase!=="rep")return;try{tapOn=false;tapSend=false;if(recOn){rec.onend=null;try{rec.abort()}catch(e){}recOn=false}}catch(e){}stopListen();recDiscard();if(liveB){liveB.remove();liveB=null}const tv=$("tin");if(tv)tv.value="";repSays("",true)}
 /* ---- call recording (rep side; the customer side is saved on the server) ---- */
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const REC_SUPPORTED=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)&&!IOS;
@@ -417,15 +425,15 @@ function recEnd(){return new Promise(res=>{if(!mr||mr.state==="inactive"){res({}
  try{m.stop()}catch(e){fin({})}setTimeout(()=>fin({}),2500)})}
 function recDiscard(){if(mr&&mr.state!=="inactive"){try{mr.onstop=null;mr.stop()}catch(e){}}mr=null;mrChunks=[]}
 function recClose(){recDiscard();try{micStream&&micStream.getTracks().forEach(t=>t.stop())}catch(e){}micStream=null;micStreamP=null;callRec=false}
-async function repSays(t){t=t.trim();if(!t||phase!=="rep")return;bub("r",t);phase="think";ui();const th=bub("c live","…");
- try{const ra=await recEnd();const d=await api({action:"say",...auth(),text:t,practice:mode!=="test",...ra});th.remove();
+async function repSays(t,silent){t=(t||"").trim();if((!t&&!silent)||phase!=="rep")return;const lat=silent?null:Math.round(((rcHeard||Date.now())-rcStart)/100)/10;replyClockStop();if(silent)bub("sys","No reply for "+REPLY_SECS+" seconds");else bub("r",t);phase="think";ui();const th=bub("c live","…");
+ try{const ra=silent?{}:await recEnd();const d=await api({action:"say",...auth(),text:silent?"(silence)":t,silent:!!silent,lat:rcStart?lat:null,practice:mode!=="test",...ra});th.remove();
   if(d.status==="dropped"){bub("sys","The call timed out.");return endCall(d.final)}
   bub("c",d.say);phase="cust";ui();await custSay(d.say,d.audio);if(!live)return;
   if(d.status==="booked"){bub("sys","Booked");return endCall()}
   if(d.status==="ended"){bub("sys",P.name+" hung up");return endCall()}
-  phase="rep";ui();listen()}
- catch(e){th.remove();bub("sys","Line problem: "+e.message+". Say that again.");phase="rep";ui();listen()}}
-async function endCall(){if(!live)return;recClose();tapOn=false;tapSend=false;live=false;phase="idle";clearInterval(clockI);stopListen();if(liveB){liveB.remove();liveB=null}try{curAudio&&curAudio.pause()}catch(e){}try{curSrc&&curSrc.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}ui();
+  phase="rep";ui();listen();replyClockStart()}
+ catch(e){th.remove();bub("sys","Line problem: "+e.message+". Say that again.");phase="rep";ui();listen();replyClockStart()}}
+async function endCall(){if(!live)return;replyClockStop();recClose();tapOn=false;tapSend=false;live=false;phase="idle";clearInterval(clockI);stopListen();if(liveB){liveB.remove();liveB=null}try{curAudio&&curAudio.pause()}catch(e){}try{curSrc&&curSrc.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}ui();
  $("resultBox").innerHTML=`<div class="result"><b>Saving the call…</b></div>`;
  try{const d=await api({action:"hangup",...auth(),practice:mode!=="test"});const r=d.result;st=d.state;
   const booked=r&&r.status==="booked";
@@ -453,7 +461,7 @@ const talk=$("talk");
 /* tap to talk: tap once to open the mic, tap again to send. Pauses while thinking are fine. */
 let tapOn=false,tapText="",tapCur="",tapSend=false;
 function tapRun(){rec=new SR();rec.lang="en-GB";rec.continuous=true;rec.interimResults=true;tapCur="";
- rec.onresult=e=>{let f="";for(let i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+(e.results[i].isFinal?" ":"");tapCur=f.trim();if(liveB)liveB.textContent=((tapText+" "+tapCur).trim())||"…"};
+ rec.onresult=e=>{let f="";for(let i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+(e.results[i].isFinal?" ":"");tapCur=f.trim();if(tapCur)heardWords();if(liveB)liveB.textContent=((tapText+" "+tapCur).trim())||"…"};
  rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){tapOn=false;typeOnly=true;hint("Microphone blocked. Type instead, or allow the mic in the address bar and reload.");ui()}};
  rec.onend=()=>{recOn=false;tapText=(tapText+" "+tapCur).trim();tapCur="";
   if(tapOn){setTimeout(()=>{if(tapOn){try{tapRun()}catch(x){}}},120);return}
